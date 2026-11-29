@@ -85,16 +85,18 @@ PR.L = {
 -- Warlock strings
 local function addL(lang, t) for k, v in pairs(t) do PR.L[lang][k] = v end end
 addL("es", {
-  cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", clsTip = "Planear otra clase",
-  enchL = "Enchant", enchMissNow = "Tu pieza equipada en este slot no tiene enchant.", enchHasNow = "Tu pieza equipada en este slot ya tiene enchant.",
+  cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", cls_MAGE = "Mage", clsTip = "Planear otra clase",
+  spec_arcane = "Arcano", spec_fire = "Fuego", spec_frost = "Escarcha", arcaneL = "Daño Arcano", frostL = "Daño de Escarcha",
+  mageCritNote = "Crítico de talentos asumido: %s (+%d%%)",
+  enchL = "Enchant", enchMissNow = "Tu pieza equipada en este slot no tiene enchant.", enchHasNow = "Tu pieza equipada en este slot ya tiene enchant.", enchMissShort = "(falta)", enchGuide = "guía", enchOther = "con enchant",
   spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Afli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Aflicción", specN_demo = "Demonología", specN_destro = "Destrucción",
-  bandSubWL = "Ruta pre-raid de Warlock · WoW Forever", notSupported = "Difu'sBisProRoute tiene rutas para Warrior y Warlock; esta clase usa los datos de Warrior.",
-  capsWL = "Caps de Warlock", modelWL = "Plan: ítems + enchants + tus talentos, sin buffs · vs jefe 63",
-  hitWL = "Hit de hechizos", hitNoteWL = "Tope 17%%: Suppression %d/5 (%s) da %d%%, el equipo pone %.1f%%",
+  bandSubWL = "Ruta pre-raid de %s · WoW Forever", notSupported = "Difu'sBisProRoute tiene rutas para Warrior, Warlock y Mage; esta clase usa los datos de Warrior.",
+  capsWL = "Caps de hechizos", modelWL = "Plan: ítems + enchants + tus talentos, sin buffs · vs jefe 63",
+  hitWL = "Hit de hechizos", hitNoteWL = "Tope 17%%: %s %d/%d (%s) da %d%%, el equipo pone %.1f%%",
   talRead = "leído", talAssumed = "supuesto",
-  talentsLiveWL = "Talentos leídos: Suppression %d/5 · Devastation %d/5",
-  talentsDefWL = "No se pudieron leer tus talentos: se asume Suppression %d/5 · Devastation 5/5",
+  talentsLiveWL = "Talentos leídos: %s",
+  talentsDefWL = "No se pudieron leer tus talentos: se asume %s",
   secCapsWL = "Hit", secSpellWL = "Hechizos", secMiscWL = "Atributos",
   spL = "Poder de hechizos", shadowL = "Daño de Sombra", fireSpL = "Daño de Fuego", critWL = "Crítico de hechizos",
   intT = "Intelecto", spiT = "Espíritu", mp5L = "MP5", penL = "Penetración",
@@ -103,16 +105,18 @@ addL("es", {
   ohTwo = "Vacía: el bastón usa las dos manos", optSubWL = "Mejor set con lo que tienes: lo más cerca del 17% de hit de hechizos, luego el máximo EP.",
 })
 addL("en", {
-  cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", clsTip = "Plan another class",
-  enchL = "Enchant", enchMissNow = "Your equipped piece in this slot has no enchant.", enchHasNow = "Your equipped piece in this slot is already enchanted.",
+  cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", cls_MAGE = "Mage", clsTip = "Plan another class",
+  spec_arcane = "Arcane", spec_fire = "Fire", spec_frost = "Frost", arcaneL = "Arcane damage", frostL = "Frost damage",
+  mageCritNote = "Assumed crit from talents: %s (+%d%%)",
+  enchL = "Enchant", enchMissNow = "Your equipped piece in this slot has no enchant.", enchHasNow = "Your equipped piece in this slot is already enchanted.", enchMissShort = "(missing)", enchGuide = "guide", enchOther = "enchanted",
   spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Affli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Affliction", specN_demo = "Demonology", specN_destro = "Destruction",
-  bandSubWL = "Warlock pre-raid route · WoW Forever", notSupported = "Difu'sBisProRoute has routes for Warrior and Warlock; this class uses the Warrior data.",
-  capsWL = "Warlock caps", modelWL = "Plan: items + enchants + your talents, unbuffed · vs level 63 boss",
-  hitWL = "Spell hit", hitNoteWL = "17%% cap: Suppression %d/5 (%s) gives %d%%, gear brings %.1f%%",
+  bandSubWL = "%s pre-raid route · WoW Forever", notSupported = "Difu'sBisProRoute has routes for Warrior, Warlock and Mage; this class uses the Warrior data.",
+  capsWL = "Spell caps", modelWL = "Plan: items + enchants + your talents, unbuffed · vs level 63 boss",
+  hitWL = "Spell hit", hitNoteWL = "17%% cap: %s %d/%d (%s) gives %d%%, gear brings %.1f%%",
   talRead = "read", talAssumed = "assumed",
-  talentsLiveWL = "Talents read: Suppression %d/5 · Devastation %d/5",
-  talentsDefWL = "Could not read your talents: assuming Suppression %d/5 · Devastation 5/5",
+  talentsLiveWL = "Talents read: %s",
+  talentsDefWL = "Could not read your talents: assuming %s",
   secCapsWL = "Hit", secSpellWL = "Spells", secMiscWL = "Attributes",
   spL = "Spell power", shadowL = "Shadow damage", fireSpL = "Fire damage", critWL = "Spell crit",
   intT = "Intellect", spiT = "Spirit", mp5L = "MP5", penL = "Penetration",
@@ -120,7 +124,11 @@ addL("en", {
   doneWL = "Preset applied: %.1f%% hit · %d SP · %.1f%% crit · %d EP",
   ohTwo = "Empty: the staff uses both hands", optSubWL = "Best set from what you own: as close to 17% spell hit as possible, then the most EP.",
 })
-function PR.T(key) return (PR.L[PR.lang] or PR.L.en)[key] or key end
+local SCHOOL_L = { aff = "shadowL", demo = "fireSpL", destro = "fireSpL", arcane = "arcaneL", fire = "fireSpL", frost = "frostL" }
+function PR.T(key)
+  if key == "schoolL" then key = SCHOOL_L[PR.spec] or "fireSpL" end -- the damage school of the current caster spec
+  return (PR.L[PR.lang] or PR.L.en)[key] or key
+end
 
 -- pick a localized / faction-specific value from the generated data
 function PR.tx(v)
@@ -137,6 +145,7 @@ end
 PR.REALS = 226404
 PR.VALOR_WR = { 16730, 16731, 16732, 16733, 16734, 16735, 16736, 16737 }
 PR.VALOR_WL = { 16698, 16699, 16700, 16701, 16702, 16703, 16704, 16705 } -- Dreadmist Raiment
+PR.VALOR_MG = { 16682, 16683, 16684, 16685, 16686, 16687, 16688, 16689 } -- Magister's Regalia
 PR.VALOR = PR.VALOR_WR
 PR.AUTO = {
   key_dm      = { items = { 18249 } },
@@ -181,19 +190,25 @@ for spec, list in pairs(PR.SPEC_SLOTS) do
 end
 PR.spec = "prot"
 function PR.IsFury() return PR.spec == "fury" end
-PR.WL_SPECS = { aff = true, demo = true, destro = true }
+-- caster specs (Warlock and Mage share the spell model; "WL" kept as the internal name)
+PR.WL_SPECS = { aff = true, demo = true, destro = true, arcane = true, fire = true, frost = true }
+PR.MAGE_SPECS = { arcane = true, fire = true, frost = true }
 function PR.IsWL(spec) return PR.WL_SPECS[spec or PR.spec] or false end
+function PR.IsMage(spec) return PR.MAGE_SPECS[spec or PR.spec] or false end
 -- specs offered to this character (the class decides)
-PR.CLASS_SPECS = { WARRIOR = { "prot", "fury" }, WARLOCK = { "aff", "demo", "destro" } }
-function PR.SpecClass(spec) return PR.WL_SPECS[spec] and "WARLOCK" or "WARRIOR" end
+PR.CLASS_SPECS = { WARRIOR = { "prot", "fury" }, WARLOCK = { "aff", "demo", "destro" }, MAGE = { "arcane", "fire", "frost" } }
+PR.CLASS_ORDER = { "WARRIOR", "WARLOCK", "MAGE" }
+function PR.SpecClass(spec) return PR.MAGE_SPECS[spec] and "MAGE" or PR.WL_SPECS[spec] and "WARLOCK" or "WARRIOR" end
 function PR.PlayerClass() local _, cls = UnitClass and UnitClass("player"); return cls end
+-- the supported class you play (another class falls back to Warrior)
+function PR.MyClass() local c = PR.PlayerClass(); return PR.CLASS_SPECS[c] and c or "WARRIOR" end
 -- the class whose route you are looking at: your own by default, any supported class on demand
 function PR.ViewClass()
   if PR.spec and PR.SPEC_SLOTS[PR.spec] and PR.char then return PR.SpecClass(PR.spec) end
-  return PR.PlayerClass() == "WARLOCK" and "WARLOCK" or "WARRIOR"
+  return PR.MyClass()
 end
 -- planning another class than the one you play: no live talents or stats for it
-function PR.OtherClass() return PR.SpecClass(PR.spec) ~= (PR.PlayerClass() == "WARLOCK" and "WARLOCK" or "WARRIOR") end
+function PR.OtherClass() return PR.SpecClass(PR.spec) ~= PR.MyClass() end
 function PR.ClassSpecs(cls)
   cls = cls or PR.ViewClass()
   return PR.CLASS_SPECS[cls] or PR.CLASS_SPECS.WARRIOR, cls
@@ -210,7 +225,7 @@ function PR.IndexItems()
 end
 -- switch spec: slots, item index, per-spec selection table (PR.char.sel keeps pointing at the active one)
 function PR.ApplySpec(spec)
-  if not PR.SPEC_SLOTS[spec] then spec = PR.ClassSpecs(PR.PlayerClass() == "WARLOCK" and "WARLOCK" or "WARRIOR")[1] end
+  if not PR.SPEC_SLOTS[spec] then spec = PR.ClassSpecs(PR.MyClass())[1] end
   PR.spec = spec
   PR.SLOTS = PR.SPEC_SLOTS[spec]
   PR.IndexItems()
@@ -252,15 +267,31 @@ local function swapText(v)
   if type(v) == "table" then local o = {}; for k, x in pairs(v) do o[k] = swapText(x) end return o end
   return v
 end
+local MG_SWAP = { { "Battlegear of Valor (T0)", "Magister's Regalia (T0)" }, { "Battlegear of Valor", "Magister's Regalia" },
+  { "Pauldrons + Sabatons of Heroism", "Sorcerer's Leggings + Sorcerer's Sandals" }, { "Faceguard + Chestguard of Heroism", "Sorcerer's Crown + Sorcerer's Robes" },
+  { "Wristguards of Heroism", "Sorcerer's Bindings" }, { "Waistguard of Heroism", "Sorcerer's Belt + Sorcerer's Gauntlets" },
+  { "Boots, Legplates y Spaulders of Valor", "Magister's Boots, Leggings y Mantle" }, { "Boots, Legplates and Spaulders of Valor", "Magister's Boots, Leggings and Mantle" },
+  { "Belt y Gauntlets of Valor", "Magister's Belt y Magister's Gloves" }, { "Belt and Gauntlets of Valor", "Magister's Belt and Magister's Gloves" },
+  { "Helm + Breastplate of Valor", "Magister's Crown + Magister's Robes" }, { "Bracers of Valor", "Magister's Bindings" },
+  { " Si usas Boots of Valor como pies, las pierdes aqui.", "" }, { " Si usas Boots of Valor como pies, las pierdes aquí.", "" },
+  { " If you wear Boots of Valor, you lose them here.", "" } }
+local MG_T0 = { es = "Cada paso T0.5 consume la pieza T0 (Magister's Regalia) del mismo slot. Las piezas caen en LBRS, UBRS, Scholomance y Stratholme: confirma en Wowhead dónde cae cada una.",
+  en = "Each T0.5 step uses up the T0 piece (Magister's Regalia) of the same slot. The pieces drop in LBRS, UBRS, Scholomance and Stratholme: check each one on Wowhead." }
+local function swapWith(list, v)
+  if type(v) == "string" then for _, p in ipairs(list) do v = plainReplace(v, p[1], p[2]) end return v end
+  if type(v) == "table" then local o = {}; for k, x in pairs(v) do o[k] = swapWith(list, x) end return o end
+  return v
+end
 local NODE_ORIG = {}
 function PR.SwapNodes()
-  local wl = PR.IsWL()
+  local wl, mage = PR.IsWL(), PR.IsMage()
+  local list, t0 = mage and MG_SWAP or WL_SWAP, mage and MG_T0 or WL_T0
   for _, n in ipairs(PR.NODES) do
     if n.id:match("^t%d+$") then
       NODE_ORIG[n.id] = NODE_ORIG[n.id] or { title = n.title, desc = n.desc }
       local o = NODE_ORIG[n.id]
-      n.title = wl and swapText(o.title) or o.title
-      n.desc = wl and (n.id == "t0" and WL_T0 or swapText(o.desc)) or o.desc
+      n.title = wl and swapWith(list, o.title) or o.title
+      n.desc = wl and (n.id == "t0" and t0 or swapWith(list, o.desc)) or o.desc
     end
   end
 end
@@ -291,7 +322,7 @@ end
 
 function PR.ValorCount()
   local c = 0
-  for _, id in ipairs(PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do if PR.Owned(id) then c = c + 1 end end
+  for _, id in ipairs(PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do if PR.Owned(id) then c = c + 1 end end
   return c
 end
 
@@ -465,6 +496,8 @@ end
 runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local fury, wl = PR.IsFury(), PR.IsWL()
   local setsOn = not fury and not wl and mode ~= "tank" -- Protection EP counts the Heroism set bonuses
+  local mageSets = wl and PR.IsMage() -- Mage EP counts the Sorcerer's Regalia bonuses
+  local SETN = mageSets and "Sorcerer's Regalia" or "Battlegear of Heroism"
   local R = PR.Ranks()
   local enchDef = 0
   if PR.useEnchants and not cands then -- owned items already carry their real enchant
@@ -511,7 +544,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
               score = score + PR.EPWL({ st = sl.ench.st }, PR.spec) -- only a staff takes the 2H enchant
             end
             local two = (k == "mainhand") and (o.two and true or false) or v.two
-            local c = setsOn and math.min(6, (v.c or 0) + (o.set == "Battlegear of Heroism" and 1 or 0)) or 0
+            local c = (setsOn or mageSets) and math.min(6, (v.c or 0) + (o.set == SETN and 1 or 0)) or 0
             local key = nd * 1000 + nh + (two and 500000 or 0) + c * 1000000
             local cur = nx[key]
             if not cur or score > cur.score then
@@ -528,8 +561,10 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
   if setsOn then for _, v in pairs(dp) do v.score = v.score + protSetEP(v.c or 0) end end
   if wl then -- EP + the value of hit up to the cap
     local HW, bv = PR.HitW_WL(), nil
+    local W = PR.EPW_WL[PR.spec] or {}
     for _, v in pairs(dp) do
       local val = v.score + math.min(v.hit, HC / 10) * HW
+      if mageSets then for k, x in pairs(PR.CasterSetBonus({ [SETN] = v.c or 0 })) do val = val + x * (W[k] or 0) end end
       if not bv or val > bv then bv, best = val, v end
     end
   end
@@ -598,11 +633,13 @@ PR.TALENTS = {
   -- Warlock
   sup = { cls = "WARLOCK", per = 1, id = 18174, pos = { 1, 1, 2 }, icon = "spell_shadow_unsummonbuilding",      -- +1% spell hit per rank
     names = { "Suppression", "Supresión", "Supressão", "Unterdrückung", "Soppressione" } },
+  prec = { cls = "MAGE", per = 2, pos = { 0, 0, 0 }, icon = "spell_ice_magicdamage",                              -- Mage: +2% spell hit per rank (3)
+    names = { "Precision", "Elemental Precision", "Precisión", "Precisión elemental", "Precisão", "Präzision", "Précision" } },
   dev = { cls = "WARLOCK", per = 1, id = 18130, pos = { 3, 3, 3 }, icon = "spell_fire_flameshock",              -- +1% crit (Destruction spells)
     names = { "Devastation", "Devastación", "Devastação", "Verwüstung", "Dévastation", "Devastazione" } },
 }
 for _, t in pairs(PR.TALENTS) do t.cls = t.cls or "WARRIOR" end
-PR.DEFAULT_RANKS = { anticip = 5, deflect = 5, shieldSpec = 5, tough = 0, cruelty = 5, sup = 5, dev = 5 }
+PR.DEFAULT_RANKS = { anticip = 5, deflect = 5, shieldSpec = 5, tough = 0, cruelty = 5, sup = 5, dev = 5, prec = 3 }
 
 local iconIdCache = {}
 local function iconMatches(tex, wanted)
@@ -835,7 +872,7 @@ function PR.ReadTalents()
     any = true
     rank = tonumber(rank) or 0
     local _, cls = UnitClass("player")
-    local myCls = (cls == "WARLOCK") and "WARLOCK" or "WARRIOR"
+    local myCls = PR.CLASS_SPECS[cls] and cls or "WARRIOR"
     for key, t in pairs(PR.TALENTS) do
       if t.cls == myCls then -- only this class's talents
         if spellID and t.id and spellID == t.id then byId[key] = rank end
@@ -904,6 +941,10 @@ function PR.DumpTalents()
   PR.liveRanks = PR.ReadTalents()
   local R, live = PR.Ranks()
   local how = PR.talentHow or {}
+  if PR.IsMage() then
+    print(P .. (live and "OK" or "DEFAULT") .. string.format(": Precision %d (%s)", R.prec or 0, how.prec or "-"))
+    return
+  end
   if PR.IsWL() then
     print(P .. (live and "OK" or "DEFAULT") .. string.format(": Suppression %d (%s) · Devastation %d (%s)",
       R.sup or 0, how.sup or "-", R.dev or 0, how.dev or "-"))
@@ -916,7 +957,8 @@ end
 
 -- switch the planner to the other supported class (its last used spec)
 function PR.ToggleClass()
-  local cls = PR.SpecClass(PR.spec) == "WARLOCK" and "WARRIOR" or "WARLOCK"
+  local cur, cls = PR.SpecClass(PR.spec), "WARRIOR"
+  for i, c in ipairs(PR.CLASS_ORDER) do if c == cur then cls = PR.CLASS_ORDER[i % #PR.CLASS_ORDER + 1] end end
   local last = PR.char and PR.char.lastSpec and PR.char.lastSpec[cls]
   PR.ApplySpec(last or PR.CLASS_SPECS[cls][1])
 end
@@ -960,7 +1002,10 @@ function PR.Live()
   if PR.IsWL() then
     L.hit = try(GetSpellHitModifier); L.crit = try(GetSpellCritChance, 6)
     L.shadow = try(GetSpellBonusDamage, 6); L.fire = try(GetSpellBonusDamage, 3)
-    if L.shadow and L.fire then L.sp = math.min(L.shadow, L.fire) end
+    L.frost = try(GetSpellBonusDamage, 5); L.arcane = try(GetSpellBonusDamage, 7)
+    if L.shadow and L.fire then L.sp = math.min(L.shadow, L.fire, L.frost or L.fire, L.arcane or L.fire) end
+    local sch = ({ aff = "shadow", demo = "fire", destro = "fire", arcane = "arcane", fire = "fire", frost = "frost" })[PR.spec]
+    L.school = sch and L[sch]
     local _, it = try(UnitStat, "player", 4); L.int = it
     local _, sp = try(UnitStat, "player", 5); L.spi = sp
   end
@@ -1006,22 +1051,54 @@ end
 -- Spell crit = 1.7% + Intellect / 60.6 + gear (+ Devastation for Destruction). WFB weights per spec.
 -- WFB gives hit no weight: up to the cap 1% hit counts as max(14, 1.4 x 1% crit), an estimate.
 PR.WMODEL = { hitCap = 17, baseInt = 125, baseSta = 80, baseCrit = 1.7, intPerCrit = 60.6, dk = 60 }
+PR.CLASS_MODEL = { WARLOCK = { baseInt = 125, baseSta = 80, baseCrit = 1.7, intPerCrit = 60.6 },
+  MAGE = { baseInt = 125, baseSta = 75, baseCrit = 0.2, intPerCrit = 59.5 } }
+-- per spec: the main school and the crit from talents the WFB builds use (assumed, not read)
+PR.CASTER = { aff = { school = "shp" }, demo = { school = "fip" }, destro = { school = "fip" },
+  arcane = { school = "arp", critTal = 9, critNote = "Arcane Instability 3 + Arcane Impact 3", intMult = 1.1 },
+  fire = { school = "fip", critTal = 6, critNote = "Critical Mass 3" }, frost = { school = "frp", critTal = 0 } }
+-- WoW Forever BiS List hit value (EP per 1% up to 17%), from each spec's page
+PR.HIT_EP = { aff = 6.94, demo = 10.81, destro = 11.59, arcane = 16.39, fire = 14.49, frost = 16.69 }
+-- Sorcerer's Regalia (Mage T0.5): 3 pieces = +8 MP5, 6 = +23 spell power
+PR.CASTER_SETS = { ["Sorcerer's Regalia"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23 } } } }
+function PR.CasterSetBonus(cnt)
+  local st = {}
+  for name, list in pairs(PR.CASTER_SETS) do
+    for _, b in ipairs(list) do
+      if (cnt[name] or 0) >= b.need then for k, v in pairs(b.st) do st[k] = (st[k] or 0) + v end end
+    end
+  end
+  return st
+end
 PR.EPW_WL = {
   aff = { sp = 1, shp = 1, fip = 0, int = 0.36, spi = 0.06, crit = 10.109, mp5 = 0.31, pen = 0.28, haste = 3.16 },
   demo = { sp = 1, shp = 0.26, fip = 0.74, int = 0.33, spi = 0.17, crit = 7.79, mp5 = 0.31, pen = 1.37, haste = 5.39 },
   destro = { sp = 1, shp = 0.35, fip = 0.65, int = 0.4, spi = 0.23, crit = 9.68, mp5 = 0.33, pen = 1, haste = 3.15 },
+  arcane = { sp = 1, arp = 0.89, fip = 0.11, int = 0.88, spi = 0.14, sta = 0.1, crit = 10.79, mp5 = 0.18, pen = 1.85, haste = 27.8 },
+  fire = { sp = 1, fip = 0.88, arp = 0.12, int = 0.33, sta = 0.1, crit = 11.43, pen = 2.27, haste = 6.81 },
+  frost = { sp = 1, frp = 1, int = 0.19, sta = 0.1, spi = 0.01, mp5 = 0.01, crit = 9.38, haste = 11.11 },
 }
 function PR.EPWL(o, spec)
   local e, st, W = 0, o.st or {}, PR.EPW_WL[spec] or PR.EPW_WL.destro
   for k, w in pairs(W) do e = e + (st[k] or 0) * w end
   return e + (o.pe or 0)
 end
-function PR.HitW_WL() return math.max(14, (PR.EPW_WL[PR.spec] or PR.EPW_WL.destro).crit * 1.4) end
--- Suppression / Devastation ranks: read from the client, else Demonology 1 (the WFB build) and 5
+function PR.HitW_WL() return PR.HIT_EP[PR.spec] or 10 end
+-- the hit talent of the caster class: Suppression (Warlock, +1%/rank, 5) or Precision (Mage, +2%/rank, 3)
+function PR.HitTalent()
+  if PR.IsMage() then return "prec", "Precision", 2, 3 end
+  return "sup", "Suppression", 1, 5
+end
+-- returns: spell hit % from talents, Devastation rank, live (read from the client), hit talent rank
 function PR.WLRanks()
   local R, live = PR.Ranks()
-  if live then return R.sup or 0, R.dev or 0, true end
-  return PR.spec == "demo" and 1 or 5, 5, false
+  if PR.IsMage() then
+    local r = live and (R.prec or 0) or 3
+    return r * 2, 0, live, r
+  end
+  if live then return R.sup or 0, R.dev or 0, true, R.sup or 0 end
+  local s = PR.spec == "demo" and 1 or 5
+  return s, 5, false, s
 end
 function PR.WLGearCap() local sup = PR.WLRanks(); return math.max(0, PR.WMODEL.hitCap - sup) end
 -- a staff in the main hand leaves the off hand empty
@@ -1032,8 +1109,8 @@ function PR.OHBlocked()
 end
 function PR.CalcWL(overSlot, overOpt)
   local M, W = PR.WMODEL, PR.EPW_WL[PR.spec] or PR.EPW_WL.destro
-  local g = { sp = 0, shp = 0, fip = 0, int = 0, sta = 0, spi = 0, hit = 0, crit = 0, mp5 = 0, haste = 0, pen = 0, armor = 0 }
-  local ep, mh = 0, nil
+  local g = { sp = 0, shp = 0, fip = 0, frp = 0, arp = 0, int = 0, sta = 0, spi = 0, hit = 0, crit = 0, mp5 = 0, haste = 0, pen = 0, armor = 0 }
+  local ep, mh, cnt = 0, nil, {}
   for _, sl in ipairs(PR.SLOTS) do
     if sl.k == "mainhand" then mh = (overSlot == "mainhand" and overOpt) or PR.Selected(sl) end
   end
@@ -1041,7 +1118,7 @@ function PR.CalcWL(overSlot, overOpt)
     local skip = (PR.char.off[sl.k] and overSlot ~= sl.k) or (sl.k == "offhand" and mh and mh.two)
     if not skip then
       local o = (overSlot == sl.k and overOpt) or PR.Selected(sl)
-      if o then ep = ep + PR.EP(o, sl.k) end
+      if o then ep = ep + PR.EP(o, sl.k); if o.set then cnt[o.set] = (cnt[o.set] or 0) + 1 end end
       local ench = PR.useEnchants and sl.ench and sl.ench.st and not (sl.k == "mainhand" and not (o and o.two))
       for k in pairs(g) do
         g[k] = g[k] + ((o and o.st and o.st[k]) or 0)
@@ -1049,12 +1126,16 @@ function PR.CalcWL(overSlot, overOpt)
       end
     end
   end
+  for k, v in pairs(PR.CasterSetBonus(cnt)) do g[k] = (g[k] or 0) + v; ep = ep + v * (W[k] or 0) end
   local sup, dev = PR.WLRanks()
   ep = ep + math.min(g.hit, PR.WLGearCap()) * PR.HitW_WL()
-  local int = M.baseInt + g.int
+  local C = PR.CASTER[PR.spec] or PR.CASTER.destro
+  local CM = PR.CLASS_MODEL[PR.IsMage() and "MAGE" or "WARLOCK"]
+  local int = math.floor((CM.baseInt + g.int) * (C.intMult or 1) + 0.5)
   local sp = g.sp + (PR.spec == "demo" and M.dk or 0)
-  return { wl = true, hit = g.hit + sup, ghit = g.hit, sp = sp, shadow = sp + g.shp, fire = sp + g.fip, int = int,
-    sta = M.baseSta + g.sta, spi = g.spi, crit = M.baseCrit + int / M.intPerCrit + g.crit + (PR.spec == "destro" and dev or 0),
+  return { wl = true, hit = g.hit + sup, ghit = g.hit, sp = sp, shadow = sp + g.shp, fire = sp + g.fip, frost = sp + g.frp, arcane = sp + g.arp,
+    school = sp + (g[C.school] or 0), int = int, sta = CM.baseSta + g.sta, spi = g.spi,
+    crit = CM.baseCrit + int / CM.intPerCrit + g.crit + (PR.spec == "destro" and dev or 0) + (C.critTal or 0),
     mp5 = g.mp5, pen = g.pen, haste = g.haste, armor = g.armor, ep = ep }
 end
 
@@ -1238,6 +1319,7 @@ PR.WEB_URL = "https://difusbisproroute.github.io/"
 PR.SIM_URL = "https://www.wowsims.com/forever/warrior/protection/"
 PR.SIM_URL_FURY = "https://www.wowsims.com/forever/warrior/dps/"
 PR.SIM_URL_WL = "https://www.wowsims.com/forever/warlock/dps/"
+PR.SIM_URL_MG = "https://www.wowsims.com/forever/mage/dps/"
 PR.WS_ORDER = { "head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet",
   "finger1", "finger2", "trinket1", "trinket2", "mainhand", "offhand", "ranged" }
 
@@ -1297,9 +1379,9 @@ function PR.SimURL()
     end
     pbMsg(eq, 1, it)
   end
-  local pl = {}; pbInt(pl, 54, 2); pbMsg(pl, 3, eq)        -- player: class Warrior, equipment
+  local pl = {}; pbInt(pl, 54, 2); if PR.IsMage() then pbInt(pl, 1, 4) end; pbMsg(pl, 3, eq) -- the Mage sim needs a race (4)        -- player: class Warrior, equipment
   local set = {}; pbInt(set, 15, 2); pbMsg(set, 3, pl)      -- settings: player
-  return (PR.IsWL() and PR.SIM_URL_WL or PR.IsFury() and PR.SIM_URL_FURY or PR.SIM_URL) .. "?i=g#" .. base64(zlibStored(set))
+  return (PR.IsMage() and PR.SIM_URL_MG or PR.IsWL() and PR.SIM_URL_WL or PR.IsFury() and PR.SIM_URL_FURY or PR.SIM_URL) .. "?i=g#" .. base64(zlibStored(set))
 end
 
 -- ---------------------------------------------------------------------------
@@ -1329,8 +1411,9 @@ function PR.Export()
 end
 -- Warlock talents, only when they were read from the client (the web marks them "read from the addon")
 function PR.ExportTalWL()
-  local sup, dev, live = PR.WLRanks()
+  local sup, dev, live, rank = PR.WLRanks()
   if not live then return "t=" end
+  if PR.IsMage() then return string.format("t=prec%d", rank) end
   return string.format(PR.spec == "demo" and "t=supD%d,dev%d" or "t=sup%d,dev%d", sup, dev)
 end
 
@@ -1384,10 +1467,10 @@ function PR.Init()
   c.showDone = (c.showDone == nil) and true or c.showDone
   PR.char = c
   local class = PR.PlayerClass()
-  local specs = PR.ClassSpecs(class == "WARLOCK" and "WARLOCK" or "WARRIOR")
+  local specs = PR.ClassSpecs(PR.MyClass())
   if not c.selBySpec then c.selBySpec = { [specs[1]] = c.sel } end
   PR.ApplySpec(c.spec or specs[1])
-  if class ~= "WARRIOR" and class ~= "WARLOCK" then print("|cffc69b6dDifu'sBisProRoute|r: " .. PR.T("notSupported")) end
+  if not PR.CLASS_SPECS[class] then print("|cffc69b6dDifu'sBisProRoute|r: " .. PR.T("notSupported")) end
 end
 
 local function scanBank()
@@ -1396,7 +1479,7 @@ local function scanBank()
     local inBank = (GetItemCount(id, true) or 0) - (GetItemCount(id) or 0)
     PR.char.bank[id] = inBank > 0 or nil
   end
-  for _, id in ipairs(PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do
+  for _, id in ipairs(PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do
     local inBank = (GetItemCount(id, true) or 0) - (GetItemCount(id) or 0)
     PR.char.bank[id] = inBank > 0 or nil
   end

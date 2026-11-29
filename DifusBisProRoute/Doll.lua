@@ -50,7 +50,7 @@ local SECTIONS_FURY = {
 local SECTIONS_WL = {
   { title = "secCapsWL", bars = { { "hit", "hitWL", "hitCap", fmtPct1 } } },
   { title = "secSpellWL", lines = {
-    { "sp", "spL", fmtInt, true }, { "shadow", "shadowL", fmtInt }, { "fire", "fireSpL", fmtInt },
+    { "sp", "spL", fmtInt, true }, { "school", "schoolL", fmtInt },
     { "crit", "critWL", fmtPct2, true }, { "ep", "epL", fmtPct1Plain, true } } },
   { title = "secMiscWL", lines = {
     { "int", "intT", fmtInt }, { "sta", "staL", fmtInt }, { "spi", "spiT", fmtInt }, { "mp5", "mp5L", fmtInt }, { "pen", "penL", fmtInt } } },
@@ -133,8 +133,12 @@ function UI.UpdateStats()
   st.model:SetText(PR.T(wl and "modelWL" or fury and "modelF" or "model"))
   local R, live = PR.Ranks()
   if wl then
-    local sup, dev = PR.WLRanks()
-    st.talents:SetText(live and string.format(PR.T("talentsLiveWL"), sup, dev) or ("|cffe5604f" .. string.format(PR.T("talentsDefWL"), sup) .. "|r"))
+    local _, dev, _, rank = PR.WLRanks()
+    local _, tn, _, mx = PR.HitTalent()
+    local txt = string.format("%s %d/%d", tn, rank, mx) .. (PR.spec == "destro" and string.format(" · Devastation %d/5", dev) or "")
+    local C = PR.CASTER[PR.spec]
+    if C and (C.critTal or 0) > 0 then txt = txt .. "  |cff9d9d9d(" .. string.format(PR.T("mageCritNote"), C.critNote, C.critTal) .. ")|r" end
+    st.talents:SetText(live and string.format(PR.T("talentsLiveWL"), txt) or ("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r"))
   elseif fury then
     st.talents:SetText(live and string.format(PR.T("talentsLiveF"), R.cruelty or 0) or ("|cffe5604f" .. PR.T("talentsDefF") .. "|r"))
   else
@@ -163,8 +167,9 @@ function UI.UpdateStats()
         if key == "D" then row.note:SetText(v.crit <= 0 and PR.T("critImm") or string.format(PR.T("critN"), v.crit))
         elseif key == "full" then row.note:SetText(string.format(PR.T("sbN"), v.full + 75))
         elseif key == "hit" and wl then
-          local sup, _, liveT = PR.WLRanks()
-          row.note:SetText(string.format(PR.T("hitNoteWL"), sup, PR.T(liveT and "talRead" or "talAssumed"), sup, v.ghit or 0))
+          local sup, _, liveT, rank = PR.WLRanks()
+          local _, tn, _, mx = PR.HitTalent()
+          row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T(liveT and "talRead" or "talAssumed"), sup, v.ghit or 0))
         elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end
@@ -195,7 +200,8 @@ local function equippedEnch(k)
   if PR.OtherClass() then return nil end -- planning another class: your gear does not apply
   local link = INV[k] and GetInventoryItemLink and GetInventoryItemLink("player", INV[k])
   if not link then return nil end
-  return tonumber(link:match("item:%d+:(%d*)") or "") or 0
+  local id, en = link:match("item:(%d+):(%d*)")
+  return tonumber(en or "") or 0, tonumber(id)
 end
 
 local function slotButton(parent, key, side)
@@ -247,7 +253,10 @@ local function slotButton(parent, key, side)
 end
 
 local function refreshSlot(b)
-  local sl = slotByKey(b.key); local o = PR.Selected(sl)
+  local sl = slotByKey(b.key)
+  if not sl then b:Hide(); b.label:Hide(); return end -- the spec has no such slot (a Mage has no off hand)
+  b:Show()
+  local o = PR.Selected(sl)
   b.icon:SetTexture(PR.GetItemIcon(o.id) or 134400)
   local c = ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[o.q or 1]
   if c then b.border:SetVertexColor(c.r, c.g, c.b) end
@@ -256,12 +265,19 @@ local function refreshSlot(b)
   b.off:SetShown(PR.char.off[b.key] and true or false)
   b.icon:SetDesaturated(PR.char.off[b.key] and true or false)
   local en = plannedEnch(sl, o)
-  b.ench:SetShown(en and true or false)
+  -- enchant badge only as a warning: the piece you have equipped in this slot has no enchant
+  b.ench:SetShown(en and equippedEnch(b.key) == 0 or false)
+  b.ench:SetVertexColor(1, 0.3, 0.25)
+  -- like the web: SLOT (grey) / item name (quality colour) / EP / enchant. The icon already carries the
+  -- "you own it" check; the enchant line gets its own check only when the planned item is equipped and enchanted.
+  local own = ""
+  local enTag = ""
   if en then
-    if equippedEnch(b.key) == 0 then b.ench:SetVertexColor(1, 0.3, 0.25) else b.ench:SetVertexColor(1, 1, 1) end
+    local eqEn, eqId = equippedEnch(b.key)
+    if eqId == o.id then
+      enTag = (eqEn and eqEn > 0) and "  |TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t" or ("  |cffe5604f" .. PR.T("enchMissShort") .. "|r")
+    end
   end
-  -- like the web: SLOT (grey) / item name (quality colour) / EP (+ ready check when you own it)
-  local own = PR.Has(o.id) and "  |TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t" or ""
   if b.key == "offhand" and PR.OHBlocked() then
     b.icon:SetTexture(134400); b.icon:SetDesaturated(true); b.off:Show(); b.check:Hide(); b.warn:Hide()
     b.label:SetText("|cff9d9d9d" .. string.upper(PR.tx(sl.n)) .. "|r\n|cff9d9d9d" .. PR.T("ohTwo") .. "|r")
@@ -270,7 +286,7 @@ local function refreshSlot(b)
   else
     b.label:SetText("|cff9d9d9d" .. string.upper(PR.tx(sl.n)) .. "|r\n" .. H().qualityHex(o.q) .. PR.ItemName(o.id) ..
       "|r\n|cffc69b6d" .. string.format("%.1f EP", PR.EP(o, sl.k)) .. "|r" .. own ..
-      (en and ("\n|cff1eff00" .. shortEnch(en.n) .. "|r") or ""))
+      (en and ("\n|cff1eff00" .. shortEnch(en.n) .. "|r" .. enTag) or ""))
   end
   b.label:SetWordWrap(true)
 end
@@ -426,7 +442,7 @@ function UI.UpdateDoll()
   local roomy = d.statsW <= H().ROW_W - 2 * (SLOT_SIZE + 160)
   for k, b in pairs(d.slots) do
     refreshSlot(b)
-    b.label:SetShown(roomy or b.side == "bottom")
+    b.label:SetShown((roomy or b.side == "bottom") and slotByKey(b.key) ~= nil)
   end
   for _, sheet in pairs(UI.statsBySpec) do sheet:Hide() end
   if UI.statsBySpec[PR.spec] then UI.statsBySpec[PR.spec]:Show() end

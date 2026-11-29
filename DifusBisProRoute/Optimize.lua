@@ -109,6 +109,10 @@ local function readTooltip(link)
         local function grab(pat) local v = line:match(pat); return v and num(v) end
         local shp = grab("Shadow spells and effects by up to (%d+)") or grab("Sombra.-hasta (%d+)")
         local fip = grab("Fire spells and effects by up to (%d+)") or grab("Fuego.-hasta (%d+)")
+        local frp = grab("Frost spells and effects by up to (%d+)") or grab("Escarcha.-hasta (%d+)")
+        local arp = grab("Arcane spells and effects by up to (%d+)") or grab("Arcano.-hasta (%d+)")
+        if frp then st.frp = (st.frp or 0) + frp; skip = true end
+        if arp then st.arp = (st.arp or 0) + arp; skip = true end
         local shit = grab("chance to hit with spells by ([%d%.,]+)%%") or grab("golpear con hechizos.-([%d%.,]+)%%")
         local scrit = grab("critical strike with spells by ([%d%.,]+)%%") or grab("cr[ií]tico con hechizos.-([%d%.,]+)%%")
         if shp then st.shp = (st.shp or 0) + shp; skip = true end
@@ -242,7 +246,7 @@ function PR.OwnedCandidates()
       o = { st = r.st, dps = r.dps, spd = r.spd, two = (equipLoc == "INVTYPE_2HWEAPON") or nil }
     end
     local est, eid, en = enchantStats(link, id)
-    o.baseSt, o.ench, o.enchN = o.st, eid, en
+    o.baseSt, o.ench, o.enchN, o.enchSt = o.st, eid, en, est
     if est then o.st = addStats(o.st, est) end
     o.id, o.link, o.q, o.n, o.loc, o.spec = id, link, q, name, loc, PR.spec
     o.key = key .. ":" .. eid
@@ -360,6 +364,9 @@ function UI.BuildOpt(parent)
     r.name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); r.name:SetPoint("LEFT", 114, 0); r.name:SetWidth(220); r.name:SetJustifyH("LEFT"); r.name:SetWordWrap(false)
     r.stats = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); r.stats:SetPoint("LEFT", 338, 0); r.stats:SetWidth(120); r.stats:SetJustifyH("LEFT")
     r.loc = r:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); r.loc:SetPoint("RIGHT", -6, 0); r.loc:SetJustifyH("RIGHT")
+    -- enchant column: what the item has, or what is missing
+    r.ench = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); r.ench:SetPoint("LEFT", 466, 0); r.ench:SetWidth(270)
+    r.ench:SetJustifyH("LEFT"); r.ench:SetWordWrap(false)
     local hl = r:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 0.82, 0, 0.08)
     r:SetScript("OnEnter", function(self)
       if self.link then
@@ -385,6 +392,32 @@ local function locText(loc)
   elseif loc == "bank" then return "|cff4fc3f7" .. PR.T("locBank") .. "|r" end
   return ""
 end
+local function shortEnch(n) return n and (n:match("^Enchant [%a ]- %- (.+)$") or n) end
+-- short text of an enchant's stats when we do not know its name (e.g. "+8 Sta")
+local ST_SHORT = { sta = "Sta", str = "Str", agi = "Agi", def = "Def", armor = "Armor", hit = "Hit", int = "Int", spi = "Spi", sp = "SP",
+  bv = "BV", dodge = "Dodge", parry = "Parry", ap = "AP", crit = "Crit", hp5 = "HP5", mp5 = "MP5", nr = "NR", fr = "FR" }
+local function enchStatText(st)
+  local t = {}
+  for k, v in pairs(st or {}) do t[#t + 1] = string.format("+%g %s", v, ST_SHORT[k] or k) end
+  table.sort(t)
+  return table.concat(t, " · ")
+end
+-- enchant cell: green check + name (grey note when it is not the guide's), red "missing" + the guide's enchant
+local function enchCell(sl, o)
+  local guide = sl and sl.ench
+  if PR.IsWL() and sl and sl.k == "mainhand" and not o.two then guide = nil end
+  if (o.ench or 0) > 0 then
+    local name = o.enchN or (guide and guide.ws == o.ench and guide.n) or enchStatText(o.enchSt)
+    if name == "" then name = PR.T("enchOther") end
+    local t = "|TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t |cff1eff00" .. shortEnch(name) .. "|r"
+    if guide and guide.ws ~= o.ench then t = t .. "  |cff9d9d9d(" .. PR.T("enchGuide") .. ": " .. shortEnch(guide.n) .. ")|r" end
+    return t
+  elseif guide then
+    return "|cffe5604f" .. PR.T("noEnch") .. "|r  |cffffd100" .. shortEnch(guide.n) .. "|r"
+  end
+  return ""
+end
+
 local function statText(o)
   local st, t = (o and o.st) or {}, {}
   if (st.def or 0) > 0 then t[#t + 1] = "Def +" .. st.def end
@@ -428,13 +461,14 @@ function UI.UpdateOpt()
     local cur = res.cur[k]
     r.slot:SetText(sl and string.upper(PR.tx(sl.n)) or k)
     if PR.char.off[k] then
-      r.icon:SetTexture(134400); r.name:SetText("|cff9d9d9d" .. PR.T("offTag") .. "|r"); r.stats:SetText(""); r.loc:SetText(""); r.link = nil; r.enchHint = nil
+      r.icon:SetTexture(134400); r.name:SetText("|cff9d9d9d" .. PR.T("offTag") .. "|r"); r.stats:SetText(""); r.ench:SetText(""); r.loc:SetText(""); r.link = nil; r.enchHint = nil
       r:SetBackdropBorderColor(0.3, 0.3, 0.32, 0.6)
     elseif o then
       r.icon:SetTexture(PR.GetItemIcon(o.id) or 134400)
       r.name:SetText(UI.H.qualityHex(o.q) .. (o.n or PR.ItemName(o.id)) .. "|r")
-      local miss = sl and sl.ench and (o.ench or 0) == 0
-      r.stats:SetText(statText(o) .. (miss and ("  |cffe5604f" .. PR.T("noEnch") .. "|r") or ""))
+      local miss = sl and sl.ench and (o.ench or 0) == 0 and not (PR.IsWL() and k == "mainhand" and not o.two)
+      r.stats:SetText(statText(o))
+      r.ench:SetText(enchCell(sl, o))
       r.enchHint = miss and sl.ench.n or nil
       local sib = ({ finger1 = "finger2", finger2 = "finger1", trinket1 = "trinket2", trinket2 = "trinket1" })[k]
       local swap = (not cur or cur.id ~= o.id) and not (sib and res.cur[sib] and res.cur[sib].id == o.id)
@@ -443,7 +477,7 @@ function UI.UpdateOpt()
       r.link = o.link
       if swap then r:SetBackdropBorderColor(1, 0.82, 0, 0.9) else r:SetBackdropBorderColor(0.3, 0.3, 0.32, 0.6) end
     else
-      r.icon:SetTexture(134400); r.name:SetText("|cff9d9d9d" .. PR.T("optNone") .. "|r"); r.stats:SetText(""); r.loc:SetText(""); r.link = nil; r.enchHint = nil
+      r.icon:SetTexture(134400); r.name:SetText("|cff9d9d9d" .. PR.T("optNone") .. "|r"); r.stats:SetText(""); r.ench:SetText(""); r.loc:SetText(""); r.link = nil; r.enchHint = nil
       r:SetBackdropBorderColor(0.3, 0.3, 0.32, 0.6)
     end
     r:Show()

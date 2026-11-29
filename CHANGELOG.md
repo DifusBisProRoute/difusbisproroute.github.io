@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.17
+- **Mage**: new Arcane, Fire and Frost routes, in the addon and on the web guide. The class button now cycles Warrior > Warlock > Mage, so any character can plan any of the three classes.
+- Mage model: 17% spell hit cap against level 63 bosses; Precision (read from your talents, 3/3 = 6%) counts towards it. Spell power plus the spec's school damage (Arcane, Fire or Frost), spell crit with the talent crit the WoW Forever BiS List builds use (Arcane: Arcane Instability + Arcane Impact, Fire: Critical Mass), Arcane Mind for Arcane, and EP with the WoW Forever BiS List weights of each spec.
+- Sorcerer's Regalia (Mage T0.5) set bonuses count in the stats and the optimizer (3 pieces: +8 MP5, 6 pieces: +23 spell power). Mage route: Sorcerer's / Magister's (T0.5 / T0) steps, The Arcanist's Cookbook, Destroy Morphaz, Water of Hyjal and other new steps. The WoWSims link opens the Mage sim.
+- Warlock: hit is now valued with WoW Forever BiS List's own hit weights (Affliction 6.94, Demonology 10.81, Destruction 11.59 EP per 1%) instead of our estimate.
+
+## 1.0.16
+- Gear tab: one check per slot (on the icon, when you own the item). The enchant line gets its own check only when that item is equipped and enchanted, or "(missing)" when it is equipped without one; the small red enchant icon only shows when the piece you have equipped in that slot has no enchant.
+- Optimize tab: new enchant column. It shows the enchant each item has (green check), with the guide's enchant in grey when yours is a different one, or "NO ENCHANT" plus the enchant the guide recommends.
+
 ## 1.0.15
 - Protection: the optimizer and the stats now count the **Battlegear of Heroism** set bonuses (4 pieces: proc heal + 10 rage, est. 4.7 EP; 6 pieces: +20 Strength). The Optimal preset now picks 7 Heroism pieces (Alliance) or 6 (Horde) and still reaches 440 Defense + 8% hit: +26 to +34 Strength and +52 to +68 attack power (more threat), more avoidance, about the same Stamina.
 

@@ -76,6 +76,9 @@ local SPEC_INFO = {
   aff = { tab = 1, name = "Affliction", icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", bg = "WarlockCurses" },
   demo = { tab = 2, name = "Demonology", icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis", bg = "WarlockSummoning" },
   destro = { tab = 3, name = "Destruction", icon = "Interface\\Icons\\Spell_Shadow_RainOfFire", bg = "WarlockDestruction" },
+  arcane = { tab = 1, name = "Arcane", icon = "Interface\\Icons\\Spell_Holy_MagicalSentry", bg = "MageArcane" },
+  fire = { tab = 2, name = "Fire", icon = "Interface\\Icons\\Spell_Fire_FireBolt02", bg = "MageFire" },
+  frost = { tab = 3, name = "Frost", icon = "Interface\\Icons\\Spell_Frost_FrostBolt02", bg = "MageFrost" },
 }
 local function specInfo(spec)
   -- GetTalentTabInfo returns different shapes per client; read it defensively
@@ -89,7 +92,7 @@ local function specInfo(spec)
     local v = vals[k]
     if type(v) == "string" then
       if v:find("Interface") or v:find("\\") then info.icon = v
-      elseif v:find("^Warrior") or v:find("^Warlock") then info.bg = v
+      elseif v:find("^Warrior") or v:find("^Warlock") or v:find("^Mage") then info.bg = v
       elseif #v < 32 then names[#names + 1] = v end
     elseif type(v) == "number" then
       if v > 1000 then info.iconId = info.iconId or v
@@ -115,7 +118,7 @@ local function applyArt(f, area)
   local low = bg:lower()
   -- 1) atlases used by newer talent UIs
   if C_Texture and C_Texture.GetAtlasInfo then
-    local cl = PR.IsWL() and "warlock-destruction" or "warrior-protection"
+    local cl = PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
     for _, a in ipairs({ "talents-background-" .. low, "talents-background-" .. cl,
       "talentframe-background-" .. cl, "spec-background-" .. cl }) do
       if C_Texture.GetAtlasInfo(a) then
@@ -127,7 +130,7 @@ local function applyArt(f, area)
     end
   end
   -- 2) single-file backgrounds
-  local cl2 = PR.IsWL() and "warlock-destruction" or "warrior-protection"
+  local cl2 = PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
   for _, path in ipairs({ "Interface\\TalentFrame\\" .. bg, "Interface\\TalentFrame\\bg-" .. cl2,
     "Interface\\TalentFrame\\talentbg-" .. cl2 }) do
     if fileExists(path) then
@@ -292,7 +295,7 @@ function UI.Build()
     return b
   end
   f.specBtns = {}
-  for _, cls in ipairs({ "WARRIOR", "WARLOCK" }) do
+  for _, cls in ipairs(PR.CLASS_ORDER) do
     for _, key in ipairs(PR.CLASS_SPECS[cls]) do f.specBtns[key] = specBtn(key, PR.T("spec_" .. key)) end
   end
   -- class switch: plan the other class (shows its name), like the web's class dropdown
@@ -531,7 +534,7 @@ function UI.Relabel()
   f.band.specName, f.band.specPoints = sp.name, sp.points
   if f.band.ring then f.band.ring:SetTexture(sp.icon) end
   f.band.spec:SetText(f.band.specName)
-  f.band.sub:SetText(PR.T(PR.IsWL() and "bandSubWL" or PR.IsFury() and "bandSubF" or "bandSub"))
+  f.band.sub:SetText(PR.IsWL() and string.format(PR.T("bandSubWL"), PR.T("cls_" .. PR.SpecClass(PR.spec))) or PR.T(PR.IsFury() and "bandSubF" or "bandSub"))
   f.band.pts:SetText(f.band.specPoints and f.band.specPoints > 0 and tostring(f.band.specPoints) or "")
   if f.specBtns then
     -- only the specs of the class being planned, right to left before the language button
@@ -545,7 +548,9 @@ function UI.Relabel()
     end
     if f.clsBtn then
       f.clsBtn:ClearAllPoints(); f.clsBtn:SetPoint("RIGHT", -x, 2)
-      f.clsBtn:SetText(PR.T(cls == "WARLOCK" and "cls_WARRIOR" or "cls_WARLOCK") .. " >")
+      local nxt = "WARRIOR"
+      for i, c in ipairs(PR.CLASS_ORDER) do if c == cls then nxt = PR.CLASS_ORDER[i % #PR.CLASS_ORDER + 1] end end
+      f.clsBtn:SetText(PR.T("cls_" .. nxt) .. " >")
     end
   end
   f.tabs.gear:SetText("|TInterface\\Icons\\INV_Chest_Plate03:18:18:0:0|t  " .. PR.T("gear"))
@@ -716,12 +721,14 @@ local function presetItems()
   local L = {
     { header = PR.T("pgLists") },
     { key = "wfb", label = "WoW Forever BiS List", run = function() PR.ApplyTag("wfb" .. PR.faction) end },
-    { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end },
   }
+  if not PR.IsMage() then -- wowtbc.gg has no Mage list here
+    L[#L + 1] = { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end }
+  end
   local function say(fmt, v) print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T(fmt), v)) end
   local function sayWL()
     local c = PR.Calc()
-    print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("doneWL"), c.hit, math.floor((PR.spec == "aff" and c.shadow or c.fire) + 0.5), c.crit, math.floor(c.ep + 0.5)))
+    print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("doneWL"), c.hit, math.floor((c.school or c.sp) + 0.5), c.crit, math.floor(c.ep + 0.5)))
   end
   if PR.IsWL() then
     L[#L + 1] = { header = PR.T("pgOptWL") }

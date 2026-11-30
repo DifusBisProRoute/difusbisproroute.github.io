@@ -240,9 +240,14 @@ local function slotButton(parent, key, side)
     if en then
       GameTooltip:AddLine(" ")
       GameTooltip:AddLine(PR.T("enchL") .. ": " .. en.n, 0.12, 1, 0.12, true)
+      -- the item link carries the enchant effect id, the same id the guide keeps (WoWSims "ws")
       local eq = equippedEnch(key)
       if eq == 0 then GameTooltip:AddLine(PR.T("enchMissNow"), 1, 0.4, 0.3, true)
-      elseif eq then GameTooltip:AddLine(PR.T("enchHasNow"), 0.6, 0.6, 0.6, true) end
+      elseif eq and eq == en.ws then GameTooltip:AddLine(PR.T("enchHasNow"), 0.12, 1, 0.12, true)
+      elseif eq then
+        GameTooltip:AddLine(PR.T("enchWrongNow"), 1, 0.65, 0.1, true)
+        GameTooltip:AddLine(string.format("enchant id %d / %d", eq, en.ws or 0), 0.5, 0.5, 0.5) -- yours / the guide's, to report a mismatch
+      end
     end
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(string.format(PR.T("slotHint"), #PR.OptsFor(sl)), 1, 0.82, 0, true)
@@ -265,9 +270,10 @@ local function refreshSlot(b)
   b.off:SetShown(PR.char.off[b.key] and true or false)
   b.icon:SetDesaturated(PR.char.off[b.key] and true or false)
   local en = plannedEnch(sl, o)
-  -- enchant badge only as a warning: the piece you have equipped in this slot has no enchant
-  b.ench:SetShown(en and equippedEnch(b.key) == 0 or false)
-  b.ench:SetVertexColor(1, 0.3, 0.25)
+  -- enchant badge only as a warning: your equipped piece in this slot lacks the guide's enchant
+  local eqE = en and equippedEnch(b.key)
+  b.ench:SetShown(eqE ~= nil and eqE ~= false and eqE ~= en.ws)
+  if eqE == 0 then b.ench:SetVertexColor(1, 0.3, 0.25) else b.ench:SetVertexColor(1, 0.65, 0.1) end -- red: none, orange: another one
   -- like the web: SLOT (grey) / item name (quality colour) / EP / enchant. The icon already carries the
   -- "you own it" check; the enchant line gets its own check only when the planned item is equipped and enchanted.
   local own = ""
@@ -275,7 +281,9 @@ local function refreshSlot(b)
   if en then
     local eqEn, eqId = equippedEnch(b.key)
     if eqId == o.id then
-      enTag = (eqEn and eqEn > 0) and "  |TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t" or ("  |cffe5604f" .. PR.T("enchMissShort") .. "|r")
+      if eqEn == en.ws then enTag = "  |TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t"
+      elseif eqEn and eqEn > 0 then enTag = "  |cffffa61a" .. PR.T("enchWrongShort") .. "|r"
+      else enTag = "  |cffe5604f" .. PR.T("enchMissShort") .. "|r" end
     end
   end
   if b.key == "offhand" and PR.OHBlocked() then

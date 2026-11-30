@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.19
+- Protection enchants: the **Wild Leather Armor Kit** (+4 Defense, +10 Stamina) has no known source in Forever yet (its pattern has no vendor, drop or quest in the game data), so chest, hands, legs and feet now use enchants you can get now: Enchant Chest - Greater Stats, Rugged Armor Kit, Lesser Arcanum of Voracity and Enchant Boots - Greater Stamina.
+- Without the kits' 16 Defense, the optimized presets still reach 440 Defense + 8% hit with more Defense from gear: Optimal 733 EP (Alliance, 4 Heroism pieces) and 729 EP (Horde, 2 pieces).
+- Nature and Fire resistance presets re-found for 440 Defense (one set per faction): Nature 83 (Alliance) / 73 (Horde), Fire 98.
+
+## 1.0.18
+- Enchant check: it now compares the enchant on your equipped piece with the one the guide recommends. Check only when it is that enchant; "(other)" in orange when the piece has a different enchant (the tooltip names both), "(missing)" in red when it has none. Same in the Optimize tab, which also shows the guide's enchant next to yours.
+
 ## 1.0.17
 - **Mage**: new Arcane, Fire and Frost routes, in the addon and on the web guide. The class button now cycles Warrior > Warlock > Mage, so any character can plan any of the three classes.
 - Mage model: 17% spell hit cap against level 63 bosses; Precision (read from your talents, 3/3 = 6%) counts towards it. Spell power plus the spec's school damage (Arcane, Fire or Frost), spell crit with the talent crit the WoW Forever BiS List builds use (Arcane: Arcane Instability + Arcane Impact, Fire: Critical Mass), Arcane Mind for Arcane, and EP with the WoW Forever BiS List weights of each spec.

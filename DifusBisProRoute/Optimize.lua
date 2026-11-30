@@ -409,9 +409,11 @@ local function enchCell(sl, o)
   if (o.ench or 0) > 0 then
     local name = o.enchN or (guide and guide.ws == o.ench and guide.n) or enchStatText(o.enchSt)
     if name == "" then name = PR.T("enchOther") end
-    local t = "|TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t |cff1eff00" .. shortEnch(name) .. "|r"
-    if guide and guide.ws ~= o.ench then t = t .. "  |cff9d9d9d(" .. PR.T("enchGuide") .. ": " .. shortEnch(guide.n) .. ")|r" end
-    return t
+    -- check only when it is the guide's enchant (same effect id); another enchant shows in orange with the guide's one
+    if not guide or guide.ws == o.ench then
+      return "|TInterface\\RAIDFRAME\\ReadyCheck-Ready:12:12|t |cff1eff00" .. shortEnch(name) .. "|r"
+    end
+    return "|cffffa61a" .. shortEnch(name) .. "|r  |cffe5604f" .. PR.T("enchWrongShort") .. "|r  |cffffd100" .. PR.T("enchGuide") .. ": " .. shortEnch(guide.n) .. "|r"
   elseif guide then
     return "|cffe5604f" .. PR.T("noEnch") .. "|r  |cffffd100" .. shortEnch(guide.n) .. "|r"
   end

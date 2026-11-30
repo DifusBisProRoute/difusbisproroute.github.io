@@ -88,7 +88,7 @@ addL("es", {
   cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", cls_MAGE = "Mage", clsTip = "Planear otra clase",
   spec_arcane = "Arcano", spec_fire = "Fuego", spec_frost = "Escarcha", arcaneL = "Daño Arcano", frostL = "Daño de Escarcha",
   mageCritNote = "Crítico de talentos asumido: %s (+%d%%)",
-  enchL = "Enchant", enchMissNow = "Tu pieza equipada en este slot no tiene enchant.", enchHasNow = "Tu pieza equipada en este slot ya tiene enchant.", enchMissShort = "(falta)", enchGuide = "guía", enchOther = "con enchant",
+  enchL = "Enchant", enchMissNow = "Tu pieza equipada en este slot no tiene enchant.", enchHasNow = "Tu pieza equipada en este slot ya tiene este enchant.", enchWrongNow = "Tu pieza equipada en este slot tiene otro enchant, no el de la guía.", enchWrongShort = "(otro)", enchMissShort = "(falta)", enchGuide = "guía", enchOther = "con enchant",
   spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Afli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Aflicción", specN_demo = "Demonología", specN_destro = "Destrucción",
   bandSubWL = "Ruta pre-raid de %s · WoW Forever", notSupported = "Difu'sBisProRoute tiene rutas para Warrior, Warlock y Mage; esta clase usa los datos de Warrior.",
@@ -108,7 +108,7 @@ addL("en", {
   cls_WARRIOR = "Warrior", cls_WARLOCK = "Warlock", cls_MAGE = "Mage", clsTip = "Plan another class",
   spec_arcane = "Arcane", spec_fire = "Fire", spec_frost = "Frost", arcaneL = "Arcane damage", frostL = "Frost damage",
   mageCritNote = "Assumed crit from talents: %s (+%d%%)",
-  enchL = "Enchant", enchMissNow = "Your equipped piece in this slot has no enchant.", enchHasNow = "Your equipped piece in this slot is already enchanted.", enchMissShort = "(missing)", enchGuide = "guide", enchOther = "enchanted",
+  enchL = "Enchant", enchMissNow = "Your equipped piece in this slot has no enchant.", enchHasNow = "Your equipped piece in this slot already has this enchant.", enchWrongNow = "Your equipped piece in this slot has another enchant, not the guide's.", enchWrongShort = "(other)", enchMissShort = "(missing)", enchGuide = "guide", enchOther = "enchanted",
   spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Affli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Affliction", specN_demo = "Demonology", specN_destro = "Destruction",
   bandSubWL = "%s pre-raid route · WoW Forever", notSupported = "Difu'sBisProRoute has routes for Warrior, Warlock and Mage; this class uses the Warrior data.",
@@ -402,7 +402,8 @@ end
 function PR.ApplyRes(kind)
   local set = PR.RES_SETS and PR.RES_SETS[kind]
   if not set then return end
-  for k, id in pairs(set) do PR.char.sel[k] = id end
+  set = set[PR.faction] or set -- one set per faction (1.0.19)
+  for k, id in pairs(set) do PR.char.sel[k] = id; PR.char.off[k] = nil end
   local c = PR.Calc()
   return kind == "nr" and c.nr or c.fr, c.hit, c.D
 end

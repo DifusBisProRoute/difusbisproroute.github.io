@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.20
+Republish of 1.0.18 and 1.0.19 (the v1.0.19 tag pointed to a commit without the new files, so it never reached CurseForge):
+- Protection enchants: the Wild Leather Armor Kit has no known source in Forever yet, so chest, hands, legs and feet use Enchant Chest - Greater Stats, Rugged Armor Kit, Lesser Arcanum of Voracity and Enchant Boots - Greater Stamina. The optimized presets still reach 440 Defense + 8% hit; the Nature and Fire resistance presets were re-found for 440 Defense (one set per faction).
+- Enchant check: a check only when your equipped piece has the guide's enchant; "(other)" in orange for a different enchant, "(missing)" in red for none. Same in the Optimize tab.
+
 ## 1.0.19
 - Protection enchants: the **Wild Leather Armor Kit** (+4 Defense, +10 Stamina) has no known source in Forever yet (its pattern has no vendor, drop or quest in the game data), so chest, hands, legs and feet now use enchants you can get now: Enchant Chest - Greater Stats, Rugged Armor Kit, Lesser Arcanum of Voracity and Enchant Boots - Greater Stamina.
 - Without the kits' 16 Defense, the optimized presets still reach 440 Defense + 8% hit with more Defense from gear: Optimal 733 EP (Alliance, 4 Heroism pieces) and 729 EP (Horde, 2 pieces).

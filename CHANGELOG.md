@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.21
+- **Protection: new "Damage: 8% hit + 440 Def (max threat)" preset.** It still reaches 440 Defense and 8% hit first, then picks the gear with the most damage and threat (strength, AP, crit, expertise, weapon DPS and trinket effects) instead of the most stamina. In WoWSims it gives +1.8% threat (Alliance) and +2.5% threat (Horde) over the Optimal preset. It gives up some stamina, and on Horde about 3% more damage taken. Optimal stays the default tank set.
+- Trinket effects are now valued with WoWSims simulations (damage or threat gained against an empty slot) instead of estimates:
+  - Fury: Hand of Justice is worth less than estimated, and Heart of Wyrmthalak now counts its proc. The Fury Optimal preset now uses Counterattack Lodestone instead of Hand of Justice (+0.5% DPS in WoWSims).
+  - Protection threat values for the Damage preset: Adaptive Combat Assistant, Royal Seal of Eldre'Thalas, Hand of Justice and Vigilance Charm.
+
 ## 1.0.20
 Republish of 1.0.18 and 1.0.19 (the v1.0.19 tag pointed to a commit without the new files, so it never reached CurseForge):
 - Protection enchants: the Wild Leather Armor Kit has no known source in Forever yet, so chest, hands, legs and feet use Enchant Chest - Greater Stats, Rugged Armor Kit, Lesser Arcanum of Voracity and Enchant Boots - Greater Stamina. The optimized presets still reach 440 Defense + 8% hit; the Nature and Fire resistance presets were re-found for 440 Defense (one set per faction).

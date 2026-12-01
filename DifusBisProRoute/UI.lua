@@ -751,6 +751,7 @@ local function presetItems()
   else
     L[#L + 1] = { header = PR.T("pgOpt") }
     L[#L + 1] = { key = "hit", label = PR.T("maxHit"), run = function() say("maxHitDone", PR.ApplyMaxHit()) end }
+    L[#L + 1] = { key = "dmg", label = PR.T("dmgP"), run = function() say("dmgDone", PR.ApplyMaxHit("dmg")) end }
     L[#L + 1] = { key = "tank", label = PR.T("tankP"), run = function() say("tankDone", PR.ApplyMaxHit("tank")) end }
     L[#L + 1] = { key = "nocraft", label = PR.T("nocraftP"), run = function() say("nocraftDone", PR.ApplyMaxHit(nil, true)) end }
     local function res(kind)

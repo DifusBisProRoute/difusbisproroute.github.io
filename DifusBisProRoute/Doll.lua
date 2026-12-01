@@ -131,21 +131,27 @@ function UI.UpdateStats()
   local v = p or a
   st.title:SetText(PR.T(wl and "capsWL" or fury and "capsF" or "capsT"))
   st.model:SetText(PR.T(wl and "modelWL" or fury and "modelF" or "model"))
-  local R, live = PR.Ranks()
+  -- the plan always assumes the build's talents; each one is green when you have it, red when it is missing
+  local R, live = PR.LiveRanks()
+  local parts, miss = {}, false
+  for _, t in ipairs(PR.ReqTalents()) do
+    local have = R[t[1]] or 0
+    if t[1] == "prec" then have = live and have or t[3] end
+    local ok = (not live) or have >= t[3]
+    if not ok then miss = true end
+    local txt1 = string.format("%s %d/%d", t[2], live and have or t[3], t[3])
+    parts[#parts + 1] = live and ((ok and "|cff1eff00" or "|cffe5604f") .. txt1 .. "|r") or txt1
+  end
+  local txt = table.concat(parts, " · ")
   if wl then
-    local _, dev, _, rank = PR.WLRanks()
-    local _, tn, _, mx = PR.HitTalent()
-    local txt = string.format("%s %d/%d", tn, rank, mx) .. (PR.spec == "destro" and string.format(" · Devastation %d/5", dev) or "")
     local C = PR.CASTER[PR.spec]
     if C and (C.critTal or 0) > 0 then txt = txt .. "  |cff9d9d9d(" .. string.format(PR.T("mageCritNote"), C.critNote, C.critTal) .. ")|r" end
-    st.talents:SetText(live and string.format(PR.T("talentsLiveWL"), txt) or ("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r"))
-  elseif fury then
-    st.talents:SetText(live and string.format(PR.T("talentsLiveF"), R.cruelty or 0) or ("|cffe5604f" .. PR.T("talentsDefF") .. "|r"))
-  else
-    st.talents:SetText(live and string.format(PR.T("talentsLive"), R.anticip, R.deflect, R.shieldSpec) or ("|cffe5604f" .. PR.T("talentsDef") .. "|r"))
   end
+  if not live then st.talents:SetText("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r")
+  else st.talents:SetText(string.format(PR.T("talentsReq"), txt)) end
   local L = PR.Live()
-  st.preview:SetText(p and (PR.T("ifPick") .. " " .. H().qualityHex(UI.preview.opt.q) .. PR.ItemName(UI.preview.opt.id) .. "|r") or "")
+  st.preview:SetText(p and (PR.T("ifPick") .. " " .. H().qualityHex(UI.preview.opt.q) .. PR.ItemName(UI.preview.opt.id) .. "|r")
+    or (miss and ("|cffe5604f" .. PR.T("talentsMiss") .. "|r") or ""))
   for si, sec in ipairs(SECTIONS) do
     local s = st.secs[si]
     s.hdr.text:SetText(PR.T(sec.title))
@@ -167,9 +173,9 @@ function UI.UpdateStats()
         if key == "D" then row.note:SetText(v.crit <= 0 and PR.T("critImm") or string.format(PR.T("critN"), v.crit))
         elseif key == "full" then row.note:SetText(string.format(PR.T("sbN"), v.full + 75))
         elseif key == "hit" and wl then
-          local sup, _, liveT, rank = PR.WLRanks()
+          local sup, _, _, rank = PR.WLRanks()
           local _, tn, _, mx = PR.HitTalent()
-          row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T(liveT and "talRead" or "talAssumed"), sup, v.ghit or 0))
+          row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T("talBuild"), sup, v.ghit or 0))
         elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end

@@ -94,7 +94,7 @@ addL("es", {
   bandSubWL = "Ruta pre-raid de %s · WoW Forever", notSupported = "Difu'sBisProRoute tiene rutas para Warrior, Warlock y Mage; esta clase usa los datos de Warrior.",
   capsWL = "Caps de hechizos", modelWL = "Plan: ítems + enchants + tus talentos, sin buffs · vs jefe 63",
   hitWL = "Hit de hechizos", hitNoteWL = "Tope 17%%: %s %d/%d (%s) da %d%%, el equipo pone %.1f%%",
-  talRead = "leído", talAssumed = "supuesto",
+  talBuild = "del build", talentsReq = "Talentos del build: %s", talentsMiss = "En rojo: te falta. El Plan y los presets asumen que lo tienes.", talRead = "leído", talAssumed = "supuesto",
   talentsLiveWL = "Talentos leídos: %s",
   talentsDefWL = "No se pudieron leer tus talentos: se asume %s",
   secCapsWL = "Hit", secSpellWL = "Hechizos", secMiscWL = "Atributos",
@@ -114,7 +114,7 @@ addL("en", {
   bandSubWL = "%s pre-raid route · WoW Forever", notSupported = "Difu'sBisProRoute has routes for Warrior, Warlock and Mage; this class uses the Warrior data.",
   capsWL = "Spell caps", modelWL = "Plan: items + enchants + your talents, unbuffed · vs level 63 boss",
   hitWL = "Spell hit", hitNoteWL = "17%% cap: %s %d/%d (%s) gives %d%%, gear brings %.1f%%",
-  talRead = "read", talAssumed = "assumed",
+  talBuild = "build", talentsReq = "Build talents: %s", talentsMiss = "In red: missing. The Plan and presets assume you have it.", talRead = "read", talAssumed = "assumed",
   talentsLiveWL = "Talents read: %s",
   talentsDefWL = "Could not read your talents: assuming %s",
   secCapsWL = "Hit", secSpellWL = "Spells", secMiscWL = "Attributes",
@@ -509,7 +509,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local setsOn = not fury and not wl and mode ~= "tank" -- Protection EP counts the Heroism set bonuses
   local mageSets = wl and PR.IsMage() -- Mage EP counts the Sorcerer's Regalia bonuses
   local SETN = mageSets and "Sorcerer's Regalia" or "Battlegear of Heroism"
-  local R = PR.Ranks()
+  local R = cands and PR.LiveRanks() or PR.Ranks() -- Optimize tab: your real talents; presets: the build's
   local enchDef = 0
   if PR.useEnchants and not cands then -- owned items already carry their real enchant
     for _, sl in ipairs(PR.SLOTS) do
@@ -517,7 +517,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
     end
   end
   local need = (fury or wl) and 0 or math.max(0, PR.MODEL.defCap - 300 - R.anticip * PR.TALENTS.anticip.per - enchDef)
-  local HC = math.floor((wl and PR.WLGearCap() or fury and PR.FMODEL.hitCap or PR.MODEL.hitCap) * 10 + 0.5)
+  local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and PR.FMODEL.hitCap or PR.MODEL.hitCap) * 10 + 0.5)
   -- state key: defense (capped at need) * 1000 + hit tenths (capped). Nodes keep a parent pointer
   -- instead of copying the whole pick table (no per-state garbage).
   local h0 = variant and variant.st.hit or 0
@@ -955,7 +955,7 @@ function PR.DumpTalents()
   end
   if PR.talentErr then print(P .. "|cffff5555API error:|r " .. PR.talentErr) end
   PR.liveRanks = PR.ReadTalents()
-  local R, live = PR.Ranks()
+  local R, live = PR.LiveRanks()
   local how = PR.talentHow or {}
   if PR.IsMage() then
     print(P .. (live and "OK" or "DEFAULT") .. string.format(": Precision %d (%s)", R.prec or 0, how.prec or "-"))
@@ -978,9 +978,24 @@ function PR.ToggleClass()
   local last = PR.char and PR.char.lastSpec and PR.char.lastSpec[cls]
   PR.ApplySpec(last or PR.CLASS_SPECS[cls][1])
 end
-function PR.Ranks()
+-- the talents read from the client (or the build's when they cannot be read): used by the Optimize tab
+function PR.LiveRanks()
   if PR.liveRanks and not PR.OtherClass() then return PR.liveRanks, true end
   return PR.DEFAULT_RANKS, false
+end
+-- the plan (presets, Plan stats, caps) always assumes the build's talents, so a preset never changes with
+-- your current talents; missing talents are shown in red on the stats sheet
+function PR.Ranks() return PR.DEFAULT_RANKS, false end
+-- required rank of each talent shown on the stats sheet, per class/spec
+function PR.ReqTalents()
+  if PR.IsMage() then return { { "prec", "Precision", 3 } } end
+  if PR.IsWL() then
+    local t = { { "sup", "Suppression", PR.spec == "demo" and 1 or 5 } }
+    if PR.spec == "destro" then t[2] = { "dev", "Devastation", 5 } end
+    return t
+  end
+  if PR.IsFury() then return { { "cruelty", "Cruelty", 5 } } end
+  return { { "anticip", "Anticipation", 5 }, { "deflect", "Deflection", 5 }, { "shieldSpec", "Shield Spec", 5 } }
 end
 
 function PR.BaseStats()
@@ -1106,17 +1121,18 @@ function PR.HitTalent()
   return "sup", "Suppression", 1, 5
 end
 -- returns: spell hit % from talents, Devastation rank, live (read from the client), hit talent rank
-function PR.WLRanks()
-  local R, live = PR.Ranks()
+-- useLive: the talents read from the client (Optimize tab, export); otherwise the build's (the plan)
+function PR.WLRanks(useLive)
+  local R, live = PR.LiveRanks()
   if PR.IsMage() then
-    local r = live and (R.prec or 0) or 3
+    local r = (useLive and live) and (R.prec or 0) or 3
     return r * 2, 0, live, r
   end
-  if live then return R.sup or 0, R.dev or 0, true, R.sup or 0 end
+  if useLive and live then return R.sup or 0, R.dev or 0, true, R.sup or 0 end
   local s = PR.spec == "demo" and 1 or 5
-  return s, 5, false, s
+  return s, 5, live, s
 end
-function PR.WLGearCap() local sup = PR.WLRanks(); return math.max(0, PR.WMODEL.hitCap - sup) end
+function PR.WLGearCap(useLive) local sup = PR.WLRanks(useLive); return math.max(0, PR.WMODEL.hitCap - sup) end
 -- a staff in the main hand leaves the off hand empty
 function PR.OHBlocked()
   if not PR.IsWL() then return false end
@@ -1423,11 +1439,11 @@ function PR.Export()
   return table.concat({ "PR1", "p=" .. PR.spec, "f=" .. PR.faction, "s=" .. table.concat(sel, ","), "h=" .. table.concat(have, ","),
     "d=" .. table.concat(done, ","), "k=" .. table.concat(skip, ","), "l=" .. table.concat(later, ","), "x=" .. table.concat(off, ","),
     PR.IsWL() and PR.ExportTalWL() or
-    "t=" .. string.format("a%d,d%d,s%d,t%d,c%d", PR.Ranks().anticip, PR.Ranks().deflect, PR.Ranks().shieldSpec, PR.Ranks().tough, PR.Ranks().cruelty or 0) }, ";")
+    "t=" .. string.format("a%d,d%d,s%d,t%d,c%d", PR.LiveRanks().anticip, PR.LiveRanks().deflect, PR.LiveRanks().shieldSpec, PR.LiveRanks().tough, PR.LiveRanks().cruelty or 0) }, ";")
 end
 -- Warlock talents, only when they were read from the client (the web marks them "read from the addon")
 function PR.ExportTalWL()
-  local sup, dev, live, rank = PR.WLRanks()
+  local sup, dev, live, rank = PR.WLRanks(true)
   if not live then return "t=" end
   if PR.IsMage() then return string.format("t=prec%d", rank) end
   return string.format(PR.spec == "demo" and "t=supD%d,dev%d" or "t=sup%d,dev%d", sup, dev)

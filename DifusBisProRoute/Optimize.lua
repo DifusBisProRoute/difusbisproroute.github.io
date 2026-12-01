@@ -300,16 +300,16 @@ function PR.CalcPick(pick)
       end
     end
   end
-  local R = PR.Ranks()
+  local R = PR.LiveRanks()
   g.D = (fury or PR.IsWL()) and nil or (300 + R.anticip * PR.TALENTS.anticip.per + g.def)
-  if PR.IsWL() then g.hit = g.hit + (PR.WLRanks()) end -- total spell hit (gear + Suppression)
+  if PR.IsWL() then g.hit = g.hit + (PR.WLRanks(true)) end -- total spell hit (gear + Suppression)
   return g
 end
 
 local lastKey, lastRes
 function PR.OptimizeCurrent(force)
   local cands, pending = PR.OwnedCandidates()
-  local parts = { PR.spec, PR.useEnchants and 1 or 0, PR.Ranks().anticip }
+  local parts = { PR.spec, PR.useEnchants and 1 or 0, PR.LiveRanks().anticip, (PR.WLRanks(true)) }
   for _, sl in ipairs(PR.SLOTS) do
     if PR.char.off[sl.k] then parts[#parts + 1] = "x" .. sl.k end
     for _, o in ipairs(cands[sl.k]) do parts[#parts + 1] = sl.k .. o.key end

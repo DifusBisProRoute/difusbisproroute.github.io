@@ -1,4 +1,4 @@
-Difu'sBisProRoute 1.0.21 - WoW Forever (Warrior Prot / Fury, Warlock Affli / Demo / Destro, Mage Arcane / Fire / Frost)
+Difu'sBisProRoute 1.0.22 - WoW Forever (Warrior Prot / Fury, Warlock Affli / Demo / Destro, Mage Arcane / Fire / Frost)
 =========================================================================================
 
 INSTALL

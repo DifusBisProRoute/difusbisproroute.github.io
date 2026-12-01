@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.22
+- Presets no longer change with your current talents. The plan (presets, Plan column, caps and EP) always assumes the build talents: Anticipation 5/5, Deflection 5/5 and Shield Specialization 5/5 (Protection), Cruelty 5/5 (Fury), Suppression / Devastation (Warlock) and Precision 3/3 (Mage). The Optimize tab still uses the talents you have, because it works with your current gear.
+- The talents line on the stats sheet shows each build talent with your rank: green when you have it, red when it is missing, plus a note that the Plan assumes you have it. On the web guide, the talent selectors you are short on turn red.
+
 ## 1.0.21
 - **Protection: new "Damage: 8% hit + 440 Def (max threat)" preset.** It still reaches 440 Defense and 8% hit first, then picks the gear with the most damage and threat (strength, AP, crit, expertise, weapon DPS and trinket effects) instead of the most stamina. In WoWSims it gives +1.8% threat (Alliance) and +2.5% threat (Horde) over the Optimal preset. It gives up some stamina, and on Horde about 3% more damage taken. Optimal stays the default tank set.
 - Trinket effects are now valued with WoWSims simulations (damage or threat gained against an empty slot) instead of estimates:

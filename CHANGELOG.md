@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.26
+- Addon: more compact Gear tab. The weapons (main hand, off hand, ranged) are now visible without scrolling.
+  - The window is 1000×720 (was 900×780).
+  - Caps sit in a 2×2 grid with thin bars. Long notes moved to the tooltip; short ones stay inline in grey.
+  - Avoidance, Survival and Threat tables are laid out in two columns with Now / Plan in each section header.
+  - The model description moved to the (i) tooltip next to the sheet title.
+  - The next-step box now only shows on the Route tab, so Gear and Optimize use that space.
+  - Same layout for every class and spec.
+
 ## 1.0.25
 - **Every class is now covered: Druid, Hunter, Priest, Rogue and Shaman** join Warrior, Warlock, Mage and Paladin, on the web guide and in the addon (16 new specs):
   - Druid: Balance, Feral DPS, Feral Tank, Restoration · Hunter: Beast Mastery, Marksmanship, Survival · Priest: Discipline, Holy, Shadow · Rogue: Assassination, Combat, Subtlety · Shaman: Elemental, Enhancement, Restoration.

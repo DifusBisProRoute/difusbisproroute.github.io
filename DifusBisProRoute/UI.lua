@@ -6,7 +6,7 @@ PR.UI = UI
 local GOLD = "|cffc69b6d"   -- warrior class colour
 local RED = "|cffd0392b"
 local GOOD, BAD = "|cff6cc07a", "|cffe5604f"
-local W, H = 900, 780 -- wide enough for the slot labels (item, EP, enchant) beside the stats sheet
+local W, H = 1000, 720 -- wide enough for the slot labels (item, EP, enchant) beside the stats sheet
 local ROW_W = W - 56
 
 local function qualityHex(q)
@@ -381,6 +381,7 @@ function UI.Build()
     t.text:SetFontObject("GameFontNormal")
     t:SetFrameLevel(area:GetFrameLevel() + 2)
     t:SetPoint("TOPLEFT", 16 + x, ty + 2)
+    t.x = x
     t:SetScript("OnClick", function()
       UI.tab = key; if PR.char then PR.char.tab = key end
       UI.preview = nil; if UI.fly then UI.fly:Hide() end; UI.SafeUpdate()
@@ -424,6 +425,15 @@ function UI.Build()
   content:SetSize(ROW_W, 10)
   sf:SetScrollChild(content)
   f.scroll, f.content = sf, content
+  -- the next-step box only shows on the Route tab; Gear and Optimize move up into its space
+  f.y0, f.tyRoute = y0, ty
+  function f.placeTop(route)
+    local t0 = route and ty or y0
+    for _, t in pairs(tabs) do t:ClearAllPoints(); t:SetPoint("TOPLEFT", 16 + t.x, t0 + 2) end
+    sync:ClearAllPoints(); sync:SetPoint("TOPRIGHT", -16, t0)
+    sd:ClearAllPoints(); sd:SetPoint("TOPLEFT", 16, t0 - 32)
+    sf:ClearAllPoints(); sf:SetPoint("TOPLEFT", 22, route and (t0 - 64) or (t0 - 40)); sf:SetPoint("BOTTOMRIGHT", -38, 20)
+  end
 
   UI.headers, UI.rows, UI.opts, UI.toggles, UI.open = {}, {}, {}, {}, {}
   UI.BuildDoll(content)
@@ -619,6 +629,8 @@ function UI.Update()
 
   for k, t in pairs(f.tabs) do t:SetSelected(k == UI.tab) end
   f.showDone:SetShown(UI.tab == "route"); f.showSkipped:SetShown(UI.tab == "route")
+  f.next:SetShown(UI.tab == "route")
+  if f.lastRoute ~= (UI.tab == "route") then f.lastRoute = (UI.tab == "route"); f.placeTop(f.lastRoute) end
   f.showDone:SetChecked(PR.char.showDone); f.showSkipped:SetChecked(PR.char.showSkipped)
 
   local y, hi, ri, oi, ti = 0, 1, 1, 1, 1

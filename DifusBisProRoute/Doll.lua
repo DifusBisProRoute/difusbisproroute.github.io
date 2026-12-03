@@ -74,16 +74,27 @@ local SECTIONS_WL = {
     { "int", "intT", fmtInt }, { "sta", "staL", fmtInt }, { "spi", "spiT", fmtInt }, { "mp5", "mp5L", fmtInt }, { "pen", "penL", fmtInt } } },
 }
 
-local function sectionHeader(parent, y, w)
+-- compact sheet: caps as a 2-column grid of thin bars (long notes in the tooltip), tables in two columns
+local ROW_H, HDR_H, CAP_H, COL_GAP, NUM_W = 17, 20, 30, 12, 54
+
+local function sectionHeader(parent, x, y, w)
   local hdr = CreateFrame("Frame", nil, parent, "BackdropTemplate")
-  hdr:SetPoint("TOPLEFT", 8, y); hdr:SetSize(w - 16, 22)
+  hdr:SetPoint("TOPLEFT", x, y); hdr:SetSize(w, HDR_H)
   hdr:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
-    edgeSize = 10, insets = { left = 2, right = 2, top = 2, bottom = 2 } })
+    edgeSize = 8, insets = { left = 2, right = 2, top = 2, bottom = 2 } })
   hdr:SetBackdropColor(0.22, 0.15, 0.08, 1); hdr:SetBackdropBorderColor(0.55, 0.42, 0.22, 1)
-  hdr.text = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormal"); hdr.text:SetPoint("LEFT", 10, 0)
-  hdr.c1 = hdr:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); hdr.c1:SetPoint("RIGHT", -142, 0)
-  hdr.c2 = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); hdr.c2:SetPoint("RIGHT", -8, 0)
+  hdr.text = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormal"); hdr.text:SetPoint("LEFT", 8, 0)
+  hdr.c1 = hdr:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); hdr.c1:SetPoint("RIGHT", -(6 + NUM_W), 0)
+  hdr.c2 = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); hdr.c2:SetPoint("RIGHT", -6, 0)
   return hdr
+end
+
+local function capTip(self)
+  local row = self.row
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:SetText((row.label:GetText() or "") .. "  " .. (row.value:GetText() or ""), 1, 0.82, 0)
+  if row.tip and row.tip ~= "" then GameTooltip:AddLine(row.tip, 0.8, 0.8, 0.8, true) end
+  GameTooltip:Show()
 end
 
 local function buildStats(parent, w, SECTIONS)
@@ -92,50 +103,103 @@ local function buildStats(parent, w, SECTIONS)
   H().backdrop(st, 0.92)
   st:SetBackdropColor(0.05, 0.045, 0.04, 0.92)
   st:SetBackdropBorderColor(0.55, 0.45, 0.25, 0.9)
-  st.title = st:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge"); st.title:SetPoint("TOP", 0, -10)
-  st.model = st:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); st.model:SetPoint("TOP", st.title, "BOTTOM", 0, -3)
-  st.talents = st:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); st.talents:SetPoint("TOP", st.model, "BOTTOM", 0, -3)
-  st.talents:SetWidth(w - 24)
-  st.preview = st:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); st.preview:SetPoint("TOP", st.talents, "BOTTOM", 0, -3)
+  st.title = st:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge"); st.title:SetPoint("TOP", -8, -8)
+  -- the model line lives in the tooltip of a small (i) next to the title
+  st.model = st:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); st.model:Hide()
+  local info = CreateFrame("Frame", nil, st); info:SetSize(16, 16); info:SetPoint("LEFT", st.title, "RIGHT", 4, 0)
+  info.t = info:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); info.t:SetPoint("CENTER"); info.t:SetText("(i)")
+  info:EnableMouse(true)
+  info:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT"); GameTooltip:SetText(st.title:GetText() or "", 1, 0.82, 0)
+    GameTooltip:AddLine(st.model:GetText() or "", 0.8, 0.8, 0.8, true); GameTooltip:Show()
+  end)
+  info:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  st.talents = st:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); st.talents:SetPoint("TOP", 0, -28)
+  st.talents:SetWidth(w - 20)
+  st.preview = st:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); st.preview:SetPoint("TOP", st.talents, "BOTTOM", 0, -2)
+  st.preview:SetWidth(w - 20)
+  -- everything below the header sits on a body frame that moves down when the talent line wraps
+  local body = CreateFrame("Frame", nil, st); body:SetPoint("TOPLEFT", 0, -60); body:SetWidth(w)
+  st.body = body
   st.secs = {}
-  local y = -80
+  local inner = w - 20
+  local y = 0
+  -- caps (bars) first, full width
   for si, sec in ipairs(SECTIONS) do
-    local s = { hdr = sectionHeader(st, y, w), items = {} }
-    y = y - 28
-    for bi, b in ipairs(sec.bars or {}) do
-      local row = {}
-      row.label = st:CreateFontString(nil, "OVERLAY", "GameFontNormal"); row.label:SetPoint("TOPLEFT", 16, y)
-      row.value = st:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); row.value:SetPoint("TOPRIGHT", -16, y)
-      local bar = CreateFrame("StatusBar", nil, st)
-      bar:SetPoint("TOPLEFT", 16, y - 17); bar:SetPoint("TOPRIGHT", -16, y - 17); bar:SetHeight(10)
-      bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
-      bar.bg = bar:CreateTexture(nil, "BACKGROUND"); bar.bg:SetAllPoints(); bar.bg:SetColorTexture(0.16, 0.13, 0.10, 1)
-      row.bar = bar
-      row.note = st:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); row.note:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -2)
-      row.spec = b
-      s.items[#s.items + 1] = row
-      y = y - 46
+    if sec.bars then
+      local s = { hdr = sectionHeader(body, 10, y, inner), items = {} }
+      y = y - HDR_H - 5
+      local n = #sec.bars
+      local cw = n == 1 and inner - 8 or (inner - 8 - 16) / 2
+      for bi, b in ipairs(sec.bars) do
+        local col = (n == 1) and 0 or ((bi - 1) % 2)
+        local cx = 14 + col * (cw + 16)
+        local cy = y - math.floor((bi - 1) / (n == 1 and 1 or 2)) * CAP_H
+        local row = {}
+        row.label = body:CreateFontString(nil, "OVERLAY", "GameFontNormal"); row.label:SetPoint("TOPLEFT", cx, cy)
+        row.value = body:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); row.value:SetPoint("TOPRIGHT", body, "TOPLEFT", cx + cw, cy)
+        row.note = body:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        row.note:SetPoint("LEFT", row.label, "RIGHT", 6, 0); row.note:SetPoint("RIGHT", row.value, "LEFT", -6, 0)
+        row.note:SetJustifyH("LEFT"); row.note:SetWordWrap(false)
+        local bar = CreateFrame("StatusBar", nil, body)
+        bar:SetPoint("TOPLEFT", cx, cy - 15); bar:SetSize(cw, 6)
+        bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+        bar.bg = bar:CreateTexture(nil, "BACKGROUND"); bar.bg:SetAllPoints(); bar.bg:SetColorTexture(0.16, 0.13, 0.10, 1)
+        row.bar = bar
+        local hit = CreateFrame("Frame", nil, body); hit:SetPoint("TOPLEFT", cx, cy + 2); hit:SetSize(cw, CAP_H - 6)
+        hit:EnableMouse(true); hit.row = row
+        hit:SetScript("OnEnter", capTip); hit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        row.spec = b
+        s.items[#s.items + 1] = row
+      end
+      y = y - math.ceil(n / (n == 1 and 1 or 2)) * CAP_H - 2
+      st.secs[si] = s
     end
-    for li, l in ipairs(sec.lines or {}) do
-      local row = {}
-      local stripe = st:CreateTexture(nil, "BACKGROUND", nil, 2)
-      stripe:SetPoint("TOPLEFT", 10, y + 3); stripe:SetPoint("TOPRIGHT", -10, y + 3); stripe:SetHeight(19)
-      stripe:SetColorTexture(1, 0.85, 0.6, (li % 2 == 1) and 0.05 or 0)
-      row.label = st:CreateFontString(nil, "OVERLAY", l[4] and "GameFontNormal" or "GameFontHighlight")
-      row.label:SetPoint("TOPLEFT", 16, y)
-      row.value = st:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); row.value:SetPoint("TOPRIGHT", -16, y)
-      row.live = st:CreateFontString(nil, "OVERLAY", "GameFontDisable"); row.live:SetPoint("TOPRIGHT", -150, y)
-      row.live:SetJustifyH("RIGHT")
-      row.spec = l
-      s.items[#s.items + 1] = row
-      y = y - 19
-    end
-    y = y - 10
-    st.secs[si] = s
   end
-  st:SetHeight(-y + 4)
+  -- tables: each section goes to the shorter of two columns
+  local cw = (inner - COL_GAP) / 2
+  local colY = { y, y }
+  for si, sec in ipairs(SECTIONS) do
+    if not sec.bars then
+      local c = (colY[2] > colY[1]) and 2 or 1
+      local x0 = 10 + (c - 1) * (cw + COL_GAP)
+      local cy = colY[c] - 4
+      local s = { hdr = sectionHeader(body, x0, cy, cw), items = {} }
+      cy = cy - HDR_H - 2
+      for li, l in ipairs(sec.lines or {}) do
+        local row = {}
+        local stripe = body:CreateTexture(nil, "BACKGROUND", nil, 2)
+        stripe:SetPoint("TOPLEFT", x0, cy + 2); stripe:SetSize(cw, ROW_H)
+        stripe:SetColorTexture(1, 0.85, 0.6, (li % 2 == 1) and 0.05 or 0)
+        row.label = body:CreateFontString(nil, "OVERLAY", l[4] and "GameFontNormalSmall" or "GameFontHighlightSmall")
+        row.label:SetPoint("TOPLEFT", x0 + 6, cy)
+        row.value = body:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.value:SetPoint("TOPRIGHT", body, "TOPLEFT", x0 + cw - 6, cy)
+        row.live = body:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"); row.live:SetPoint("TOPRIGHT", body, "TOPLEFT", x0 + cw - 6 - NUM_W, cy)
+        row.live:SetJustifyH("RIGHT"); row.live:SetWidth(NUM_W)
+        row.label:SetPoint("RIGHT", row.live, "LEFT", -4, 0); row.label:SetJustifyH("LEFT"); row.label:SetWordWrap(false)
+        row.spec = l
+        s.items[#s.items + 1] = row
+        cy = cy - ROW_H
+      end
+      colY[c] = cy - 2
+      st.secs[si] = s
+    end
+  end
+  st.bodyH = -math.min(colY[1], colY[2]) + 6
+  body:SetHeight(st.bodyH)
+  st:SetHeight(60 + st.bodyH)
   st.sections = SECTIONS
   return st
+end
+
+-- header height follows the talent/preview lines (they can wrap for long build notes)
+local function layoutStats(st)
+  local hh = 28 + math.max(12, st.talents:GetStringHeight() or 12)
+  local pv = st.preview:GetText()
+  if pv and pv ~= "" then hh = hh + 2 + (st.preview:GetStringHeight() or 12) end
+  hh = math.floor(hh + 8)
+  st.body:ClearAllPoints(); st.body:SetPoint("TOPLEFT", 0, -hh)
+  st:SetHeight(hh + st.bodyH)
 end
 
 function UI.UpdateStats()
@@ -202,6 +266,8 @@ function UI.UpdateStats()
         elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit + (v.hit - (v.ghit or v.hit))))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end
+        row.tip = row.note:GetText() or ""
+        if #row.tip > 30 then row.note:SetText("") end
       else
         row.label:SetText(PR.T(sp[2]))
         row.value:SetText(fmt(v[key]) .. (p and delta(v[key] - a[key], fmt) or ""))
@@ -209,6 +275,7 @@ function UI.UpdateStats()
       end
     end
   end
+  layoutStats(st)
 end
 
 -- ---------------------------------------------------------------------------
@@ -495,12 +562,12 @@ function UI.UpdateDoll()
   if UI.statsBySpec[PR.spec] then UI.statsBySpec[PR.spec]:Show() end
   UI.stats = UI.statsBySpec[PR.spec] or UI.stats
   UI.UpdateStats()
-  local top = math.max(d.colH, UI.stats:GetHeight()) + 16
-  local total = #BOTTOM * SLOT_SIZE + (#BOTTOM - 1) * 90
+  local top = math.max(d.colH, UI.stats:GetHeight()) + 14
+  local total = #BOTTOM * SLOT_SIZE + (#BOTTOM - 1) * 150
   for i, b in ipairs(d.bottom) do
     b:ClearAllPoints()
-    b:SetPoint("TOPLEFT", d, "TOPLEFT", (H().ROW_W - total) / 2 + (i - 1) * (SLOT_SIZE + 90), -top)
+    b:SetPoint("TOPLEFT", d, "TOPLEFT", (H().ROW_W - total) / 2 + (i - 1) * (SLOT_SIZE + 150), -top)
   end
-  d:SetHeight(top + SLOT_SIZE + 50) -- room for the 3-line labels under the weapons
+  d:SetHeight(top + SLOT_SIZE + 46) -- room for the 3-line labels under the weapons
   fillFlyout()
 end

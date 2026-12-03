@@ -795,7 +795,7 @@ const SLOTS_PROT = [
   {id:18495,n:'Redoubt Cloak',q:3,il:63,rl:58,ty:'back',bind:'bop',st:{armor:45,sta:15,def:7},src:S_('Mizzle the Crafty · DM North (tributo)','Mizzle the Crafty · DM North (tribute)'),req:['dun_dmn'],bis:['wfbA','wfbH']},
   {id:272415,n:'Stalwart Cloak',q:3,il:65,rl:60,ty:'back',bind:'bop',st:{armor:126,sta:14,hit:1},src:S_('Pix Xizzix · 75 Reals','Pix Xizzix · 75 Reals'),req:['reals'],bis:['wtbc']},
   {id:13397,n:'Stoneskin Gargoyle Cape',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{armor:94,sta:14,str:7,agi:8},src:S_('Stonespine · Stratholme','Stonespine · Stratholme'),req:['dun_strat']},
-  {id:18677,n:'Zephyr Cloak',q:2,il:62,rl:57,ty:'back',bind:'bop',st:{armor:40,nr:15},src:S_('The Windreaver · Silithus','The Windreaver · Silithus'),req:['windreaver'],verify:true,xo:1},
+  {id:18677,n:'Zephyr Cloak',q:2,il:62,rl:57,ty:'back',bind:'boe',st:{armor:40,nr:15},src:S_('The Windreaver · Silithus','The Windreaver · Silithus'),req:['windreaver'],verify:true,xo:1},
   {id:12905,n:'Wildfire Cape',q:3,il:61,rl:56,ty:'back',bind:'bop',st:{armor:43,fr:20},src:S_('Pyroguard Emberseer · UBRS','Pyroguard Emberseer · UBRS'),req:['dun_ubrs'],xo:1}]},
 // Wild Leather Armor Kit (+4 Def +10 Sta, used by WoW Forever BiS List) has no known source in Forever yet:
 // chest / hands / legs / feet use enchants you can get now.
@@ -861,7 +861,7 @@ const SLOTS_PROT = [
   {id:18370,n:'Vigilance Charm',q:3,il:62,rl:57,ty:'trinket',bind:'bop',po:22.4,st:{str:10},fx:['vig'],src:S_('Immol\'thar · DM West','Immol\'thar · DM West'),req:['dun_dmw']},
   {id:11815,n:'Hand of Justice',q:3,il:58,rl:53,ty:'trinket',bind:'bop',po:25.7,st:{ap:12},fx:['hoj'],src:S_('Emperor Thaurissan · BRD','Emperor Thaurissan · BRD'),req:['dun_brd']},
   {id:274759,n:'Everlook Pathcarver',q:3,il:55,rl:50,ty:'trinket',bind:'bop',st:{nr:20},src:S_('Everlook · Honorable (Zippie Fizzbolt, Winterspring)','Everlook · Honored (Zippie Fizzbolt, Winterspring)'),req:['rep_everlook'],verify:true,xo:1},
-  {id:18638,n:'Hyper-Radiant Flame Reflector',q:3,il:58,rl:53,ty:'trinket',bind:'bop',uniq:1,st:{fr:18},src:S_('Crafteado (Engineering)','Crafted (Engineering)'),req:['craft_eng'],xo:1}]},
+  {id:18638,n:'Hyper-Radiant Flame Reflector',q:3,il:58,rl:53,ty:'trinket',bind:'boe',uniq:1,st:{fr:18},src:S_('Crafteado (Engineering)','Crafted (Engineering)'),req:['craft_eng'],xo:1}]},
  {k:'trinket2',n:S_('Trinket 2','Trinket 2'),opts:[
   {id:272440,n:'Defender\'s Grip Stabilizer',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:2,st:{def:13},fx:['dgs'],src:S_('Pix Xizzix · 125 Reals','Pix Xizzix · 125 Reals'),req:['reals'],bis:['wfbA','wfbH']},
   {id:272437,n:'Adaptive Combat Assistant',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:2,po:69.7,st:{exp:1.1},fx:['aca'],src:S_('Pix Xizzix · 125 Reals','Pix Xizzix · 125 Reals'),req:['reals'],bis:['wtbc']},
@@ -869,7 +869,7 @@ const SLOTS_PROT = [
  {k:'mainhand',n:S_('Arma','Main hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{}},opts:[
   {id:11684,n:'Ironfoe',q:4,il:60,rl:55,ty:'mace1',bind:'bop',dmg:{min:73,max:136,dps:43.54,spd:2.4},st:{},pe:33.9,fx:['iron'],src:S_('Emperor Dagran Thaurissan · BRD (drop raro)','Emperor Dagran Thaurissan · BRD (rare drop)'),req:['dun_brd'],bis:['wfbA','wfbH','wtbc']},
   {id:22384,n:'Persuader',q:4,il:63,rl:58,ty:'mace1',bind:'boe',dmg:{dps:45.71,spd:2.8},st:{hit:1,crit:1},src:S_('Crafteado (Blacksmithing) · BoE, también en AH · en tanque empata con Ironfoe: su 1% hit libera otro slot','Crafted (Blacksmithing) · BoE, also on the AH · for tanks it ties with Ironfoe: its 1% hit frees another slot'),req:['craft'],bis:['hit']},
-  {id:871,n:'Flurry Axe',q:4,il:47,rl:42,ty:'axe1',bind:'bop',dmg:{min:37,max:69,dps:35.28,spd:1.5},st:{},pe:44,fx:['flurry'],src:S_('Sandfury Shadowhunter · Zul\'Farrak (drop raro)','Sandfury Shadowhunter · Zul\'Farrak (rare drop)'),req:['dun_zf']},
+  {id:871,n:'Flurry Axe',q:4,il:47,rl:42,ty:'axe1',bind:'boe',dmg:{min:37,max:69,dps:35.28,spd:1.5},st:{},pe:44,fx:['flurry'],src:S_('Sandfury Shadowhunter · Zul\'Farrak (drop raro)','Sandfury Shadowhunter · Zul\'Farrak (rare drop)'),req:['dun_zf']},
   {id:13952,n:'Iceblade Hacker',q:3,il:62,rl:57,ty:'axe1',bind:'bop',dmg:{dps:20.4,spd:2},st:{},pe:54.2,fx:['icebl'],src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
   {id:280022,n:'Scaleguard Scimitar',q:3,il:63,rl:58,ty:'sword1',bind:'bop',dmg:{dps:41.36,spd:2.2},st:{sta:8,ap:14,bv:12},src:S_('Direhorn Matriarch · The Shaper\'s Terrace','Direhorn Matriarch · The Shaper\'s Terrace'),req:['dun_shaper']},
   {id:281587,n:'Greatflank Flayer',q:3,il:60,rl:54,ty:'axe1',bind:'bop',dmg:{dps:39.35,spd:2.3},st:{sta:11,str:5,def:3},src:S_('Quest · Head Scratcher (Horda)','Quest · Head Scratcher (Horde)'),req:['q_head'],fac:'H'},
@@ -914,7 +914,7 @@ const SLOTS_FURY = [
   {id:12927,n:'Truestrike Shoulders',q:3,il:61,rl:56,ty:'leather',bind:'bop',st:{armor:129,sta:10,ap:24,hit:1.5},src:S_('Pyroguard Emberseer · UBRS','Pyroguard Emberseer · UBRS'),req:['dun_ubrs'],bis:['su','hit']},
   {id:271956,n:'Theramore Epaulets',q:4,il:65,rl:60,ty:'mail',bind:'bop',st:{armor:312,sta:12,agi:27,crit:1},src:S_('Theramore Expeditionary Force · Exaltado','Theramore Expeditionary Force · Exalted'),req:['rep_theramore'],fac:'A'},
   {id:14503,n:'Death\'s Clutch',q:3,il:62,rl:57,ty:'leather',bind:'bop',st:{armor:131,sta:10,str:10,agi:10,int:10,hit:0.6},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
-  {id:19058,n:'Golden Mantle of the Dawn',q:3,il:61,rl:56,ty:'leather',bind:'bop',st:{armor:129,sta:20,str:13,agi:11},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
+  {id:19058,n:'Golden Mantle of the Dawn',q:3,il:61,rl:56,ty:'leather',bind:'boe',st:{armor:129,sta:20,str:13,agi:11},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
  {k:'back',n:S_('Capa','Back'),ench:{n:'Enchant Cloak - Agility',ws:7667,st:{agi:5}},opts:[
   {id:272414,n:'Howler\'s Furs',q:3,il:65,rl:60,ty:'back',bind:'bop',st:{armor:46,sta:8,ap:28,hit:1},src:S_('Pix Xizzix · Reals','Pix Xizzix · Reals'),req:['reals'],bis:['hit','wfbA','wfbH']},
   {id:13340,n:'Cape of the Black Baron',q:3,il:63,rl:58,ty:'back',bind:'bop',st:{armor:45,agi:15,ap:20},src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat'],bis:['su','wtbc']},
@@ -954,7 +954,7 @@ const SLOTS_FURY = [
   {id:287033,n:'Furbolg Berserker\'s Boots',q:3,il:58,rl:53,ty:'plate',bind:'bop',st:{armor:417,str:18,spi:9,exp:1},src:S_('Blackmaw Devotee · Blackmaw Hold','Blackmaw Devotee · Blackmaw Hold'),req:['dun_blackmaw'],bis:['wfbA','wfbH']},
   {id:226857,n:'Battleboots of Heroism',q:4,il:60,ty:'plate',bind:'bop',set:SET_H,st:{armor:470,sta:20,str:20,hit:1},src:S_('Quest T0.5 · Anthion\'s Parting Words (versión DPS)','T0.5 quest · Anthion\'s Parting Words (DPS version)'),req:['t7'],bis:['su','hit','wtbc']},
   {id:13967,n:'Windreaver Greaves',q:3,il:61,rl:56,ty:'mail',bind:'bop',st:{armor:247,agi:20,int:4,hit:1},src:S_('Kirtonos the Herald · Scholomance','Kirtonos the Herald · Scholomance'),req:['dun_scholo'],bis:['hit']},
-  {id:12555,n:'Battlechaser\'s Greaves',q:3,il:55,rl:50,ty:'plate',bind:'bop',st:{armor:397,sta:8,str:14,agi:13},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
+  {id:12555,n:'Battlechaser\'s Greaves',q:3,il:55,rl:50,ty:'plate',bind:'boe',st:{armor:397,sta:8,str:14,agi:13},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
   {id:275618,n:'Scalegut Treaders',q:3,il:58,rl:53,ty:'mail',bind:'boe',st:{armor:236,agi:8,ap:38},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
  {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
   {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',st:{sta:8,str:7,crit:1},src:S_('Quest · The Princess\'s Surprise (BRD)','Quest · The Princess\'s Surprise (BRD)'),req:['dun_brd'],fac:'A',bis:['wfbA']},
@@ -988,9 +988,9 @@ const SLOTS_FURY = [
   {id:11684,n:'Ironfoe',q:4,il:60,rl:55,ty:'mace1',bind:'bop',dmg:{min:73,max:136,dps:43.54,spd:2.4},st:{},pe:41.3,fx:['iron'],src:S_('Emperor Dagran Thaurissan · BRD (drop raro)','Emperor Dagran Thaurissan · BRD (rare drop)'),req:['dun_brd'],bis:['su']},
   {id:12940,n:'Dal\'Rend\'s Sacred Charge',q:3,il:63,rl:58,ty:'sword1',bind:'bop',set:'Dal\'Rend\'s Arms',dmg:{dps:41.43,spd:2.8},st:{str:4,crit:1},src:S_('Warchief Rend Blackhand · UBRS','Warchief Rend Blackhand · UBRS'),req:['dun_ubrs']},
   {id:12798,n:'Annihilator',q:3,il:63,rl:58,ty:'axe1',bind:'boe',dmg:{min:69,max:129,dps:41.25,spd:2.4},st:{ap:14},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
-  {id:2244,n:'Krol Blade',q:4,il:56,rl:51,ty:'sword1',bind:'bop',dmg:{dps:40.89,spd:2.8},st:{sta:5,str:7,crit:1},src:S_('Skeletal Acolyte · Western Plaguelands','Skeletal Acolyte · Western Plaguelands'),req:['wpl_rare']}]},
+  {id:2244,n:'Krol Blade',q:4,il:56,rl:51,ty:'sword1',bind:'boe',dmg:{dps:40.89,spd:2.8},st:{sta:5,str:7,crit:1},src:S_('Skeletal Acolyte · Western Plaguelands','Skeletal Acolyte · Western Plaguelands'),req:['wpl_rare']}]},
  {k:'offhand',n:S_('Mano izquierda','Off hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{}},opts:[
-  {id:871,n:'Flurry Axe',q:4,il:47,rl:42,ty:'axe1',bind:'bop',dmg:{min:37,max:69,dps:35.28,spd:1.5},st:{},fx:['flurry'],pe:101,src:S_('Sandfury Shadowhunter · Zul\'Farrak (drop raro)','Sandfury Shadowhunter · Zul\'Farrak (rare drop)'),req:['dun_zf'],bis:['wfbA','wfbH']},
+  {id:871,n:'Flurry Axe',q:4,il:47,rl:42,ty:'axe1',bind:'boe',dmg:{min:37,max:69,dps:35.28,spd:1.5},st:{},fx:['flurry'],pe:101,src:S_('Sandfury Shadowhunter · Zul\'Farrak (drop raro)','Sandfury Shadowhunter · Zul\'Farrak (rare drop)'),req:['dun_zf'],bis:['wfbA','wfbH']},
   {id:22384,n:'Persuader',q:4,il:63,rl:58,ty:'mace1',bind:'boe',dmg:{dps:45.71,spd:2.8},st:{crit:1,hit:1},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft'],bis:['su','hit']},
   {id:10847,n:'Dragon\'s Call',q:4,il:57,rl:52,ty:'sword1',bind:'bop',dmg:{min:72,max:135,dps:41.5,spd:2.5},st:{},fx:['dcall'],src:S_('Shade of Eranikus · Sunken Temple','Shade of Eranikus · Sunken Temple'),req:['dun_st'],bis:['wtbc']},
   {id:12590,n:'Felstriker',q:4,il:63,rl:58,ty:'dagger',bind:'bop',dmg:{dps:45.59,spd:1.7},st:{},fx:['fel'],pe:58.6,src:S_('Warchief Rend Blackhand · UBRS','Warchief Rend Blackhand · UBRS'),req:['dun_ubrs']},
@@ -998,7 +998,7 @@ const SLOTS_FURY = [
   {id:12783,n:'Heartseeker',q:3,il:63,rl:58,ty:'dagger',bind:'boe',dmg:{dps:41.32,spd:1.9},st:{agi:4,crit:1},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
   {id:280021,n:'Tooth of the Matriarch',q:3,il:63,rl:58,ty:'dagger',bind:'bop',dmg:{dps:41.47,spd:1.7},st:{agi:10,crit:0.5},src:S_('Direhorn Matriarch · The Shaper\'s Terrace','Direhorn Matriarch · The Shaper\'s Terrace'),req:['dun_shaper']}]},
  {k:'ranged',n:S_('Rango','Ranged'),opts:[
-  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'gun',bind:'bop',dmg:{dps:27.78,spd:2.7},st:{agi:7,crit:0.5},src:S_('Alcaz Prison','Alcaz Prison'),req:['dun_new'],bis:['wfbA','wfbH']},
+  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'gun',bind:'boe',dmg:{dps:27.78,spd:2.7},st:{agi:7,crit:0.5},src:S_('Alcaz Prison','Alcaz Prison'),req:['dun_new'],bis:['wfbA','wfbH']},
   {id:19107,n:'Bloodseeker',q:3,il:63,ty:'xbow',bind:'bop',dmg:{min:85,max:128,dps:32.27,spd:3.3},st:{str:8,agi:7},src:S_('Quest · The Legend of Korrak (Alterac Valley)','Quest · The Legend of Korrak (Alterac Valley)'),req:['q_korrak'],bis:['su','wtbc']},
   {id:280020,n:'Deep Jungle Rifle',q:3,il:63,rl:58,ty:'gun',bind:'bop',dmg:{dps:32.26,spd:3.1},st:{sta:5,ap:14,hit:0.5},src:S_('Thunderhoof · The Shaper\'s Terrace','Thunderhoof · The Shaper\'s Terrace'),req:['dun_shaper'],bis:['hit']},
   {id:18323,n:'Satyr\'s Bow',q:3,il:58,rl:53,ty:'bow',bind:'bop',dmg:{dps:29.79,spd:2.4},st:{ap:4,hit:1},src:S_('Zevrim Thornhoof · Dire Maul East','Zevrim Thornhoof · Dire Maul East'),req:['dun_dme'],bis:['hit']},
@@ -1031,7 +1031,7 @@ const SLOTS_AFF = [
   {id:15421,n:'Shroud of the Exile',q:3,il:63,rl:52,ty:'back',bind:'bop',st:{sp:12,armor:45,int:10,spi:7,sta:7},src:S_('Quest · In Dreams · Western Plaguelands','Quest · In Dreams · Western Plaguelands'),req:['q_dreams']},
   {id:18350,n:'Amplifying Cloak',q:3,il:61,rl:56,ty:'back',bind:'bop',st:{sp:15,armor:43,spi:14},src:S_('Magister Kalendris · Dire Maul','Magister Kalendris · Dire Maul'),req:['dun_dmw']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
-  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
+  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
   {id:14136,n:'Robe of Winter Night',q:3,il:57,rl:52,ty:'back',bind:'boe',st:{armor:81,int:12,shp:40},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:14106,n:'Felcloth Robe',q:2,il:61,rl:56,ty:'back',bind:'boe',st:{armor:79,shp:36,sta:7},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw']},
@@ -1070,12 +1070,12 @@ const SLOTS_AFF = [
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd'],bis:['wfbA','wtbc']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd'],bis:['wfbH']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7},src:S_('Lord Valthalak · Blackrock Spire','Lord Valthalak · Blackrock Spire'),req:['t11']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo'],bis:['wfbA','wfbH']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat'],bis:['wtbc']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat'],bis:['wtbc']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7},src:S_('Lord Valthalak · Blackrock Spire','Lord Valthalak · Blackrock Spire'),req:['t11']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']}]},
@@ -1115,7 +1115,7 @@ const SLOTS_AFF = [
 const SLOTS_DEMO = [
  {k:'head',n:S_('Cabeza','Head'),ench:{n:'Arcanum of Focus',ws:2544,st:{sp:8}},opts:[
   {id:22267,n:'Spellweaver\'s Turban',q:3,il:63,rl:60,ty:'back',bind:'bop',st:{sp:33,armor:73,hit:1,spi:13},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs'],bis:['wfbA','wfbH','wtbc']},
-  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'bop',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
+  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'boe',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
   {id:226909,n:'Deathmist Mask',q:4,il:60,ty:'back',bind:'bop',set:'Deathmist Raiment',st:{sp:18,armor:75,hit:1,int:24,sta:24},src:S_('Quest · Saving the Best for Last','Quest · Saving the Best for Last'),req:['t12']},
   {id:18727,n:'Crimson Felt Hat',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:30,armor:68,int:10,spi:10,sta:8},src:S_('Magistrate Barthilas · Stratholme','Magistrate Barthilas · Stratholme'),req:['dun_strat']},
   {id:15999,n:'Spellpower Goggles Xtreme Plus',q:2,il:54,rl:10,ty:'back',bind:'boe',st:{sp:27,armor:57},prof:'Engineering (270)',src:S_('Crafteado (Engineering)','Crafted (Engineering)'),req:['craft_eng']}]},
@@ -1138,7 +1138,7 @@ const SLOTS_DEMO = [
   {id:11623,n:'Spritecaster Cape',q:3,il:52,rl:47,ty:'back',bind:'bop',st:{sp:14,armor:37,int:6,spi:6,sta:5},src:S_('Houndmaster Grebmar · Blackrock Depths','Houndmaster Grebmar · Blackrock Depths'),req:['dun_brd']},
   {id:15421,n:'Shroud of the Exile',q:3,il:63,rl:52,ty:'back',bind:'bop',st:{sp:12,armor:45,int:10,spi:7,sta:7},src:S_('Quest · In Dreams · Western Plaguelands','Quest · In Dreams · Western Plaguelands'),req:['q_dreams']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
-  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
+  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw']},
   {id:13314,n:'Alanna\'s Embrace',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:23,armor:96,int:20,pen:5,sta:20},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
   {id:18385,n:'Robe of Everlasting Night',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{sp:27,armor:88,int:13,spi:5,sta:11},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']},
@@ -1166,7 +1166,7 @@ const SLOTS_DEMO = [
   {id:226910,n:'Deathmist Leggings',q:3,il:66,rl:58,ty:'back',bind:'bop',set:'Deathmist Raiment',st:{sp:15,armor:81,hit:1,int:18,sta:21},src:S_('Quest · Anthion\'s Parting Words · Orgrimmar','Quest · Anthion\'s Parting Words · Orgrimmar'),req:['t7']},
   {id:14144,n:'Ghostweave Pants',q:2,il:58,rl:53,ty:'back',bind:'boe',st:{sp:26,armor:66,spi:20},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:12965,n:'Spiritshroud Leggings',q:3,il:63,rl:58,ty:'back',bind:'bop',st:{sp:19,armor:78,int:16,spi:16,sta:13},src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']},
-  {id:9484,n:'Spellshock Leggings',q:3,il:50,rl:45,ty:'back',bind:'bop',st:{sp:23,armor:63,int:10,sta:9},src:S_('Antu\'sul · Zul\'Farrak','Antu\'sul · Zul\'Farrak'),req:['dun_zf']}]},
+  {id:9484,n:'Spellshock Leggings',q:3,il:50,rl:45,ty:'back',bind:'boe',st:{sp:23,armor:63,int:10,sta:9},src:S_('Antu\'sul · Zul\'Farrak','Antu\'sul · Zul\'Farrak'),req:['dun_zf']}]},
  {k:'feet',n:S_('Pies','Feet'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
   {id:11822,n:'Omnicast Boots',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:20,armor:58,int:12,sta:8},src:S_('Golem Lord Argelmach · Blackrock Depths','Golem Lord Argelmach · Blackrock Depths'),req:['dun_brd'],bis:['wfbA','wfbH','wtbc']},
   {id:275606,n:'Venomspew Footpads',q:3,il:58,rl:53,ty:'back',bind:'boe',st:{sp:22,armor:57,spi:8},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
@@ -1176,14 +1176,14 @@ const SLOTS_DEMO = [
  {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7},src:S_('Lord Valthalak · Blackrock Spire','Lord Valthalak · Blackrock Spire'),req:['t11'],bis:['wfbA','wfbH','wtbc']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH','wtbc']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
@@ -1221,7 +1221,7 @@ const SLOTS_DESTRO = [
   {id:22267,n:'Spellweaver\'s Turban',q:3,il:63,rl:60,ty:'back',bind:'bop',st:{sp:33,armor:73,hit:1,spi:13},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs'],bis:['wfbA','wfbH','wtbc']},
   {id:226909,n:'Deathmist Mask',q:4,il:60,ty:'back',bind:'bop',set:'Deathmist Raiment',st:{sp:18,armor:75,hit:1,int:24,sta:24},src:S_('Quest · Saving the Best for Last','Quest · Saving the Best for Last'),req:['t12']},
   {id:18727,n:'Crimson Felt Hat',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:30,armor:68,int:10,spi:10,sta:8},src:S_('Magistrate Barthilas · Stratholme','Magistrate Barthilas · Stratholme'),req:['dun_strat']},
-  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'bop',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
+  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'boe',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
   {id:10041,n:'Dreamweave Circlet',q:3,il:50,rl:45,ty:'back',bind:'boe',st:{sp:21,armor:58,int:10,spi:12},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']}]},
  {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Spell Power',ws:8218,st:{sp:6}},opts:[
   {id:19426,n:'Orb of the Darkmoon',q:4,il:65,rl:60,ty:'neck',bind:'bop',st:{sp:22,spi:8,sta:11},src:S_('Quest · 1200 Tickets - Orb of the Darkmoon / Vendedor · Gelvas Grimegate','Quest · 1200 Tickets - Orb of the Darkmoon / Vendor · Gelvas Grimegate'),req:['dmf'],bis:['wfbA','wfbH']},
@@ -1242,7 +1242,7 @@ const SLOTS_DESTRO = [
   {id:11623,n:'Spritecaster Cape',q:3,il:52,rl:47,ty:'back',bind:'bop',st:{sp:14,armor:37,int:6,spi:6,sta:5},src:S_('Houndmaster Grebmar · Blackrock Depths','Houndmaster Grebmar · Blackrock Depths'),req:['dun_brd']},
   {id:15421,n:'Shroud of the Exile',q:3,il:63,rl:52,ty:'back',bind:'bop',st:{sp:12,armor:45,int:10,spi:7,sta:7},src:S_('Quest · In Dreams · Western Plaguelands','Quest · In Dreams · Western Plaguelands'),req:['q_dreams']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
-  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
+  {id:14153,n:'Robe of the Void',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:46,armor:96,int:9,sta:10},use:'Use: Heal your pet for 450 to 750. (10 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH','wtbc']},
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw']},
   {id:13314,n:'Alanna\'s Embrace',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:23,armor:96,int:20,pen:5,sta:20},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
   {id:18385,n:'Robe of Everlasting Night',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{sp:27,armor:88,int:13,spi:5,sta:11},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']},
@@ -1280,14 +1280,14 @@ const SLOTS_DESTRO = [
  {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7},src:S_('Lord Valthalak · Blackrock Spire','Lord Valthalak · Blackrock Spire'),req:['t11'],bis:['wfbA','wfbH','wtbc']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH','wtbc']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
@@ -1351,7 +1351,7 @@ const SLOTS_ARCANE = [
   {id:18389,n:'Cloak of the Cosmos',q:3,il:62,rl:57,ty:'back',bind:'bop',fac:'A',st:{sp:7,armor:44,int:14,sta:7},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Major Intellect',ws:1893,st:{int:10}},opts:[
   {id:226932,n:'Sorcerer\'s Robes',q:4,il:60,ty:'back',bind:'bop',set:'Sorcerer\'s Regalia',st:{sp:16,armor:93,int:25,spi:11,pen:5,sta:14},src:S_('Vendedor · Mokvar · Orgrimmar / Vendedor · Deliana · Ironforge','Vendor · Mokvar · Orgrimmar / Vendor · Deliana · Ironforge'),req:['t12'],bis:['wfbA','wfbH']},
-  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:40,armor:96,crit:1,int:12},pe:2.5,use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:40,armor:96,crit:1,int:12},pe:2.5,use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw']},
   {id:13314,n:'Alanna\'s Embrace',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:23,armor:96,int:20,pen:5,sta:20},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
   {id:18385,n:'Robe of Everlasting Night',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{sp:27,armor:88,int:13,spi:5,sta:11},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']}]},
@@ -1391,14 +1391,14 @@ const SLOTS_ARCANE = [
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']},
   {id:18314,n:'Ring of Demonic Guile',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{hit:1,int:10,mp5:4},src:S_('Alzzin the Wildshaper · Dire Maul','Alzzin the Wildshaper · Dire Maul'),req:['dun_dme']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']},
   {id:18314,n:'Ring of Demonic Guile',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{hit:1,int:10,mp5:4},src:S_('Alzzin the Wildshaper · Dire Maul','Alzzin the Wildshaper · Dire Maul'),req:['dun_dme']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7},src:S_('Quest · Return to Jereman · Mount Hyjal','Quest · Return to Jereman · Mount Hyjal'),req:['q_jereman']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:18468,n:'Royal Seal of Eldre\'Thalas',q:3,il:62,rl:54,ty:'trinket',bind:'bop',uniq:1,st:{arp:21,mp5:4},src:S_('Quest · The Arcanist\'s Cookbook · Dire Maul','Quest · The Arcanist\'s Cookbook · Dire Maul'),req:['q_codex_mage'],bis:['wfbA','wfbH']},
   {id:13968,n:'Eye of the Beast',q:3,il:63,rl:55,ty:'trinket',bind:'bop',uniq:1,st:{crit:1},pe:12.7,use:'Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)',src:S_('Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire','Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire'),req:['dun_ubrs']},
@@ -1414,21 +1414,21 @@ const SLOTS_ARCANE = [
  {k:'mainhand',n:S_('Arma','Weapon'),ench:{n:'Enchant 2H Weapon - Spellblasting',ws:7662,st:{sp:65}},opts:[
   {id:13937,n:'Headmaster\'s Charge',q:4,il:62,rl:57,ty:'staff',bind:'bop',two:1,st:{sp:90,spi:20,sta:30},dmg:{dps:43.28,spd:2.9},pe:17.6,use:'Use: Gives 20 additional intellect to party members within 30 yards. (10 Min Cooldown)',src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo'],bis:['wfbA','wfbH']},
   {id:280082,n:'Staff of Sorrow',q:3,il:57,rl:52,ty:'staff',bind:'bop',two:1,st:{sp:66,hit:1.5,int:15,spi:21},dmg:{dps:36.25,spd:3.6},src:S_('Mopes · Blackmaw Hold','Mopes · Blackmaw Hold'),req:['dun_blackmaw']},
-  {id:873,n:'Staff of Jordan',q:4,il:40,rl:35,ty:'staff',bind:'bop',two:1,st:{sp:60,hit:1.5,int:20,spi:10},dmg:{dps:29.86,spd:3.7},src:S_('Krol\'dok Stronghold','Krol\'dok Stronghold'),req:['dun_kroldok']},
+  {id:873,n:'Staff of Jordan',q:4,il:40,rl:35,ty:'staff',bind:'boe',two:1,st:{sp:60,hit:1.5,int:20,spi:10},dmg:{dps:29.86,spd:3.7},src:S_('Krol\'dok Stronghold','Krol\'dok Stronghold'),req:['dun_kroldok']},
   {id:18534,n:'Rod of the Ogre Magi',q:3,il:63,rl:58,ty:'staff',bind:'bop',two:1,st:{sp:72,crit:1,int:20,spi:11,sta:14},dmg:{dps:40,spd:2.7},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
   {id:18353,n:'Stoneflower Staff',q:3,il:61,rl:56,ty:'staff',bind:'bop',two:1,st:{sp:70,crit:1,hp5:18,int:24,armor:110},dmg:{dps:38.83,spd:3},src:S_('Tendris Warpwood · Dire Maul','Tendris Warpwood · Dire Maul'),req:['dun_dmw']}]},
  {k:'ranged',n:S_('Varita','Wand'),opts:[
   {id:13938,n:'Bonecreeper Stylus',q:3,il:62,rl:57,ty:'wand',bind:'bop',st:{sp:11,int:5},dmg:{dps:62.63,spd:1.9},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo'],bis:['wfbA','wfbH']},
   {id:18761,n:'Oblivion\'s Touch',q:3,il:62,rl:57,ty:'wand',bind:'bop',st:{sp:9,int:7},dmg:{dps:62.5,spd:1.8},src:S_('Death Knight Darkreaver · Scholomance','Death Knight Darkreaver · Scholomance'),req:['dun_scholo']},
   {id:249385,n:'Brilliant Wand',q:3,il:60,rl:55,ty:'wand',bind:'boe',st:{sp:9,int:7},dmg:{dps:59.58,spd:1.2},src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
-  {id:18338,n:'Wand of Arcane Potency',q:3,il:59,rl:54,ty:'wand',bind:'bop',st:{arp:16},dmg:{dps:58.44,spd:1.6},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
+  {id:18338,n:'Wand of Arcane Potency',q:3,il:59,rl:54,ty:'wand',bind:'boe',st:{arp:16},dmg:{dps:58.44,spd:1.6},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
   {id:280031,n:'Sparklance Wand',q:3,il:63,rl:58,ty:'wand',bind:'bop',st:{arp:7,crit:0.5,spi:4},dmg:{dps:64.12,spd:1.7},src:S_('Bolt','Bolt'),req:[],verify:true}]}
 ];
 const SLOTS_FIRE = [
  {k:'head',n:S_('Cabeza','Head'),ench:{n:'Arcanum of Focus',ws:2544,st:{sp:8}},opts:[
   {id:226935,n:'Sorcerer\'s Crown',q:4,il:60,ty:'back',bind:'bop',set:'Sorcerer\'s Regalia',st:{sp:21,armor:75,crit:1,int:25,pen:3,sta:12},src:S_('Vendedor · Mokvar · Orgrimmar / Vendedor · Deliana · Ironforge','Vendor · Mokvar · Orgrimmar / Vendor · Deliana · Ironforge'),req:['t12'],bis:['wfbA','wfbH']},
   {id:22267,n:'Spellweaver\'s Turban',q:3,il:63,rl:60,ty:'back',bind:'bop',st:{sp:33,armor:73,hit:1,spi:13},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs']},
-  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'bop',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
+  {id:3075,n:'Eye of Flame',q:4,il:55,rl:49,ty:'back',bind:'boe',st:{armor:70,fip:43,int:10,spi:10},src:S_('Phase Lasher · Dire Maul','Phase Lasher · Dire Maul'),req:['dun_dmw']},
   {id:18727,n:'Crimson Felt Hat',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:30,armor:68,int:10,spi:10,sta:8},src:S_('Magistrate Barthilas · Stratholme','Magistrate Barthilas · Stratholme'),req:['dun_strat']},
   {id:280072,n:'Cowl of Dark Ambition',q:3,il:61,rl:56,ty:'back',bind:'bop',st:{sp:21,armor:70,int:16,sta:18},src:S_('Unbound Spirit · Blackmaw Hold','Unbound Spirit · Blackmaw Hold'),req:['dun_blackmaw']}]},
  {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Spell Power',ws:8218,st:{sp:6}},opts:[
@@ -1451,7 +1451,7 @@ const SLOTS_FIRE = [
   {id:15421,n:'Shroud of the Exile',q:3,il:63,rl:52,ty:'back',bind:'bop',st:{sp:12,armor:45,int:10,spi:7,sta:7},src:S_('Quest · In Dreams · Western Plaguelands','Quest · In Dreams · Western Plaguelands'),req:['q_dreams']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
   {id:226932,n:'Sorcerer\'s Robes',q:4,il:60,ty:'back',bind:'bop',set:'Sorcerer\'s Regalia',st:{sp:16,armor:93,int:25,spi:11,pen:5,sta:14},src:S_('Vendedor · Mokvar · Orgrimmar / Vendedor · Deliana · Ironforge','Vendor · Mokvar · Orgrimmar / Vendor · Deliana · Ironforge'),req:['t12'],bis:['wfbA','wfbH']},
-  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:40,armor:96,crit:1,int:12},use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:40,armor:96,crit:1,int:12},use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw']},
   {id:13314,n:'Alanna\'s Embrace',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:23,armor:96,int:20,pen:5,sta:20},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']},
   {id:18385,n:'Robe of Everlasting Night',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{sp:27,armor:88,int:13,spi:5,sta:11},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']}]},
@@ -1476,7 +1476,7 @@ const SLOTS_FIRE = [
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Arcanum of Focus',ws:2544,st:{sp:8}},opts:[
   {id:226933,n:'Sorcerer\'s Leggings',q:3,il:66,rl:58,ty:'back',bind:'bop',set:'Sorcerer\'s Regalia',st:{sp:19,armor:81,hit:1,int:16,spi:11,sta:13},src:S_('Quest · Anthion\'s Parting Words · Orgrimmar','Quest · Anthion\'s Parting Words · Orgrimmar'),req:['t7'],bis:['wfbA','wfbH']},
   {id:13170,n:'Skyshroud Leggings',q:3,il:60,rl:55,ty:'back',bind:'bop',st:{sp:30,armor:75,int:12,sta:11},src:S_('Highlord Omokk · Blackrock Spire','Highlord Omokk · Blackrock Spire'),req:['dun_lbrs']},
-  {id:9484,n:'Spellshock Leggings',q:3,il:50,rl:45,ty:'back',bind:'bop',st:{sp:23,armor:63,int:10,sta:9},src:S_('Antu\'sul · Zul\'Farrak','Antu\'sul · Zul\'Farrak'),req:['dun_zf']},
+  {id:9484,n:'Spellshock Leggings',q:3,il:50,rl:45,ty:'back',bind:'boe',st:{sp:23,armor:63,int:10,sta:9},src:S_('Antu\'sul · Zul\'Farrak','Antu\'sul · Zul\'Farrak'),req:['dun_zf']},
   {id:14045,n:'Cindercloth Pants',q:2,il:56,rl:51,ty:'back',bind:'boe',st:{armor:63,fip:26,int:12},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:14144,n:'Ghostweave Pants',q:2,il:58,rl:53,ty:'back',bind:'boe',st:{sp:26,armor:66,spi:20},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']}]},
  {k:'feet',n:S_('Pies','Feet'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
@@ -1491,14 +1491,14 @@ const SLOTS_FIRE = [
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12926,n:'Flaming Band',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{fip:24},src:S_('Pyroguard Emberseer · Blackrock Spire','Pyroguard Emberseer · Blackrock Spire'),req:['dun_ubrs']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:12926,n:'Flaming Band',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{fip:24},src:S_('Pyroguard Emberseer · Blackrock Spire','Pyroguard Emberseer · Blackrock Spire'),req:['dun_ubrs']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:13968,n:'Eye of the Beast',q:3,il:63,rl:55,ty:'trinket',bind:'bop',uniq:1,st:{crit:1},pe:11.3,use:'Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)',src:S_('Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire','Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire'),req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:12930,n:'Briarwood Reed',q:3,il:60,rl:55,ty:'trinket',bind:'bop',uniq:1,st:{sp:15},src:S_('Jed Runewatcher · Blackrock Spire','Jed Runewatcher · Blackrock Spire'),req:['dun_ubrs']},
@@ -1553,7 +1553,7 @@ const SLOTS_FROST = [
   {id:11623,n:'Spritecaster Cape',q:3,il:52,rl:47,ty:'back',bind:'bop',st:{sp:14,armor:37,int:6,spi:6,sta:5},src:S_('Houndmaster Grebmar · Blackrock Depths','Houndmaster Grebmar · Blackrock Depths'),req:['dun_brd']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,armor:40}},opts:[
   {id:280057,n:'Robes of Dark Summons',q:3,il:59,rl:54,ty:'back',bind:'bop',st:{sp:21,armor:84,hit:1.8,sta:14},src:S_('Impaan the Imprisoner · Blackmaw Hold','Impaan the Imprisoner · Blackmaw Hold'),req:['dun_blackmaw'],bis:['wfbA','wfbH']},
-  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'boe',st:{sp:40,armor:96,crit:1,int:12},pe:0.1,use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:14152,n:'Robe of the Archmage',q:4,il:62,rl:57,ty:'back',bind:'bop',st:{sp:40,armor:96,crit:1,int:12},pe:0.1,use:'Use: Restores 375 to 625 mana. (5 Min Cooldown)',src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:14136,n:'Robe of Winter Night',q:3,il:57,rl:52,ty:'back',bind:'boe',st:{armor:81,frp:40,int:12,shp:40},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
   {id:13535,n:'Coldtouch Phantom Wraps',q:3,il:60,rl:55,ty:'back',bind:'bop',st:{armor:85,frp:20,hit:1},src:S_('Baroness Anastari · Stratholme','Baroness Anastari · Stratholme'),req:['dun_strat']},
   {id:14340,n:'Freezing Lich Robes',q:3,il:62,rl:57,ty:'back',bind:'bop',st:{armor:88,frp:30,sta:19},src:S_('Ras Frostwhisper · Scholomance','Ras Frostwhisper · Scholomance'),req:['dun_scholo']}]},
@@ -1591,14 +1591,14 @@ const SLOTS_FROST = [
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7},src:S_('Lord Valthalak · Blackrock Spire','Lord Valthalak · Blackrock Spire'),req:['t11'],bis:['wfbA','wfbH']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:280015,n:'Venomvessel Ring',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{hit:1.1,spi:9,sta:11},src:S_('Venomridge','Venomridge'),req:[],verify:true},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:11,crit:1,sta:10},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo']},
   {id:280015,n:'Venomvessel Ring',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{hit:1.1,spi:9,sta:11},src:S_('Venomridge','Venomridge'),req:[],verify:true},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6},src:S_('Crimson Battle Mage · Stratholme','Crimson Battle Mage · Stratholme'),req:['dun_strat']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess\'s Surprise · Blackrock Depths','Quest · The Princess\'s Surprise · Blackrock Depths'),req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2},src:S_('Quest · The Princess Saved? · Blackrock Depths','Quest · The Princess Saved? · Blackrock Depths'),req:['dun_brd']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
@@ -1626,7 +1626,7 @@ const SLOTS_FROST = [
   {id:13938,n:'Bonecreeper Stylus',q:3,il:62,rl:57,ty:'wand',bind:'bop',st:{sp:11,int:5},dmg:{dps:62.63,spd:1.9},src:S_('Darkmaster Gandling · Scholomance','Darkmaster Gandling · Scholomance'),req:['dun_scholo'],bis:['wfbA','wfbH']},
   {id:22408,n:'Ritssyn\'s Wand of Bad Mojo',q:3,il:63,rl:58,ty:'wand',bind:'bop',st:{sp:11,sta:5},dmg:{dps:63.85,spd:1.3},src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']},
   {id:18761,n:'Oblivion\'s Touch',q:3,il:62,rl:57,ty:'wand',bind:'bop',st:{sp:9,int:7},dmg:{dps:62.5,spd:1.8},src:S_('Death Knight Darkreaver · Scholomance','Death Knight Darkreaver · Scholomance'),req:['dun_scholo']},
-  {id:10572,n:'Freezing Shard',q:3,il:39,rl:34,ty:'wand',bind:'bop',st:{frp:10},dmg:{dps:35.77,spd:1.3},src:S_('Razorfen Downs','Razorfen Downs'),req:['dun_rfd']},
+  {id:10572,n:'Freezing Shard',q:3,il:39,rl:34,ty:'wand',bind:'boe',st:{frp:10},dmg:{dps:35.77,spd:1.3},src:S_('Razorfen Downs','Razorfen Downs'),req:['dun_rfd']},
   {id:7514,n:'Icefury Wand',q:3,il:40,rl:30,ty:'wand',bind:'bop',st:{frp:9,int:3},dmg:{dps:37.19,spd:1.6},src:S_('Quest · Mage\'s Wand','Quest · Mage\'s Wand'),req:['q_magewand'],verify:true}]}
 ];
 
@@ -1688,7 +1688,7 @@ const SLOTS_HOLY = [
   {id:12554,n:'Hands of the Exalted Herald',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{sp:10,armor:52,int:13,spi:12,heal:31},src:{es: "Blackrock Depths", en: "Blackrock Depths"},req:['dun_brd']}]},
  {k:'waist',n:S_('Cintura','Waist'),opts:[
   {id:14553,n:'Sash of Mercy',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:18,armor:105,spi:12,heal:53,sta:14},src:{es: "Drop mundial (subasta)", en: "World drop (Auction House)"},req:['ah'],bis:['wfbA','wfbH']},
-  {id:18702,n:'Belt of the Ordained',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{sp:11,armor:353,int:14,heal:33,sta:11},src:{es: "Scholomance", en: "Scholomance"},req:['dun_scholo']},
+  {id:18702,n:'Belt of the Ordained',q:3,il:60,rl:55,ty:'armor',bind:'boe',st:{sp:11,armor:353,int:14,heal:33,sta:11},src:{es: "Scholomance", en: "Scholomance"},req:['dun_scholo']},
   {id:18391,n:'Eyestalk Cord',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:10,armor:98,int:18,heal:31,sta:9},src:{es: "Immol'thar · Dire Maul", en: "Immol'thar · Dire Maul"},req:['dun_dmw']},
   {id:19047,n:'Wisdom of the Timbermaw',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{sp:11,armor:46,int:14,spi:9,heal:31},src:{es: "Crafteado (Tailoring)", en: "Crafted (Tailoring)"},req:['craft']},
   {id:18327,n:'Whipvine Cord',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{sp:10,armor:47,int:9,mp5:6,heal:29},src:{es: "Alzzin the Wildshaper · Dire Maul", en: "Alzzin the Wildshaper · Dire Maul"},req:['dun_dme']}]},
@@ -1781,7 +1781,7 @@ const SLOTS_PPROT = [
   {id:250582,n:'Sentinel\'s Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{armor:231,def:8,sta:11,str:6},src:{es: "Crafteado · planos 90 Merchant's Favor", en: "Crafted · plans 90 Merchant's Favor"},req:['bs']},
   {id:287023,n:'Iron-Wrought Cuffs',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{armor:244,def:8,spi:7,sta:8},src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new']},
   {id:18351,n:'Magically Sealed Bracers',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{armor:359,def:5},src:{es: "Magister Kalendris · Dire Maul", en: "Magister Kalendris · Dire Maul"},req:['dun_dmw']},
-  {id:12550,n:'Runed Golem Shackles',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{armor:244,def:5,str:14},src:{es: "Blackrock Depths", en: "Blackrock Depths"},req:['dun_brd']}]},
+  {id:12550,n:'Runed Golem Shackles',q:3,il:53,rl:48,ty:'armor',bind:'boe',st:{armor:244,def:5,str:14},src:{es: "Blackrock Depths", en: "Blackrock Depths"},req:['dun_brd']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Greater Agility',ws:8206,st:{agi:10}},opts:[
   {id:250553,n:'Warder\'s Gloves',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:11,armor:361,def:11,sta:16,heal:11},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft'],bis:['wfbA','wfbH']},
   {id:250552,n:'Sentinel\'s Gloves',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{armor:361,def:11,sta:16,str:9},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['bs'],verify:true},
@@ -1792,7 +1792,7 @@ const SLOTS_PPROT = [
   {id:14620,n:'Deathbone Girdle',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:358,def:9,int:11,sta:15},src:{es: "Scholomance", en: "Scholomance"},req:['dun_scholo'],bis:['wfbA','wfbH']},
   {id:250573,n:'Warder\'s Waistguard',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:15,armor:324,def:10,sta:14,heal:15},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft']},
   {id:250572,n:'Sentinel\'s Waistguard',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{armor:324,def:10,sta:14,str:13},src:{es: "Crafteado BoP · 90 Merchant's Favor", en: "Crafted BoP · 90 Merchant's Favor"},req:['bs']},
-  {id:16736,n:'Belt of Valor',q:3,il:58,rl:53,ty:'armor',bind:'bop',set:'Battlegear of Valor',st:{agi:7,armor:341,def:6,spi:4,sta:12,str:14},src:{es: "Stratholme", en: "Stratholme"},req:['dun_strat']},
+  {id:16736,n:'Belt of Valor',q:3,il:58,rl:53,ty:'armor',bind:'boe',set:'Battlegear of Valor',st:{agi:7,armor:341,def:6,spi:4,sta:12,str:14},src:{es: "Stratholme", en: "Stratholme"},req:['dun_strat']},
   {id:12115,n:'Stalwart Clutch',q:2,il:56,rl:48,ty:'armor',bind:'bop',st:{armor:300,def:6,spi:9,sta:9},src:{es: "Quest · Disharmony of Fire · Blackrock Depths / Quest · Incendius! · Blackrock Depths", en: "Quest · Disharmony of Fire · Blackrock Depths / Quest · Incendius! · Blackrock Depths"},req:['dun_brd']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Arcanum of Protection',ws:2545,st:{dodge:1}},opts:[
   {id:226988,n:'Soulforge Legguards',q:3,il:66,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:16,armor:601,bv:14,def:9,int:16,sta:24,heal:16},src:{es: "Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)", en: "T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)"},req:['t7'],bis:['wfbA','wfbH']},
@@ -1826,7 +1826,7 @@ const SLOTS_PPROT = [
   {id:13966,n:'Mark of Tyranny',q:3,il:63,rl:55,ty:'trinket',bind:'bop',st:{dodge:1},pe:5.2,use:'Use: Increases maximum health by 620 for 15 sec. This effect is doubled in Strongholds and Cities. (5 Min Cooldown)',src:{es: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire", en: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire"},req:['dun_ubrs']}]},
  {k:'trinket2',n:S_('Abalorio 2','Trinket 2'),opts:[
   {id:272440,n:'Defender\'s Grip Stabilizer',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:2,st:{def:13},pe:3.5,fx:['dgs'],src:{es: "Pix Xizzix · 125 Reals", en: "Pix Xizzix · 125 Reals"},req:['reals'],bis:['wfbA','wfbH']},
-  {id:14557,n:'The Lion Horn of Stormwind',q:4,il:63,rl:58,ty:'trinket',bind:'bop',st:{def:8},src:{es: "Blackrock Spire", en: "Blackrock Spire"},req:['dun_lbrs']},
+  {id:14557,n:'The Lion Horn of Stormwind',q:4,il:63,rl:58,ty:'trinket',bind:'boe',st:{def:8},src:{es: "Blackrock Spire", en: "Blackrock Spire"},req:['dun_lbrs']},
   {id:276743,n:'Fingerbreaker Stamp',q:3,il:53,rl:48,ty:'trinket',bind:'bop',st:{def:6},fx:['fin'],src:{es: "The Questioner · Alcaz Prison", en: "The Questioner · Alcaz Prison"},req:['dun_new']},
   {id:11810,n:'Force of Will',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{def:4},pe:6,src:{es: "General Angerforge · Blackrock Depths", en: "General Angerforge · Blackrock Depths"},req:['dun_brd']},
   {id:10779,n:'Demon\'s Blood',q:2,il:60,rl:45,ty:'trinket',bind:'bop',st:{def:4,hp5:11},src:{es: "Quest · You Are Rakh'likh, Demon · Blasted Lands", en: "Quest · You Are Rakh'likh, Demon · Blasted Lands"},req:['q_you_are_rakh_likh_demon']}]},
@@ -1860,7 +1860,7 @@ const SLOTS_RET = [
  {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Spell Power',ws:8218,st:{heal:6,sp:6}},opts:[
   {id:15411,n:'Mark of Fordring',q:3,il:63,rl:52,ty:'neck',bind:'bop',st:{ap:26,crit:1},src:{es: "Quest · In Dreams (Tirion Fordring)", en: "Quest · In Dreams (Tirion Fordring)"},req:['q_dreams'],bis:['wfbA','wfbH']},
   {id:19491,n:'Amulet of the Darkmoon',q:4,il:65,rl:60,ty:'neck',bind:'bop',st:{agi:19,sta:10,str:10},src:{es: "Feria de la Luna Negra · 1200 tickets", en: "Darkmoon Faire · 1200 tickets"},req:['dmf']},
-  {id:14558,n:'Lady Maye\'s Pendant',q:4,il:64,rl:59,ty:'neck',bind:'bop',st:{sp:11,int:19,sta:10,heal:11},src:{es: "General Drakkisath · Blackrock Spire", en: "General Drakkisath · Blackrock Spire"},req:['dun_ubrs']},
+  {id:14558,n:'Lady Maye\'s Pendant',q:4,il:64,rl:59,ty:'neck',bind:'boe',st:{sp:11,int:19,sta:10,heal:11},src:{es: "General Drakkisath · Blackrock Spire", en: "General Drakkisath · Blackrock Spire"},req:['dun_ubrs']},
   {id:18317,n:'Tempest Talisman',q:3,il:58,rl:53,ty:'neck',bind:'bop',st:{sp:2,crit:1,int:6,spi:6,heal:7},src:{es: "Hydrospawn · Dire Maul", en: "Hydrospawn · Dire Maul"},req:['dun_dme']},
   {id:12929,n:'Emberfury Talisman',q:3,il:61,rl:56,ty:'neck',bind:'bop',st:{sp:6,crit:1,sta:8,heal:6},src:{es: "Pyroguard Emberseer · Blackrock Spire", en: "Pyroguard Emberseer · Blackrock Spire"},req:['dun_ubrs']}]},
  {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
@@ -1918,7 +1918,7 @@ const SLOTS_RET = [
   {id:276073,n:'Band of the Damned',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:6,heal:15},src:{es: "Vectus · Scholomance", en: "Vectus · Scholomance"},req:['dun_scholo']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']}]},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',fac:'H',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals'],bis:['wfbA','wfbH']},
   {id:272408,n:'Cutthroat\'s Signet',q:3,il:65,rl:60,ty:'finger',bind:'bop',st:{agi:14,hit:1,sta:8},src:{es: "Pix Xizzix · 75 Reals", en: "Pix Xizzix · 75 Reals"},req:['reals']},
@@ -2021,13 +2021,13 @@ const SLOTS_BAL = [
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd'],bis:['wfbH']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7,heal:13},src:{es: "Lord Valthalak · Blackrock Spire", en: "Lord Valthalak · Blackrock Spire"},req:['t11'],bis:['wfbA','wfbH']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:13968,n:'Eye of the Beast',q:3,il:63,rl:55,ty:'trinket',bind:'bop',uniq:1,st:{crit:1},pe:8.9,use:'Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)',src:{es: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire", en: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
@@ -2050,7 +2050,7 @@ const SLOTS_BAL = [
   {id:18534,n:'Rod of the Ogre Magi',q:3,il:63,rl:58,ty:'two',bind:'bop',two:1,st:{sp:72,crit:1,int:20,spi:11,heal:72,sta:14},dmg:{dps:40,spd:2.7},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']},
   {id:280082,n:'Staff of Sorrow',q:3,il:57,rl:52,ty:'two',bind:'bop',two:1,st:{sp:66,hit:1.5,int:15,spi:21,heal:66},dmg:{dps:36.25,spd:3.6},src:{es: "Mopes · Blackmaw Hold", en: "Mopes · Blackmaw Hold"},req:['dun_blackmaw']}]},
  {k:'ranged',n:S_('Ídolo','Idol'),opts:[
-  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:6.6,src:S_('Feralas','Feralas'),req:['zone_feralas'],bis:['wfbA','wfbH']},
+  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:6.6,src:S_('Feralas','Feralas'),req:['zone_feralas'],bis:['wfbA','wfbH']},
   {id:272430,n:'Swarming Idol',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:4,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
   {id:249441,n:'Talons of Wrath',q:3,il:45,rl:40,ty:'relic',bind:'boe',st:{},pe:2.5,src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
   {id:249396,n:'Mystic Mushroom',q:3,il:25,rl:20,ty:'relic',bind:'boe',st:{},pe:0.1,src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
@@ -2098,7 +2098,7 @@ const SLOTS_FDPS = [
   {id:260211,n:'Panic Hands',q:3,il:56,rl:50,ty:'armor',bind:'bop',st:{agi:13,armor:100,sta:13,str:13},src:S_('Quest · Deadliest Catch · Azshara','Quest · Deadliest Catch · Azshara'),req:['q_deadliest_catch']},
   {id:226793,n:'Feralheart Fists',q:4,il:55,ty:'armor',bind:'bop',set:'Feralheart Raiment',st:{agi:12,armor:108,int:10,spi:8,sta:10,str:12},src:S_('Cadena T0.5 (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']},
   {id:21319,n:'Gloves of the Pathfinder',q:2,il:58,rl:45,ty:'armor',bind:'bop',st:{agi:12,armor:94,str:13},src:S_('Quest · Winterfall Activity','Quest · Winterfall Activity'),req:['q_winterfall_activity']},
-  {id:16712,n:'Shadowcraft Gloves',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:105,spi:11,sta:10,str:9},src:S_('Shadow Hunter Vosh\'gajin · Blackrock Spire','Shadow Hunter Vosh\'gajin · Blackrock Spire'),req:['dun_lbrs']}]},
+  {id:16712,n:'Shadowcraft Gloves',q:3,il:59,rl:54,ty:'armor',bind:'boe',st:{agi:14,armor:105,spi:11,sta:10,str:9},src:S_('Shadow Hunter Vosh\'gajin · Blackrock Spire','Shadow Hunter Vosh\'gajin · Blackrock Spire'),req:['dun_lbrs']}]},
  {k:'waist',n:S_('Cintura','Waist'),opts:[
   {id:272396,n:'Shifter\'s Belt',q:4,il:60,rl:60,ty:'armor',bind:'bop',st:{agi:24,armor:104,sta:11,str:14},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:19044,n:'Might of the Timbermaw',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{agi:14,armor:93,sta:9,str:21},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
@@ -2107,7 +2107,7 @@ const SLOTS_FDPS = [
   {id:252474,n:'Skulker\'s Leather Waistguard',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:14,armor:89,sta:10,str:12},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1508,st:{agi:8}},opts:[
   {id:15065,n:'Warbear Woolies',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:18,armor:142,sta:12,str:28},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw'],bis:['wfbA','wfbH']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:8300,n:'Traveler\'s Leggings',q:2,il:60,rl:55,ty:'armor',bind:'boe',st:{agi:17,armor:135,str:17},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
   {id:276746,n:'Defias Enforcer\'s Legguards',q:3,il:55,rl:50,ty:'armor',bind:'bop',set:'Defias Enforcer\'s Garb',st:{agi:20,armor:138,hit:1},src:S_('Blazeroar · Alcaz Prison','Blazeroar · Alcaz Prison'),req:['dun_new']},
   {id:9652,n:'Gryphon Rider\'s Leggings',q:2,il:53,rl:40,ty:'armor',bind:'bop',fac:'A',st:{agi:15,armor:122,str:15},src:S_('Quest · Saving Sharpbeak · The Hinterlands','Quest · Saving Sharpbeak · The Hinterlands'),req:['q_sharpbeak']},
@@ -2157,7 +2157,7 @@ const SLOTS_FDPS = [
   {id:272427,n:'Howling Idol',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:28,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
   {id:22397,n:'Idol of Ferocity',q:3,il:57,rl:52,ty:'relic',bind:'bop',st:{},pe:22,src:S_('Lord Roccor · Blackrock Depths','Lord Roccor · Blackrock Depths'),req:['dun_brd']},
   {id:249396,n:'Mystic Mushroom',q:3,il:25,rl:20,ty:'relic',bind:'boe',st:{},pe:0.7,src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
-  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']}]}
+  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']}]}
 ];
 const SLOTS_BEAR = [
  {k:'head',n:S_('Cabeza','Head'),ench:{n:'Lesser Arcanum of Voracity',ws:1507,st:{sta:8}},opts:[
@@ -2175,7 +2175,7 @@ const SLOTS_BEAR = [
  {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
   {id:226798,n:'Feralheart Pauldrons',q:3,il:65,ty:'armor',bind:'bop',set:'Feralheart Raiment',st:{agi:8,armor:186,def:5,sta:18,str:12},src:S_('Cadena T0.5 (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
   {id:279879,n:'Rune-Etched Epaulets',q:3,il:41,rl:30,ty:'armor',bind:'bop',fac:'A',st:{agi:11,armor:93,def:4,sta:12},src:S_('Quest · The Web of Magic · Alterac Mountains','Quest · The Web of Magic · Alterac Mountains'),req:['q_the_web_of_magic']},
-  {id:19058,n:'Golden Mantle of the Dawn',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:11,armor:129,sta:20,str:13},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
+  {id:19058,n:'Golden Mantle of the Dawn',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:11,armor:129,sta:20,str:13},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
   {id:12927,n:'Truestrike Shoulders',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{armor:129,ap:24,hit:1.5,sta:10},src:{es: "Pyroguard Emberseer · UBRS", en: "Pyroguard Emberseer · UBRS"},req:['dun_ubrs']},
   {id:252536,n:'Warden\'s Leather Shoulders',q:3,il:47,rl:42,ty:'armor',bind:'boe',st:{agi:7,armor:169,sta:11,str:9},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
   {id:14503,n:'Death\'s Clutch',q:3,il:62,rl:57,ty:'armor',bind:'bop',fac:'H',st:{agi:10,armor:131,hit:0.6,int:10,sta:10,str:10},src:{es: "Ras Frostwhisper · Scholomance", en: "Ras Frostwhisper · Scholomance"},req:['dun_scholo']}]},
@@ -2196,12 +2196,12 @@ const SLOTS_BEAR = [
   {id:277222,n:'War Painted Cuffs',q:2,il:58,rl:54,ty:'armor',bind:'bop',fac:'H',st:{armor:66,def:6,sta:9},src:S_('Quest · Wrap Return · Mount Hyjal','Quest · Wrap Return · Mount Hyjal'),req:['q_wrap_return']},
   {id:13537,n:'Chillhide Bracers',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:74,def:4,sta:7},src:S_('Baroness Anastari · Stratholme','Baroness Anastari · Stratholme'),req:['dun_strat']},
   {id:226796,n:'Feralheart Wristguards',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Feralheart Raiment',st:{agi:5,armor:79,def:3,sta:16,str:8},src:S_('Cadena T0.5 (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1']},
-  {id:18700,n:'Malefic Bracers',q:3,il:58,rl:53,ty:'armor',bind:'bop',st:{agi:6,armor:72,def:2,sta:16},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18700,n:'Malefic Bracers',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{agi:6,armor:72,def:2,sta:16},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:12966,n:'Blackmist Armguards',q:3,il:63,rl:58,ty:'armor',bind:'bop',fac:'A',st:{armor:77,hit:1,sta:13,str:5},src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Forceful Rugged Armor Kit',ws:8491,st:{ap:10,armor:40}},opts:[
   {id:226802,n:'Feralheart Grips',q:4,il:55,ty:'armor',bind:'bop',set:'Feralheart Raiment',st:{agi:7,armor:108,def:7,dodge:1,sta:15,str:11},src:S_('Cadena T0.5 (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3'],bis:['wfbA','wfbH']},
   {id:18377,n:'Quickdraw Gloves',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:8,armor:109,def:7,dodge:0.5,int:9,sta:10,str:7},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']},
-  {id:18744,n:'Plaguebat Fur Gloves',q:3,il:58,rl:53,ty:'armor',bind:'bop',st:{agi:13,armor:103,def:4,sta:14},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18744,n:'Plaguebat Fur Gloves',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{agi:13,armor:103,def:4,sta:14},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:252549,n:'Warden\'s Leather Gauntlets',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:9,armor:161,sta:14,str:9},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
   {id:14640,n:'Cadaverous Gloves',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Cadaverous Garb',st:{armor:137,ap:44,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
  {k:'waist',n:S_('Cintura','Waist'),opts:[
@@ -2212,7 +2212,7 @@ const SLOTS_BEAR = [
   {id:13962,n:'Vosh\'gajin\'s Strand',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:95,crit:1,def:6,dodge:1,sta:6},src:S_('Quest · Warlord\'s Command · Blackrock Spire / Quest · Maxwell\'s Mission · Blackrock Spire','Quest · Warlord\'s Command · Blackrock Spire / Quest · Maxwell\'s Mission · Blackrock Spire'),req:['dun_ubrs']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Forceful Rugged Armor Kit',ws:8491,st:{ap:10,armor:40}},opts:[
   {id:226799,n:'Feralheart Legguards',q:3,il:66,ty:'armor',bind:'bop',set:'Feralheart Raiment',st:{agi:9,armor:160,def:9,sta:31,str:16},src:S_('Cadena T0.5 (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Feralheart Raiment) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
-  {id:18298,n:'Unbridled Leggings',q:3,il:56,rl:51,ty:'armor',bind:'bop',st:{armor:140,def:9,hp5:15,sta:18,str:11},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
+  {id:18298,n:'Unbridled Leggings',q:3,il:56,rl:51,ty:'armor',bind:'boe',st:{armor:140,def:9,hp5:15,sta:18,str:11},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
   {id:276339,n:'Cured Staghide Leggings',q:2,il:57,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:129,def:9,sta:13},src:S_('Quest · Prey and Predator · Mount Hyjal','Quest · Prey and Predator · Mount Hyjal'),req:['q_prey_and_predator']},
   {id:270115,n:'Leggings of Freedom and Sorrow',q:3,il:55,rl:38,ty:'armor',bind:'bop',st:{agi:16,armor:138,def:8,sta:18},src:S_('Quest · Jammal\'an the Prophet · The Temple of Atal\'Hakkar','Quest · Jammal\'an the Prophet · The Temple of Atal\'Hakkar'),req:['dun_st']},
   {id:11821,n:'Warstrife Leggings',q:3,il:58,rl:53,ty:'armor',bind:'bop',st:{agi:7,armor:144,def:7,dodge:1,sta:22,str:8},src:S_('General Angerforge · Blackrock Depths','General Angerforge · Blackrock Depths'),req:['dun_brd']}]},
@@ -2236,7 +2236,7 @@ const SLOTS_BEAR = [
   {id:284041,n:'Ironback Signet',q:2,il:53,rl:48,ty:'finger',bind:'bop',st:{def:4,sta:10},src:{es: "Ironback · The Hinterlands", en: "Ironback · The Hinterlands"},req:['rare_world']},
   {id:276396,n:'Ezra\'s Seal of Authenticity',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:3,dodge:0.5,sta:12,str:9},src:{es: "Ezra Grimm · Stratholme", en: "Ezra Grimm · Stratholme"},req:['dun_strat']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
-  {id:14557,n:'The Lion Horn of Stormwind',q:4,il:63,rl:58,ty:'trinket',bind:'bop',st:{def:8},src:{es: "Blackrock Spire", en: "Blackrock Spire"},req:['dun_lbrs'],bis:['wfbA','wfbH']},
+  {id:14557,n:'The Lion Horn of Stormwind',q:4,il:63,rl:58,ty:'trinket',bind:'boe',st:{def:8},src:{es: "Blackrock Spire", en: "Blackrock Spire"},req:['dun_lbrs'],bis:['wfbA','wfbH']},
   {id:276743,n:'Fingerbreaker Stamp',q:3,il:53,rl:48,ty:'trinket',bind:'bop',st:{def:6},fx:['fin'],src:{es: "The Questioner · Alcaz Prison", en: "The Questioner · Alcaz Prison"},req:['dun_new']},
   {id:11810,n:'Force of Will',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{def:4},pe:26.5,src:{es: "General Angerforge · Blackrock Depths", en: "General Angerforge · Blackrock Depths"},req:['dun_brd']},
   {id:15873,n:'Ragged John\'s Neverending Cup',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{},pe:74.9,fx:['cup'],src:{es: "Quest · Mother's Milk (Ragged John · Burning Steppes, LBRS)", en: "Quest · Mother's Milk (Ragged John · Burning Steppes, LBRS)"},req:['dun_lbrs']},
@@ -2257,7 +2257,7 @@ const SLOTS_BEAR = [
  {k:'ranged',n:S_('Ídolo','Idol'),opts:[
   {id:23198,n:'Idol of Brutality',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:0.7,src:S_('Magistrate Barthilas · Stratholme','Magistrate Barthilas · Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:272428,n:'Enraged Idol',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:0.1,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
-  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']},
+  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']},
   {id:272427,n:'Howling Idol',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
   {id:272429,n:'Idol of Synthesis',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']}]}
 ];
@@ -2358,7 +2358,7 @@ const SLOTS_DRST = [
   {id:272429,n:'Idol of Synthesis',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:21.5,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:22398,n:'Idol of Rejuvenation',q:3,il:62,rl:57,ty:'relic',bind:'bop',st:{},pe:14,src:S_('Mor Grayhoof · Blackrock Spire','Mor Grayhoof · Blackrock Spire'),req:['dun_lbrs']},
   {id:249396,n:'Mystic Mushroom',q:3,il:25,rl:20,ty:'relic',bind:'boe',st:{},pe:3.4,src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
-  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']},
+  {id:23197,n:'Idol of the Moon',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Feralas','Feralas'),req:['zone_feralas']},
   {id:23198,n:'Idol of Brutality',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Magistrate Barthilas · Stratholme','Magistrate Barthilas · Stratholme'),req:['dun_strat']}]}
 ];
 const SLOTS_BM = [
@@ -2375,7 +2375,7 @@ const SLOTS_BM = [
   {id:18317,n:'Tempest Talisman',q:3,il:58,rl:53,ty:'neck',bind:'bop',st:{sp:2,crit:1,int:6,spi:6,heal:7},src:{es: "Hydrospawn · Dire Maul", en: "Hydrospawn · Dire Maul"},req:['dun_dme']},
   {id:13089,n:'Skibi\'s Pendant',q:3,il:49,rl:44,ty:'neck',bind:'boe',st:{agi:13,spi:3,str:5},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
-  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'boe',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:18686,n:'Bone Golem Shoulders',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:19,armor:274,int:12,sta:9},src:S_('Rattlegore · Scholomance','Rattlegore · Scholomance'),req:['dun_scholo']},
   {id:13116,n:'Spaulders of the Unseen',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:22,armor:129,int:4,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
   {id:13358,n:'Wyrmtongue Shoulders',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:23,armor:132,sta:10},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
@@ -2385,7 +2385,7 @@ const SLOTS_BM = [
   {id:18511,n:'Shifting Cloak',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:17,armor:48,dodge:1,sta:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
   {id:22269,n:'Shadow Prowler\'s Cloak',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:16,armor:45,sta:9},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs']},
   {id:18496,n:'Heliotrope Cloak',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:43,crit:1,int:10},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']},
-  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
+  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Greater Stats',ws:1891,st:{str:4,agi:4,sta:4,int:4,spi:4}},opts:[
   {id:252483,n:'Dawn Armor',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:37,armor:187,crit:1,hit:1},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw'],bis:['wfbA','wfbH']},
   {id:226886,n:'Beastmaster\'s Tunic',q:4,il:60,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:25,armor:387,crit:1,int:13,sta:16},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
@@ -2396,7 +2396,7 @@ const SLOTS_BM = [
   {id:226885,n:'Beastmaster\'s Bindings',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:16,armor:167,int:7,spi:5,sta:6},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1'],bis:['wfbA','wfbH']},
   {id:18375,n:'Bracers of the Eclipse',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:10,armor:76,ap:24,sta:9},src:{es: "Prince Tortheldrin · Dire Maul West", en: "Prince Tortheldrin · Dire Maul West"},req:['dun_dmw']},
   {id:270125,n:'Satyrhide Armbands',q:3,il:57,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:148,int:9},src:S_('Quest · Lethtendris\'s Web · Dire Maul','Quest · Lethtendris\'s Web · Dire Maul'),req:['dun_dme']},
-  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:16710,n:'Shadowcraft Bracers',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:71,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Greater Agility',ws:8206,st:{agi:10}},opts:[
   {id:15063,n:'Devilsaur Gauntlets',q:3,il:58,rl:53,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:103,ap:28,crit:1,sta:9},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw'],bis:['wfbA','wfbH']},
@@ -2412,7 +2412,7 @@ const SLOTS_BM = [
   {id:22325,n:'Belt of the Trickster',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:22,armor:97,sta:9},src:S_('Mor Grayhoof · Blackrock Spire','Mor Grayhoof · Blackrock Spire'),req:['dun_lbrs']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1508,st:{agi:8}},opts:[
   {id:15062,n:'Devilsaur Leggings',q:3,il:60,rl:55,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:148,ap:46,crit:1,sta:12},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw'],bis:['wfbA','wfbH']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:12903,n:'Legguards of the Chromatic Defier',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:31,armor:349,int:7,sta:15,str:9},src:S_('Quest · Legplates of the Chromatic Defier · Western Plaguelands','Quest · Legplates of the Chromatic Defier · Western Plaguelands'),req:['q_legplates_of_the_chromat']},
   {id:17754,n:'Infernal Trickster Leggings',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{agi:20,armor:263,int:8,spi:10,hit:1},src:S_('Lord Vyletongue · Maraudon','Lord Vyletongue · Maraudon'),req:['dun_mara']},
   {id:226882,n:'Beastmaster\'s Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:28,armor:339,int:11,sta:14},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']}]},
@@ -2473,7 +2473,7 @@ const SLOTS_MM = [
   {id:18317,n:'Tempest Talisman',q:3,il:58,rl:53,ty:'neck',bind:'bop',st:{sp:2,crit:1,int:6,spi:6,heal:7},src:{es: "Hydrospawn · Dire Maul", en: "Hydrospawn · Dire Maul"},req:['dun_dme']},
   {id:13089,n:'Skibi\'s Pendant',q:3,il:49,rl:44,ty:'neck',bind:'boe',st:{agi:13,spi:3,str:5},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
-  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'boe',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:18686,n:'Bone Golem Shoulders',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:19,armor:274,int:12,sta:9},src:S_('Rattlegore · Scholomance','Rattlegore · Scholomance'),req:['dun_scholo']},
   {id:13116,n:'Spaulders of the Unseen',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:22,armor:129,int:4,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
   {id:13358,n:'Wyrmtongue Shoulders',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:23,armor:132,sta:10},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
@@ -2483,7 +2483,7 @@ const SLOTS_MM = [
   {id:18511,n:'Shifting Cloak',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:17,armor:48,dodge:1,sta:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
   {id:22269,n:'Shadow Prowler\'s Cloak',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:16,armor:45,sta:9},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs']},
   {id:18496,n:'Heliotrope Cloak',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:43,crit:1,int:10},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']},
-  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
+  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Greater Stats',ws:1891,st:{str:4,agi:4,sta:4,int:4,spi:4}},opts:[
   {id:252483,n:'Dawn Armor',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:37,armor:187,crit:1,hit:1},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw'],bis:['wfbA','wfbH']},
   {id:226886,n:'Beastmaster\'s Tunic',q:4,il:60,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:25,armor:387,crit:1,int:13,sta:16},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
@@ -2494,7 +2494,7 @@ const SLOTS_MM = [
   {id:226885,n:'Beastmaster\'s Bindings',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:16,armor:167,int:7,spi:5,sta:6},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1'],bis:['wfbA','wfbH']},
   {id:18375,n:'Bracers of the Eclipse',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:10,armor:76,ap:24,sta:9},src:{es: "Prince Tortheldrin · Dire Maul West", en: "Prince Tortheldrin · Dire Maul West"},req:['dun_dmw']},
   {id:270125,n:'Satyrhide Armbands',q:3,il:57,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:148,int:9},src:S_('Quest · Lethtendris\'s Web · Dire Maul','Quest · Lethtendris\'s Web · Dire Maul'),req:['dun_dme']},
-  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:16710,n:'Shadowcraft Bracers',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:71,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Greater Agility',ws:8206,st:{agi:10}},opts:[
   {id:15063,n:'Devilsaur Gauntlets',q:3,il:58,rl:53,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:103,ap:28,crit:1,sta:9},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw'],bis:['wfbA','wfbH']},
@@ -2510,7 +2510,7 @@ const SLOTS_MM = [
   {id:22325,n:'Belt of the Trickster',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:22,armor:97,sta:9},src:S_('Mor Grayhoof · Blackrock Spire','Mor Grayhoof · Blackrock Spire'),req:['dun_lbrs']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1508,st:{agi:8}},opts:[
   {id:15062,n:'Devilsaur Leggings',q:3,il:60,rl:55,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:148,ap:46,crit:1,sta:12},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw'],bis:['wfbA','wfbH']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:17754,n:'Infernal Trickster Leggings',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{agi:20,armor:263,int:8,spi:10,hit:1},src:S_('Lord Vyletongue · Maraudon','Lord Vyletongue · Maraudon'),req:['dun_mara']},
   {id:12903,n:'Legguards of the Chromatic Defier',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:31,armor:349,int:7,sta:15,str:9},src:S_('Quest · Legplates of the Chromatic Defier · Western Plaguelands','Quest · Legplates of the Chromatic Defier · Western Plaguelands'),req:['q_legplates_of_the_chromat']},
   {id:226882,n:'Beastmaster\'s Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:28,armor:339,int:11,sta:14},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']}]},
@@ -2571,7 +2571,7 @@ const SLOTS_SV = [
   {id:13089,n:'Skibi\'s Pendant',q:3,il:49,rl:44,ty:'neck',bind:'boe',st:{agi:13,spi:3,str:5},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
   {id:18317,n:'Tempest Talisman',q:3,il:58,rl:53,ty:'neck',bind:'bop',st:{sp:2,crit:1,int:6,spi:6,heal:7},src:{es: "Hydrospawn · Dire Maul", en: "Hydrospawn · Dire Maul"},req:['dun_dme']}]},
  {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
-  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:18742,n:'Stratholme Militia Shoulderguard',q:3,il:60,rl:55,ty:'armor',bind:'boe',st:{agi:22,armor:266,int:6,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:13116,n:'Spaulders of the Unseen',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:22,armor:129,int:4,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
   {id:18686,n:'Bone Golem Shoulders',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:19,armor:274,int:12,sta:9},src:S_('Rattlegore · Scholomance','Rattlegore · Scholomance'),req:['dun_scholo']},
   {id:13358,n:'Wyrmtongue Shoulders',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:23,armor:132,sta:10},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
@@ -2580,7 +2580,7 @@ const SLOTS_SV = [
   {id:13340,n:'Cape of the Black Baron',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:15,armor:45,ap:20},src:{es: "Baron Rivendare · Stratholme", en: "Baron Rivendare · Stratholme"},req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:18511,n:'Shifting Cloak',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:17,armor:48,dodge:1,sta:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
   {id:22269,n:'Shadow Prowler\'s Cloak',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:16,armor:45,sta:9},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs']},
-  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
+  {id:12552,n:'Blisterbane Wrap',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:15,armor:39,sta:3},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
   {id:13122,n:'Dark Phantom Cape',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{agi:15,armor:39,spi:6},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Greater Stats',ws:1891,st:{str:4,agi:4,sta:4,int:4,spi:4}},opts:[
   {id:252483,n:'Dawn Armor',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:37,armor:187,crit:1,hit:1},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw'],bis:['wfbA','wfbH']},
@@ -2592,14 +2592,14 @@ const SLOTS_SV = [
   {id:226885,n:'Beastmaster\'s Bindings',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:16,armor:167,int:7,spi:5,sta:6},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1'],bis:['wfbA','wfbH']},
   {id:18375,n:'Bracers of the Eclipse',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:10,armor:76,ap:24,sta:9},src:{es: "Prince Tortheldrin · Dire Maul West", en: "Prince Tortheldrin · Dire Maul West"},req:['dun_dmw']},
   {id:270125,n:'Satyrhide Armbands',q:3,il:57,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:148,int:9},src:S_('Quest · Lethtendris\'s Web · Dire Maul','Quest · Lethtendris\'s Web · Dire Maul'),req:['dun_dme']},
-  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:16681,n:'Beaststalker\'s Bindings',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:148,sta:8},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:16710,n:'Shadowcraft Bracers',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:15,armor:71,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Greater Agility',ws:8206,st:{agi:10}},opts:[
   {id:18368,n:'Gordok\'s Gloves',q:3,il:60,rl:56,ty:'armor',bind:'bop',st:{agi:9,armor:106,crit:1,int:10,sta:10},src:S_('Quest · Unfinished Gordok Business · Dire Maul','Quest · Unfinished Gordok Business · Dire Maul'),req:['dun_dmn'],bis:['wfbA','wfbH']},
   {id:22410,n:'Gauntlets of Deftness',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{agi:20,armor:291,int:6,sta:10},src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']},
   {id:15063,n:'Devilsaur Gauntlets',q:3,il:58,rl:53,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:103,ap:28,crit:1,sta:9},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw']},
   {id:226883,n:'Beastmaster\'s Gauntlets',q:4,il:55,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:14,armor:223,int:10,sta:12},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']},
-  {id:16676,n:'Beaststalker\'s Gloves',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{agi:14,armor:218,int:10,spi:10,sta:10},src:S_('War Master Voone · Blackrock Spire','War Master Voone · Blackrock Spire'),req:['dun_lbrs']}]},
+  {id:16676,n:'Beaststalker\'s Gloves',q:3,il:59,rl:54,ty:'armor',bind:'boe',st:{agi:14,armor:218,int:10,spi:10,sta:10},src:S_('War Master Voone · Blackrock Spire','War Master Voone · Blackrock Spire'),req:['dun_lbrs']}]},
  {k:'waist',n:S_('Cintura','Waist'),opts:[
   {id:272397,n:'Ranger\'s Belt',q:4,il:60,rl:60,ty:'armor',bind:'bop',st:{agi:24,armor:217,int:14,sta:11},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:18393,n:'Warpwood Binding',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:13,armor:202,crit:1,int:6,sta:9},src:S_('Tendris Warpwood · Dire Maul','Tendris Warpwood · Dire Maul'),req:['dun_dmw']},
@@ -2607,7 +2607,7 @@ const SLOTS_SV = [
   {id:22232,n:'Marksman\'s Girdle',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:21,armor:202,hit:1,mp5:2},src:{es: "Urok Doomhowl · UBRS", en: "Urok Doomhowl · UBRS"},req:['dun_ubrs']},
   {id:226888,n:'Beastmaster\'s Belt',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:16,armor:214,int:10,sta:16},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1508,st:{agi:8}},opts:[
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
   {id:12903,n:'Legguards of the Chromatic Defier',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:31,armor:349,int:7,sta:15,str:9},src:S_('Quest · Legplates of the Chromatic Defier · Western Plaguelands','Quest · Legplates of the Chromatic Defier · Western Plaguelands'),req:['q_legplates_of_the_chromat']},
   {id:17754,n:'Infernal Trickster Leggings',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{agi:20,armor:263,int:8,spi:10,hit:1},src:S_('Lord Vyletongue · Maraudon','Lord Vyletongue · Maraudon'),req:['dun_mara']},
   {id:226882,n:'Beastmaster\'s Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Beastmaster Armor',st:{agi:28,armor:339,int:11,sta:14},src:S_('Cadena T0.5 (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Beastmaster Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']},
@@ -2620,7 +2620,7 @@ const SLOTS_SV = [
   {id:14616,n:'Bloodmail Boots',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Bloodmail Regalia',st:{agi:8,armor:247,hit:1,int:10,sta:10,str:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
  {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
   {id:260217,n:'Eagle\'s Head Signet',q:3,il:62,rl:47,ty:'finger',bind:'bop',st:{agi:14,int:8,spi:7},src:S_('Quest · Blackmaw Reclamation · Blackmaw Hold','Quest · Blackmaw Reclamation · Blackmaw Hold'),req:['q_blackmaw_reclamation'],bis:['wfbA','wfbH']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:13098,n:'Painweaver Band',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{ap:12,crit:1,sta:9},src:{es: "General Drakkisath · UBRS", en: "General Drakkisath · UBRS"},req:['dun_ubrs']},
   {id:9533,n:'Masons Fraternity Ring',q:3,il:49,rl:40,ty:'finger',bind:'bop',st:{agi:14,sta:5},src:S_('Quest · Divino-matic Rod · Zul\'Farrak','Quest · Divino-matic Rod · Zul\'Farrak'),req:['dun_zf']},
   {id:275831,n:'Highfeather Bangle',q:2,il:58,rl:55,ty:'finger',bind:'bop',st:{agi:12,int:5},src:S_('Quest · Tarnished Treasures · Mount Hyjal','Quest · Tarnished Treasures · Mount Hyjal'),req:['q_tarnished_treasures']}]},
@@ -2629,7 +2629,7 @@ const SLOTS_SV = [
   {id:18500,n:'Tarnished Elven Ring',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{agi:10,hit:1},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']},
   {id:17713,n:'Blackstone Ring',q:3,il:54,rl:49,ty:'finger',bind:'bop',st:{ap:20,hit:1,sta:6},src:{es: "Princess Theradras · Maraudon", en: "Princess Theradras · Maraudon"},req:['dun_mara']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:13965,n:'Blackhand\'s Breadth',q:3,il:63,rl:55,ty:'trinket',bind:'bop',st:{crit:1},pe:19,fx:['bhb'],src:{es: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)", en: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:18473,n:'Royal Seal of Eldre\'Thalas',q:3,il:62,rl:54,ty:'trinket',bind:'bop',st:{agi:10},src:S_('Quest · The Greatest Race of Hunters · Dire Maul','Quest · The Greatest Race of Hunters · Dire Maul'),req:['dun_dmn']},
@@ -2681,7 +2681,7 @@ const SLOTS_DISC = [
   {id:275711,n:'Chimaera Wing Cape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:8,armor:43,heal:22,sta:10},src:{es: "Quest · Bait the Beast · Mount Hyjal", en: "Quest · Bait the Beast · Mount Hyjal"},req:['q_bait_the_beast']},
   {id:276072,n:'Soulwoven Drape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:7,armor:43,spi:12,heal:20,sta:8},src:{es: "Vectus · Scholomance", en: "Vectus · Scholomance"},req:['dun_scholo']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
-  {id:14154,n:'Truefaith Vestments',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:25,armor:96,spi:16,heal:73,sta:14},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:14154,n:'Truefaith Vestments',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:25,armor:96,spi:16,heal:73,sta:14},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH']},
   {id:226945,n:'Virtuous Robe',q:4,il:60,ty:'armor',bind:'bop',set:'Vestments of the Virtuous',st:{sp:12,armor:93,crit:1,int:16,spi:15,heal:37,sta:16},src:S_('Cadena T0.5 (Vestments of the Virtuous) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Vestments of the Virtuous) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
   {id:13346,n:'Robes of the Exalted',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:13,armor:89,int:8,spi:25,heal:40},src:{es: "Baron Rivendare · Stratholme", en: "Baron Rivendare · Stratholme"},req:['dun_strat']},
   {id:254121,n:'Earthenweave Vest',q:2,il:59,rl:54,ty:'armor',bind:'boe',st:{sp:14,armor:76,spi:17,heal:40},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
@@ -2782,7 +2782,7 @@ const SLOTS_HPRI = [
   {id:276072,n:'Soulwoven Drape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:7,armor:43,spi:12,heal:20,sta:8},src:{es: "Vectus · Scholomance", en: "Vectus · Scholomance"},req:['dun_scholo']},
   {id:275711,n:'Chimaera Wing Cape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:8,armor:43,heal:22,sta:10},src:{es: "Quest · Bait the Beast · Mount Hyjal", en: "Quest · Bait the Beast · Mount Hyjal"},req:['q_bait_the_beast']}]},
  {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
-  {id:14154,n:'Truefaith Vestments',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:25,armor:96,spi:16,heal:73,sta:14},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:14154,n:'Truefaith Vestments',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:25,armor:96,spi:16,heal:73,sta:14},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH']},
   {id:226945,n:'Virtuous Robe',q:4,il:60,ty:'armor',bind:'bop',set:'Vestments of the Virtuous',st:{sp:12,armor:93,crit:1,int:16,spi:15,heal:37,sta:16},src:S_('Cadena T0.5 (Vestments of the Virtuous) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Vestments of the Virtuous) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
   {id:13346,n:'Robes of the Exalted',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:13,armor:89,int:8,spi:25,heal:40},src:{es: "Baron Rivendare · Stratholme", en: "Baron Rivendare · Stratholme"},req:['dun_strat']},
   {id:12462,n:'Embrace of the Wind Serpent',q:4,il:55,rl:50,ty:'armor',bind:'bop',st:{sp:11,armor:86,int:10,spi:30,heal:33},src:S_('Shade of Hakkar · The Temple of Atal\'Hakkar','Shade of Hakkar · The Temple of Atal\'Hakkar'),req:['dun_st']},
@@ -2890,7 +2890,7 @@ const SLOTS_SHAD = [
  {k:'wrist',n:S_('Muñecas','Wrists'),ench:{n:'Enchant Bracer - Greater Spellpower',ws:7665,st:{sp:16,heal:16}},opts:[
   {id:254067,n:'Netherpearl Cuffs',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{armor:31,int:7,shp:13,spi:5,sta:7},src:{es: "Crafteado (Tailoring)", en: "Crafted (Tailoring)"},req:['craft'],bis:['wfbA','wfbH']},
   {id:18497,n:'Sublime Wristguards',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{sp:12,armor:37,int:10,spi:6,sta:6,heal:12},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']},
-  {id:18709,n:'Arena Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{armor:31,crit:1,spi:6},src:S_('Arena Spoils','Arena Spoils'),req:['zone_gurubashi_arena']},
+  {id:18709,n:'Arena Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{armor:31,crit:1,spi:6},src:S_('Arena Spoils','Arena Spoils'),req:['zone_gurubashi_arena']},
   {id:254123,n:'Runecloth Cuffs',q:2,il:57,rl:52,ty:'armor',bind:'boe',st:{sp:11,armor:32,int:10,heal:11},src:{es: "Crafteado (Tailoring)", en: "Crafted (Tailoring)"},req:['craft']},
   {id:284104,n:'Cultist\'s Cuffs',q:2,il:58,rl:53,ty:'armor',bind:'bop',st:{sp:12,armor:33,spi:8,heal:12},src:S_('Deathspeaker Selendre · Eastern Plaguelands','Deathspeaker Selendre · Eastern Plaguelands'),req:['zone_eastern_plaguelands']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
@@ -2922,14 +2922,14 @@ const SLOTS_SHAD = [
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo'],bis:['wfbA','wfbH']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:13968,n:'Eye of the Beast',q:3,il:63,rl:55,ty:'trinket',bind:'bop',uniq:1,st:{crit:1},pe:9.3,use:'Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)',src:{es: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire", en: "Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath's Demise · Blackrock Spire"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
@@ -3009,7 +3009,7 @@ const SLOTS_ASSA = [
   {id:13252,n:'Cloudrunner Girdle',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{agi:14,armor:215,str:13},src:S_('Quartermaster Zigris · Blackrock Spire','Quartermaster Zigris · Blackrock Spire'),req:['dun_lbrs']}]},
  {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1508,st:{agi:8}},opts:[
   {id:226827,n:'Darkmantle Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Darkmantle Armor',st:{agi:26,armor:160,hit:0.5,spi:15,sta:14},src:S_('Cadena T0.5 (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:15062,n:'Devilsaur Leggings',q:3,il:60,rl:55,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:148,ap:46,crit:1,sta:12},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw']},
   {id:12963,n:'Blademaster Leggings',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:154,ap:24,crit:1,dodge:2,hit:1},src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']},
   {id:15065,n:'Warbear Woolies',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:18,armor:142,sta:12,str:28},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']}]},
@@ -3049,18 +3049,18 @@ const SLOTS_ASSA = [
   {id:18537,n:'Counterattack Lodestone',q:3,il:63,rl:58,ty:'trinket',bind:'bop',fac:'H',st:{ap:30},fx:['cal'],src:{es: "Mizzle the Crafty · Dire Maul North (tributo)", en: "Mizzle the Crafty · Dire Maul North (tribute)"},req:['dun_dmn']}]},
  {k:'mainhand',n:S_('Mano derecha','Main hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{str:47.7}},opts:[
   {id:12590,n:'Felstriker',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.59,spd:1.7},pe:455.8,fx:['fel'],src:{es: "Warchief Rend Blackhand · UBRS", en: "Warchief Rend Blackhand · UBRS"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
-  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.38,spd:1.3},pe:439.1,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
+  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'boe',st:{},dmg:{dps:45.38,spd:1.3},pe:439.1,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
   {id:13368,n:'Bonescraper',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{ap:30},dmg:{dps:40.71,spd:1.4},pe:380.8,src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']},
   {id:12709,n:'Pip\'s Skinner',q:3,il:63,rl:58,ty:'weapon',bind:'bop',st:{ap:20},dmg:{dps:41.15,spd:1.3},pe:390.7,src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']},
   {id:286613,n:'King Mosh\'s Tooth',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{agi:11,ap:13},dmg:{dps:40.63,spd:1.6},pe:367.7,src:S_('King Mosh · Un\'Goro Crater','King Mosh · Un\'Goro Crater'),req:['zone_un_goro_crater']}]},
  {k:'offhand',n:S_('Mano izquierda','Off hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{str:47.7}},opts:[
-  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.38,spd:1.3},pe:218.7,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs'],bis:['wfbA','wfbH']},
+  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'boe',st:{},dmg:{dps:45.38,spd:1.3},pe:218.7,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs'],bis:['wfbA','wfbH']},
   {id:280021,n:'Tooth of the Matriarch',q:3,il:63,rl:58,ty:'weapon',bind:'bop',st:{agi:10,crit:0.5},dmg:{dps:41.47,spd:1.7},pe:179.9,src:{es: "Direhorn Matriarch · The Shaper's Terrace", en: "Direhorn Matriarch · The Shaper's Terrace"},req:['dun_shaper']},
   {id:286613,n:'King Mosh\'s Tooth',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{agi:11,ap:13},dmg:{dps:40.63,spd:1.6},pe:178.8,src:S_('King Mosh · Un\'Goro Crater','King Mosh · Un\'Goro Crater'),req:['zone_un_goro_crater']},
   {id:13368,n:'Bonescraper',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{ap:30},dmg:{dps:40.71,spd:1.4},pe:184.1,src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']},
   {id:12783,n:'Heartseeker',q:3,il:63,rl:58,ty:'weapon',bind:'boe',st:{agi:4,crit:1},dmg:{dps:41.32,spd:1.9},pe:174.4,src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft']}]},
  {k:'ranged',n:S_('A distancia','Ranged'),opts:[
-  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'bop',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.7,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
+  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'boe',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.7,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
   {id:280020,n:'Deep Jungle Rifle',q:3,il:63,rl:58,ty:'ranged',bind:'bop',st:{ap:14,hit:0.5,sta:5},dmg:{dps:32.26,spd:3.1},pe:30.0,src:{es: "Thunderhoof · The Shaper's Terrace", en: "Thunderhoof · The Shaper's Terrace"},req:['dun_shaper']},
   {id:18680,n:'Ancient Bone Bow',q:3,il:61,rl:56,ty:'ranged',bind:'bop',st:{agi:11},dmg:{dps:31.25,spd:2.8},pe:31.2,src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:13023,n:'Eaglehorn Long Bow',q:3,il:63,rl:58,ty:'ranged',bind:'boe',st:{agi:10,sta:4},dmg:{dps:32.22,spd:1.8},pe:32.2,src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
@@ -3119,7 +3119,7 @@ const SLOTS_COMB = [
   {id:226827,n:'Darkmantle Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Darkmantle Armor',st:{agi:26,armor:160,hit:0.5,spi:15,sta:14},src:S_('Cadena T0.5 (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
   {id:15062,n:'Devilsaur Leggings',q:3,il:60,rl:55,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:148,ap:46,crit:1,sta:12},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw']},
   {id:15065,n:'Warbear Woolies',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:18,armor:142,sta:12,str:28},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:12963,n:'Blademaster Leggings',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:154,ap:24,crit:1,dodge:2,hit:1},src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']}]},
  {k:'feet',n:S_('Pies','Feet'),ench:{n:'Enchant Boots - Greater Agility',ws:1887,st:{agi:7}},opts:[
   {id:226831,n:'Darkmantle Footpads',q:4,il:60,rl:58,ty:'armor',bind:'bop',set:'Darkmantle Armor',st:{agi:24,armor:127,hit:0.7,sta:15},src:S_('Cadena T0.5 (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
@@ -3131,7 +3131,7 @@ const SLOTS_COMB = [
   {id:13098,n:'Painweaver Band',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{ap:12,crit:1,sta:9},src:{es: "General Drakkisath · UBRS", en: "General Drakkisath · UBRS"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{crit:1,sta:8,str:7},src:{es: "Quest · The Princess's Surprise (BRD)", en: "Quest · The Princess's Surprise (BRD)"},req:['dun_brd']},
   {id:22255,n:'Magma Forged Band',q:3,il:57,rl:52,ty:'finger',bind:'bop',st:{agi:12,sta:7,str:7},src:S_('Secret Safe · Blackrock Depths','Secret Safe · Blackrock Depths'),req:['dun_brd']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:284282,n:'Queen Guard\'s Royal Seal',q:3,il:50,rl:45,ty:'finger',bind:'bop',st:{agi:8,sta:6,str:11},src:S_('Varo\'then\'s Ghost · Azshara','Varo\'then\'s Ghost · Azshara'),req:['zone_azshara']},
   {id:9533,n:'Masons Fraternity Ring',q:3,il:49,rl:40,ty:'finger',bind:'bop',fac:'H',st:{agi:14,sta:5},src:S_('Quest · Divino-matic Rod · Zul\'Farrak','Quest · Divino-matic Rod · Zul\'Farrak'),req:['dun_zf']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
@@ -3139,7 +3139,7 @@ const SLOTS_COMB = [
   {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{crit:1,sta:8,str:7},src:{es: "Quest · The Princess's Surprise (BRD)", en: "Quest · The Princess's Surprise (BRD)"},req:['dun_brd']},
   {id:22255,n:'Magma Forged Band',q:3,il:57,rl:52,ty:'finger',bind:'bop',st:{agi:12,sta:7,str:7},src:S_('Secret Safe · Blackrock Depths','Secret Safe · Blackrock Depths'),req:['dun_brd']},
   {id:17713,n:'Blackstone Ring',q:3,il:54,rl:49,ty:'finger',bind:'bop',st:{ap:20,hit:1,sta:6},src:{es: "Princess Theradras · Maraudon", en: "Princess Theradras · Maraudon"},req:['dun_mara']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:18500,n:'Tarnished Elven Ring',q:3,il:61,rl:56,ty:'finger',bind:'bop',fac:'H',st:{agi:10,hit:1},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:13965,n:'Blackhand\'s Breadth',q:3,il:63,rl:55,ty:'trinket',bind:'bop',st:{crit:1},pe:13.2,fx:['bhb'],src:{es: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)", en: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
@@ -3156,19 +3156,19 @@ const SLOTS_COMB = [
   {id:18537,n:'Counterattack Lodestone',q:3,il:63,rl:58,ty:'trinket',bind:'bop',st:{ap:30},fx:['cal'],src:{es: "Mizzle the Crafty · Dire Maul North (tributo)", en: "Mizzle the Crafty · Dire Maul North (tribute)"},req:['dun_dmn']},
   {id:272437,n:'Adaptive Combat Assistant',q:3,il:65,rl:60,ty:'trinket',bind:'bop',fac:'H',uniq:2,st:{exp:1.1},fx:['aca'],src:{es: "Pix Xizzix · 125 Reals", en: "Pix Xizzix · 125 Reals"},req:['reals']}]},
  {k:'mainhand',n:S_('Mano derecha','Main hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{str:47.7}},opts:[
-  {id:1728,n:'Teebu\'s Blazing Longsword',q:4,il:65,rl:60,ty:'weapon',bind:'bop',st:{},dmg:{dps:47.24,spd:2.9},pe:656.6,src:S_('Warchief Rend Blackhand · Blackrock Spire','Warchief Rend Blackhand · Blackrock Spire'),req:['dun_ubrs'],bis:['wfbA','wfbH']},
+  {id:1728,n:'Teebu\'s Blazing Longsword',q:4,il:65,rl:60,ty:'weapon',bind:'boe',st:{},dmg:{dps:47.24,spd:2.9},pe:656.6,src:S_('Warchief Rend Blackhand · Blackrock Spire','Warchief Rend Blackhand · Blackrock Spire'),req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:22384,n:'Persuader',q:4,il:63,rl:58,ty:'weapon',bind:'boe',st:{crit:1,hit:1},dmg:{dps:45.71,spd:2.8},pe:565.9,src:{es: "Crafteado (Blacksmithing) · BoE, también en AH · en tanque empata con Ironfoe: su 1% hit libera otro slot", en: "Crafted (Blacksmithing) · BoE, also on the AH · for tanks it ties with Ironfoe: its 1% hit frees another slot"},req:['craft']},
   {id:12940,n:'Dal\'Rend\'s Sacred Charge',q:3,il:63,rl:58,ty:'weapon',bind:'bop',set:'Dal\'Rend\'s Arms',st:{crit:1,str:4},dmg:{dps:41.43,spd:2.8},pe:578.0,src:{es: "Warchief Rend Blackhand · UBRS", en: "Warchief Rend Blackhand · UBRS"},req:['dun_ubrs']},
-  {id:2244,n:'Krol Blade',q:4,il:56,rl:51,ty:'weapon',bind:'bop',st:{crit:1,sta:5,str:7},dmg:{dps:40.89,spd:2.8},pe:572.2,src:{es: "Skeletal Acolyte · Western Plaguelands", en: "Skeletal Acolyte · Western Plaguelands"},req:['wpl_rare']},
+  {id:2244,n:'Krol Blade',q:4,il:56,rl:51,ty:'weapon',bind:'boe',st:{crit:1,sta:5,str:7},dmg:{dps:40.89,spd:2.8},pe:572.2,src:{es: "Skeletal Acolyte · Western Plaguelands", en: "Skeletal Acolyte · Western Plaguelands"},req:['wpl_rare']},
   {id:284101,n:'Blade of Senseless Slaughter',q:3,il:62,rl:57,ty:'weapon',bind:'bop',set:'Rider of the Plaguelands',st:{agi:4,sta:5,str:11},dmg:{dps:40.74,spd:2.7},pe:560.7,src:S_('Duke Ragereaver · Eastern Plaguelands','Duke Ragereaver · Eastern Plaguelands'),req:['zone_eastern_plaguelands']}]},
  {k:'offhand',n:S_('Mano izquierda','Off hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{str:47.7}},opts:[
   {id:280012,n:'Talon of Tor\'Rel',q:3,il:63,rl:58,ty:'weapon',bind:'bop',st:{ap:16,sta:5},dmg:{dps:41.39,spd:1.8},pe:162.6,src:S_('Tor\'Rel · The Shaper\'s Terrace','Tor\'Rel · The Shaper\'s Terrace'),req:['dun_shaper'],bis:['wfbA','wfbH']},
   {id:15806,n:'Mirah\'s Song',q:3,il:61,rl:55,ty:'weapon',bind:'bop',st:{agi:9,hp5:8,str:9},dmg:{dps:40,spd:1.8},pe:142.7,src:S_('Quest · Kirtonos the Herald · Scholomance','Quest · Kirtonos the Herald · Scholomance'),req:['dun_scholo']},
   {id:22322,n:'The Jaw Breaker',q:3,il:61,rl:56,ty:'weapon',bind:'bop',st:{ap:6,crit:1},dmg:{dps:40.31,spd:1.6},pe:140.2,src:S_('Mor Grayhoof · Blackrock Spire','Mor Grayhoof · Blackrock Spire'),req:['dun_lbrs']},
-  {id:12535,n:'Doomforged Straightedge',q:3,il:54,rl:49,ty:'weapon',bind:'bop',st:{ap:14,str:10},dmg:{dps:35.79,spd:1.9},pe:126.0,src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
+  {id:12535,n:'Doomforged Straightedge',q:3,il:54,rl:49,ty:'weapon',bind:'boe',st:{ap:14,str:10},dmg:{dps:35.79,spd:1.9},pe:126.0,src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']},
   {id:12794,n:'Masterwork Stormhammer',q:3,il:63,rl:57,ty:'weapon',bind:'boe',st:{},dmg:{dps:41.25,spd:1.6},pe:148.9,src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']}]},
  {k:'ranged',n:S_('A distancia','Ranged'),opts:[
-  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'bop',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.8,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
+  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'boe',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.8,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
   {id:18680,n:'Ancient Bone Bow',q:3,il:61,rl:56,ty:'ranged',bind:'bop',st:{agi:11},dmg:{dps:31.25,spd:2.8},pe:31.2,src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:12653,n:'Riphook',q:3,il:59,rl:54,ty:'ranged',bind:'bop',st:{ap:22},dmg:{dps:30.23,spd:2.2},pe:30.2,src:{es: "Shadow Hunter Vosh'gajin · LBRS", en: "Shadow Hunter Vosh'gajin · LBRS"},req:['dun_lbrs']},
   {id:13023,n:'Eaglehorn Long Bow',q:3,il:63,rl:58,ty:'ranged',bind:'boe',st:{agi:10,sta:4},dmg:{dps:32.22,spd:1.8},pe:32.3,src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
@@ -3227,7 +3227,7 @@ const SLOTS_SUBT = [
   {id:226827,n:'Darkmantle Pants',q:3,il:66,rl:58,ty:'armor',bind:'bop',set:'Darkmantle Armor',st:{agi:26,armor:160,hit:0.5,spi:15,sta:14},src:S_('Cadena T0.5 (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
   {id:15062,n:'Devilsaur Leggings',q:3,il:60,rl:55,ty:'armor',bind:'boe',set:'Devilsaur Armor',st:{armor:148,ap:46,crit:1,sta:12},src:{es: "Crafteado (Leatherworking) · set Devilsaur: 2 piezas = +2% hit", en: "Crafted (Leatherworking) · Devilsaur set: 2 pieces = +2% hit"},req:['lw']},
   {id:15065,n:'Warbear Woolies',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{agi:18,armor:142,sta:12,str:28},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
-  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:18736,n:'Plaguehound Leggings',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:30,armor:152,hit:1,sta:9},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:14638,n:'Cadaverous Leggings',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Cadaverous Garb',st:{armor:150,ap:52,dodge:0.5,sta:18},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
  {k:'feet',n:S_('Pies','Feet'),ench:{n:'Enchant Boots - Greater Agility',ws:1887,st:{agi:7}},opts:[
   {id:226831,n:'Darkmantle Footpads',q:4,il:60,rl:58,ty:'armor',bind:'bop',set:'Darkmantle Armor',st:{agi:24,armor:127,hit:0.7,sta:15},src:S_('Cadena T0.5 (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Darkmantle Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
@@ -3239,14 +3239,14 @@ const SLOTS_SUBT = [
   {id:13098,n:'Painweaver Band',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{ap:12,crit:1,sta:9},src:{es: "General Drakkisath · UBRS", en: "General Drakkisath · UBRS"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:22255,n:'Magma Forged Band',q:3,il:57,rl:52,ty:'finger',bind:'bop',st:{agi:12,sta:7,str:7},src:S_('Secret Safe · Blackrock Depths','Secret Safe · Blackrock Depths'),req:['dun_brd']},
   {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{crit:1,sta:8,str:7},src:{es: "Quest · The Princess's Surprise (BRD)", en: "Quest · The Princess's Surprise (BRD)"},req:['dun_brd']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:284282,n:'Queen Guard\'s Royal Seal',q:3,il:50,rl:45,ty:'finger',bind:'bop',st:{agi:8,sta:6,str:11},src:S_('Varo\'then\'s Ghost · Azshara','Varo\'then\'s Ghost · Azshara'),req:['zone_azshara']},
   {id:9533,n:'Masons Fraternity Ring',q:3,il:49,rl:40,ty:'finger',bind:'bop',fac:'H',st:{agi:14,sta:5},src:S_('Quest · Divino-matic Rod · Zul\'Farrak','Quest · Divino-matic Rod · Zul\'Farrak'),req:['dun_zf']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272408,n:'Cutthroat\'s Signet',q:3,il:65,rl:60,ty:'finger',bind:'bop',st:{agi:14,hit:1,sta:8},src:{es: "Pix Xizzix · 75 Reals", en: "Pix Xizzix · 75 Reals"},req:['reals'],bis:['wfbA','wfbH']},
   {id:22255,n:'Magma Forged Band',q:3,il:57,rl:52,ty:'finger',bind:'bop',st:{agi:12,sta:7,str:7},src:S_('Secret Safe · Blackrock Depths','Secret Safe · Blackrock Depths'),req:['dun_brd']},
   {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{crit:1,sta:8,str:7},src:{es: "Quest · The Princess's Surprise (BRD)", en: "Quest · The Princess's Surprise (BRD)"},req:['dun_brd']},
-  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18701,n:'Innervating Band',q:3,il:59,rl:54,ty:'finger',bind:'boe',st:{agi:15,hp5:6,sta:9},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:17713,n:'Blackstone Ring',q:3,il:54,rl:49,ty:'finger',bind:'bop',st:{ap:20,hit:1,sta:6},src:{es: "Princess Theradras · Maraudon", en: "Princess Theradras · Maraudon"},req:['dun_mara']},
   {id:18500,n:'Tarnished Elven Ring',q:3,il:61,rl:56,ty:'finger',bind:'bop',fac:'H',st:{agi:10,hit:1},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
@@ -3267,16 +3267,16 @@ const SLOTS_SUBT = [
   {id:12590,n:'Felstriker',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.59,spd:1.7},pe:502.8,fx:['fel'],src:{es: "Warchief Rend Blackhand · UBRS", en: "Warchief Rend Blackhand · UBRS"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
   {id:12783,n:'Heartseeker',q:3,il:63,rl:58,ty:'weapon',bind:'boe',st:{agi:4,crit:1},dmg:{dps:41.32,spd:1.9},pe:427.0,src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft']},
   {id:280021,n:'Tooth of the Matriarch',q:3,il:63,rl:58,ty:'weapon',bind:'bop',st:{agi:10,crit:0.5},dmg:{dps:41.47,spd:1.7},pe:417.4,src:{es: "Direhorn Matriarch · The Shaper's Terrace", en: "Direhorn Matriarch · The Shaper's Terrace"},req:['dun_shaper']},
-  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.38,spd:1.3},pe:447.3,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
+  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'boe',st:{},dmg:{dps:45.38,spd:1.3},pe:447.3,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
   {id:18758,n:'Specter\'s Blade',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{ap:24},dmg:{dps:40.83,spd:1.8},pe:416.3,src:S_('Death Knight Darkreaver · Scholomance','Death Knight Darkreaver · Scholomance'),req:['dun_scholo']}]},
  {k:'offhand',n:S_('Mano izquierda','Off hand'),ench:{n:'Enchant Weapon - Crusader',ws:1900,st:{str:47.7}},opts:[
   {id:13368,n:'Bonescraper',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{ap:30},dmg:{dps:40.71,spd:1.4},pe:118.0,src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
-  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'bop',st:{},dmg:{dps:45.38,spd:1.3},pe:144.3,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
+  {id:14555,n:'Alcor\'s Sunrazor',q:4,il:63,rl:58,ty:'weapon',bind:'boe',st:{},dmg:{dps:45.38,spd:1.3},pe:144.3,src:S_('Blackhand Assassin · Blackrock Spire','Blackhand Assassin · Blackrock Spire'),req:['dun_lbrs']},
   {id:22317,n:'Lefty\'s Brass Knuckle',q:3,il:61,rl:56,ty:'weapon',bind:'bop',st:{agi:12,str:8},dmg:{dps:40,spd:1.5},pe:112.1,src:S_('Arena Spoils · Blackrock Depths','Arena Spoils · Blackrock Depths'),req:['dun_brd']},
   {id:286613,n:'King Mosh\'s Tooth',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{agi:11,ap:13},dmg:{dps:40.63,spd:1.6},pe:109.3,src:S_('King Mosh · Un\'Goro Crater','King Mosh · Un\'Goro Crater'),req:['zone_un_goro_crater']},
   {id:18392,n:'Distracting Dagger',q:3,il:62,rl:57,ty:'weapon',bind:'bop',st:{agi:3,exp:0.5},dmg:{dps:40.77,spd:1.3},pe:125.4,src:S_('Prince Tortheldrin · Dire Maul','Prince Tortheldrin · Dire Maul'),req:['dun_dmw']}]},
  {k:'ranged',n:S_('A distancia','Ranged'),opts:[
-  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'bop',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.8,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
+  {id:2100,n:'Precisely Calibrated Boomstick',q:4,il:48,rl:43,ty:'ranged',bind:'boe',st:{agi:7,crit:0.5},dmg:{dps:27.78,spd:2.7},pe:27.8,src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new'],bis:['wfbA','wfbH']},
   {id:18680,n:'Ancient Bone Bow',q:3,il:61,rl:56,ty:'ranged',bind:'bop',st:{agi:11},dmg:{dps:31.25,spd:2.8},pe:31.3,src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
   {id:12653,n:'Riphook',q:3,il:59,rl:54,ty:'ranged',bind:'bop',st:{ap:22},dmg:{dps:30.23,spd:2.2},pe:30.2,src:{es: "Shadow Hunter Vosh'gajin · LBRS", en: "Shadow Hunter Vosh'gajin · LBRS"},req:['dun_lbrs']},
   {id:13023,n:'Eaglehorn Long Bow',q:3,il:63,rl:58,ty:'ranged',bind:'boe',st:{agi:10,sta:4},dmg:{dps:32.22,spd:1.8},pe:32.3,src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
@@ -3348,14 +3348,14 @@ const SLOTS_ELE = [
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
   {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals'],bis:['wfbA','wfbH']},
   {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
   {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
   {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo']},
-  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'boe',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']},
   {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']}]},
  {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
   {id:18471,n:'Royal Seal of Eldre\'Thalas',q:3,il:62,rl:54,ty:'trinket',bind:'bop',st:{sp:18,heal:18},src:S_('Quest · Frost Shock and You · Dire Maul','Quest · Frost Shock and You · Dire Maul'),req:['dun_dmn'],bis:['wfbA','wfbH']},
@@ -3378,7 +3378,7 @@ const SLOTS_ELE = [
   {id:280023,n:'Nanaya\'s Control Spire',q:3,il:63,rl:58,ty:'two',bind:'bop',two:1,st:{sp:72,int:19,mp5:7,heal:72,pen:6},dmg:{dps:40,spd:3.2},src:{es: "Nanaya", en: "Nanaya"},req:[],verify:true},
   {id:18534,n:'Rod of the Ogre Magi',q:3,il:63,rl:58,ty:'two',bind:'bop',two:1,st:{sp:72,crit:1,int:20,spi:11,heal:72,sta:14},dmg:{dps:40,spd:2.7},src:{es: "Dire Maul", en: "Dire Maul"},req:['dun_dmn']}]},
  {k:'ranged',n:S_('Tótem','Totem'),opts:[
-  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:26.4,src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas'],bis:['wfbA','wfbH']},
+  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:26.4,src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas'],bis:['wfbA','wfbH']},
   {id:272433,n:'Burning Totem',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:8.7,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
   {id:228176,n:'Totem of Thunder',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:5.1,src:S_('Crafteado (Enchanting) / Crafteado (Pix Xizzix)','Crafted (Enchanting) / Crafted (Pix Xizzix)'),req:['craft']},
   {id:22395,n:'Totem of Rage',q:3,il:57,rl:52,ty:'relic',bind:'bop',st:{},pe:2.8,src:S_('Magmus · Blackrock Depths','Magmus · Blackrock Depths'),req:['dun_brd']},
@@ -3419,7 +3419,7 @@ const SLOTS_ENH = [
   {id:227017,n:'Bands of The Five Thunders',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'The Five Thunders',st:{sp:9,armor:167,int:9,sta:10,str:9,heal:9},src:S_('Cadena T0.5 (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1'],bis:['wfbA','wfbH']},
   {id:227001,n:'Bindings of The Five Thunders',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'The Five Thunders',st:{sp:8,armor:167,int:11,pen:3,sta:8,heal:8},src:S_('Cadena T0.5 (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1']},
   {id:227009,n:'Bracers of The Five Thunders',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'The Five Thunders',st:{sp:6,armor:167,int:9,spi:11,heal:18,sta:8},src:S_('Cadena T0.5 (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1']},
-  {id:16714,n:'Wildheart Bracers',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{sp:3,armor:71,int:15,heal:9,str:5},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:16714,n:'Wildheart Bracers',q:3,il:57,rl:52,ty:'armor',bind:'boe',st:{sp:3,armor:71,int:15,heal:9,str:5},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
   {id:252572,n:'Skirmisher\'s Mail Bracers',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{sp:8,armor:131,int:5,sta:6,str:9,heal:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
  {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Superior Strength',ws:2563,st:{str:15}},opts:[
   {id:227022,n:'Fists of The Five Thunders',q:4,il:55,ty:'armor',bind:'bop',set:'The Five Thunders',st:{sp:9,armor:223,crit:1,int:10,sta:10,str:9,heal:9},src:S_('Cadena T0.5 (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (The Five Thunders) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3'],bis:['wfbA','wfbH']},
@@ -3479,7 +3479,7 @@ const SLOTS_ENH = [
  {k:'ranged',n:S_('Tótem','Totem'),opts:[
   {id:272433,n:'Burning Totem',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:19.2,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:272432,n:'Totem of the Maelstrom',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:6.4,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
-  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:3.4,src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas']},
+  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:3.4,src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas']},
   {id:22395,n:'Totem of Rage',q:3,il:57,rl:52,ty:'relic',bind:'bop',st:{},pe:2.8,src:S_('Magmus · Blackrock Depths','Magmus · Blackrock Depths'),req:['dun_brd']},
   {id:228176,n:'Totem of Thunder',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:2.7,src:S_('Crafteado (Enchanting) / Crafteado (Pix Xizzix)','Crafted (Enchanting) / Crafted (Pix Xizzix)'),req:['craft']}]}
 ];
@@ -3580,7 +3580,7 @@ const SLOTS_RSHAM = [
   {id:272431,n:'Tidal Totem',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:18.6,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
   {id:22345,n:'Totem of Tides',q:3,il:62,rl:57,ty:'relic',bind:'bop',st:{},pe:5.2,src:S_('Isalien · Dire Maul','Isalien · Dire Maul'),req:['dun_dme']},
   {id:249398,n:'Polished Driftwood Icon',q:3,il:25,rl:20,ty:'relic',bind:'boe',st:{},pe:1.4,src:S_('Crafteado (Enchanting)','Crafted (Enchanting)'),req:['craft']},
-  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas']},
+  {id:23199,n:'Totem of the Storm',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Skarr the Unbreakable · Feralas','Skarr the Unbreakable · Feralas'),req:['zone_feralas']},
   {id:23200,n:'Totem of Sustaining',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]}
 ];
 // their models come from WFB: weights, hit value up to the cap implied by WFB's item EP, weapon value per item (pe), T0.5 set bonuses
@@ -3923,7 +3923,7 @@ const totals=()=>calc();
 // Best hit while keeping the 440 defense cap: DP over slots on item defense (capped at what is needed).
 // mode 'ep' = WFB stat weights (default) · 'tank' = the original version: only Stamina + armor
 // noCraft: only items you loot / get from quests, vendors or reputation (no crafting, no Auction House)
-const CRAFT_REQ=['craft','bs','plans','eng','ah','lw','prof_bs'];
+const CRAFT_REQ=['craft','craft_eng','bs','plans','eng','ah','lw','prof_bs'];
 const isCraftOrAH=o=>o.bind==='boe'||(o.req||[]).some(r=>CRAFT_REQ.includes(r));
 function optimizeHit(useUnverified,mode,noCraft){
   if(IS_FURY()){ // try with and without forcing each 2-piece set bonus (Devilsaur = +2% hit)

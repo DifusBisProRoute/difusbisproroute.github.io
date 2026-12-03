@@ -568,8 +568,9 @@ end
 
 -- mode "ep" (default) = WFB stat weights · "tank" = the original version: only Stamina + armor
 -- noCraft: only looted / quest / vendor / reputation items (nothing crafted, nothing from the Auction House)
-PR.CRAFT_REQ = { craft = true, bs = true, plans = true, eng = true, ah = true, lw = true, prof_bs = true }
+PR.CRAFT_REQ = { craft = true, craft_eng = true, bs = true, plans = true, eng = true, ah = true, lw = true, prof_bs = true }
 function PR.IsCraftOrAH(o)
+  if o.boe then return true end -- Bind on Equip: sold on the Auction House
   for _, r in ipairs(o.req or {}) do if PR.CRAFT_REQ[r] then return true end end
   return false
 end

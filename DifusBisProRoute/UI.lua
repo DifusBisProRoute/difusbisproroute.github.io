@@ -265,11 +265,8 @@ function UI.Build()
     close:SetPoint("TOPRIGHT", -4, -4)
     close:SetScript("OnClick", function() f:Hide() end)
   end
-  local classIcon = "Interface\\Icons\\ClassIcon_Warrior"
-  if native then
-    if f.SetPortraitToAsset then pcall(f.SetPortraitToAsset, f, classIcon)
-    elseif f.portrait and SetPortraitToTexture then pcall(SetPortraitToTexture, f.portrait, classIcon) end
-  end
+  -- portrait = icon of the class being planned (updated in UI.Relabel)
+  f.native = native
   local top = native and -24 or -36 -- below the title bar
 
   -- spec header band (like the talent tree header)
@@ -287,11 +284,11 @@ function UI.Build()
   local sp = specInfo()
   local ring = band:CreateTexture(nil, "ARTWORK", nil, 1)
   ring:SetSize(44, 44); ring:SetPoint("LEFT", native and 64 or 12, 0)
-  ring:SetTexture(sp.icon)
-  if ring.SetMask then pcall(ring.SetMask, ring, "Interface\\CharacterFrame\\TempPortraitAlphaMask") end
-  local border = band:CreateTexture(nil, "ARTWORK", nil, 2)
-  border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder"); border:SetSize(78, 78)
-  border:SetPoint("TOPLEFT", ring, "TOPLEFT", -6, 6)
+  ring:SetTexture(sp.icon); ring:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+  -- square icon with a thin gold edge, like the item slots (no round minimap border)
+  local edge = band:CreateTexture(nil, "ARTWORK", nil, 0)
+  edge:SetPoint("TOPLEFT", ring, "TOPLEFT", -2, 2); edge:SetPoint("BOTTOMRIGHT", ring, "BOTTOMRIGHT", 2, -2)
+  edge:SetColorTexture(0.85, 0.68, 0.30, 0.9)
   band.spec = band:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
   band.spec:SetPoint("LEFT", ring, "RIGHT", 10, 6)
   band.sub = band:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
@@ -560,6 +557,12 @@ function UI.Relabel()
   local sp = specInfo(PR.spec)
   f.band.specName, f.band.specPoints = sp.name, sp.points
   if f.band.ring then f.band.ring:SetTexture(sp.icon) end
+  if f.native then
+    local cls = PR.SpecClass(PR.spec) or "WARRIOR"
+    local icon = "Interface\\Icons\\ClassIcon_" .. cls:sub(1, 1) .. cls:sub(2):lower()
+    if f.SetPortraitToAsset then pcall(f.SetPortraitToAsset, f, icon)
+    elseif f.portrait and SetPortraitToTexture then pcall(SetPortraitToTexture, f.portrait, icon) end
+  end
   f.band.spec:SetText(f.band.specName)
   f.band.sub:SetText(PR.IsWL() and string.format(PR.T("bandSubWL"), PR.T("cls_" .. PR.SpecClass(PR.spec))) or PR.T(PR.IsFury() and "bandSubF" or "bandSub"))
   f.band.pts:SetText(f.band.specPoints and f.band.specPoints > 0 and tostring(f.band.specPoints) or "")

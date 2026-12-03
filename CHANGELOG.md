@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.27
+- Addon: the window portrait (top-left corner) shows the icon of the class you are planning instead of always the Warrior icon.
+- Addon: the spec icon in the header is now a square icon with a thin gold edge, like the item slots, instead of a round minimap border.
+- "No crafts or AH" presets (web and addon) no longer pick Bind on Equip items. Bind types now come from the classic item database: 35 items that WFB lists as dungeon drops are BoE and were being picked, e.g. Alcor's Sunrazor, Flurry Axe, Teebu's Blazing Longsword, Krol Blade and Doomforged Straightedge, plus several T0 gloves/bracers.
+  - Engineering-crafted items (`craft_eng`) are excluded as well.
+  - The addon now uses the same rule as the web guide (it was ignoring BoE before).
+
 ## 1.0.26
 - Addon: more compact Gear tab. The weapons (main hand, off hand, ranged) are now visible without scrolling.
   - The window is 1000×720 (was 900×780).

@@ -320,6 +320,16 @@ function PR.IndexItems()
     end
   end
 end
+-- Resistance presets (Protection) swap in resistance enchants; any other preset restores the normal ones
+function PR.SetEnchMode(m)
+  local ov = m and PR.ENCH_OV and PR.ENCH_OV[m]
+  for _, sl in ipairs(PR.SPEC_SLOTS.prot or {}) do
+    if sl.base == nil then sl.base = sl.ench or false end
+    sl.ench = (ov and ov[sl.k]) or sl.base or nil
+  end
+  if PR.char then PR.char.encho = ov and m or nil end
+  if PR.InvalidateOpt then PR.InvalidateOpt() end
+end
 -- switch spec: slots, item index, per-spec selection table (PR.char.sel keeps pointing at the active one)
 function PR.ApplySpec(spec)
   if not PR.SPEC_SLOTS[spec] then spec = PR.ClassSpecs(PR.MyClass())[1] end
@@ -335,6 +345,7 @@ function PR.ApplySpec(spec)
     PR.char.selBySpec[spec] = PR.char.selBySpec[spec] or {}
     PR.char.sel = PR.char.selBySpec[spec]
   end
+  PR.SetEnchMode(PR.char and PR.char.encho)
   if PR.InvalidateOpt then PR.InvalidateOpt() end
   if PR.SwapNodes then PR.SwapNodes() end
 end
@@ -529,6 +540,7 @@ function PR.ApplyRes(kind)
   local set = PR.RES_SETS and PR.RES_SETS[kind]
   if not set then return end
   set = set[PR.faction] or set -- one set per faction (1.0.19)
+  PR.SetEnchMode(kind)
   for k, id in pairs(set) do PR.char.sel[k] = id; PR.char.off[k] = nil end
   local c = PR.Calc()
   return kind == "nr" and c.nr or c.fr, c.hit, c.D

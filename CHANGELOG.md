@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.28
+- Protection Warrior: the head and legs enchant is now Arcanum of Protection (+1% dodge), the same as Protection Paladin. It was Lesser Arcanum of Voracity (+8 Stamina).
+- Resistance presets (web and addon) now use resistance enchants and count them in the totals and in the WoWSims link:
+  - Max Fire: Lesser Arcanum of Resilience (+20 Fire) on head and legs, and Greater Fire Resistance (+15) on the cloak. Fire resistance goes from 98 to 153.
+  - Max Nature: Savage Guard (+10 Nature) on the head, and Greater Nature Resistance (+15) on the cloak.
+  - Picking any other preset restores the normal enchants.
+
 ## 1.0.27
 - Addon: the window portrait (top-left corner) shows the icon of the class you are planning instead of always the Warrior icon.
 - Addon: the spec icon in the header is now a square icon with a thin gold edge, like the item slots, instead of a round minimap border.

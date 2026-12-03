@@ -541,7 +541,7 @@ const UI={
   dupRing:n=>`${n} está en ambos anillos: es único, cambia uno.`,defShort:n=>`Te faltan ${n} de Defensa para 440, el cap que te hace inmune a los críticos del jefe.`,
   later:'Para después',laterT:'Para después',laterHint:'No están completados ni omitidos: siguen en tu ruta, pero el siguiente paso los salta (y también lo que depende de ellos).',resume:'Retomar',tLater:'Paso movido a Para después',change:'Cambiar',hide:'Ocultar',optsN:n=>`${n} opciones`,savePreset:'+ Guardar preset',presetName:'Nombre del preset',save:'Guardar',cancel:'Cancelar',tPresetSaved:n=>`Preset "${n}" guardado`,tPresetApplied:n=>`Preset "${n}" aplicado`,tPresetDel:n=>`Preset "${n}" borrado`,delPreset:'Borrar preset',blockedLater:'Lo que sigue depende de pasos que dejaste para después.',
   balP:'Balanced (sin cap de Defensa)',balTip:'Build Balanced importado de WoWSims: más amenaza y daño, sin llegar a 440 de Defensa. Úsalo cuando no tanqueas al jefe o el jefe no hace crítico.',tBal:(d,h,e)=>`Preset Balanced: ${d} de Defensa, ${h}% de hit, EP ${e}`,
-  pgRes:'Resistencias (440 Def + 6–8% hit)',resNR:'Máxima resistencia a Naturaleza',resFR:'Máxima resistencia a Fuego',resTip:'Llega a 440 de Defensa con 6–8% de hit y, con eso fijo, elige el set con más resistencia. Para sumar +15, pon Enchant Cloak - Greater Nature/Fire Resistance en la capa.',natL:'Resist. Naturaleza',fireL:'Resist. Fuego',tRes:(n,v,h,d)=>`Preset ${n}: ${v} de resistencia, ${h}% de hit y ${d} de Defensa`,
+  pgRes:'Resistencias (440 Def + 6–8% hit)',resNR:'Máxima resistencia a Naturaleza',resFR:'Máxima resistencia a Fuego',resTip:'Llega a 440 de Defensa con 6–8% de hit y, con eso fijo, elige el set con más resistencia. Usa encantamientos de resistencia: Fuego = Lesser Arcanum of Resilience (casco y piernas) + Greater Fire Resistance (capa); Naturaleza = Savage Guard (casco) + Greater Nature Resistance (capa).',natL:'Resist. Naturaleza',fireL:'Resist. Fuego',tRes:(n,v,h,d)=>`Preset ${n}: ${v} de resistencia, ${h}% de hit y ${d} de Defensa`,
   tDone:'Paso completado',tSkip:'Paso omitido de tu ruta',tRestore:'Paso restaurado',tPresetW:'Preset WoW Forever BiS List aplicado',tPresetT:'Preset wowtbc.gg aplicado',
   ioTitle:'Exportar / importar progreso',ioText:'El progreso se guarda solo en este navegador. Para moverlo a otro equipo, copia el texto y pégalo allá.',exp:'Copiar progreso',imp:'Importar lo pegado',reset:'Reiniciar todo',resetYes:'Sí, borrar',
   gameTitle:'Sincronizar con el addon Difu\'sBisProRoute',gameText:'En el juego escribe /difu export, copia el texto (Ctrl+C) y pégalo aquí. Para llevar tu plan al juego, usa "Copiar para el juego" y en el juego /difu import.',gimp:'Importar desde el juego',gexp:'Copiar para el juego',tGimp:n=>`Importado del juego: ${n} pasos hechos, ${n?'':''}ítems actualizados`,tGimpFail:'No es un texto de Difu\'sBisProRoute (debe empezar con PR1;)',
@@ -602,7 +602,7 @@ const UI={
   dupRing:n=>`${n} is in both ring slots: it is unique, change one.`,defShort:n=>`You are ${n} Defense short of 440, the cap that makes you immune to boss crits.`,
   later:'Later',laterT:'Later',laterHint:'Not completed or skipped: they stay on your route, but the next step skips them (and whatever depends on them).',resume:'Resume',tLater:'Step moved to Later',change:'Change',hide:'Hide',optsN:n=>`${n} options`,savePreset:'+ Save preset',presetName:'Preset name',save:'Save',cancel:'Cancel',tPresetSaved:n=>`Preset "${n}" saved`,tPresetApplied:n=>`Preset "${n}" applied`,tPresetDel:n=>`Preset "${n}" deleted`,delPreset:'Delete preset',blockedLater:'What comes next depends on steps you left for later.',
   balP:'Balanced (no Defense cap)',balTip:'Balanced build imported from WoWSims: more threat and damage, without reaching 440 Defense. Use it when you are not tanking the boss or the boss cannot crit.',tBal:(d,h,e)=>`Balanced preset: ${d} Defense, ${h}% hit, EP ${e}`,
-  pgRes:'Resistances (440 Def + 6–8% hit)',resNR:'Max Nature resistance',resFR:'Max Fire resistance',resTip:'Reaches 440 Defense with 6–8% hit, then picks the set with the most resistance. For +15 more, put Enchant Cloak - Greater Nature/Fire Resistance on your cloak.',natL:'Nature resistance',fireL:'Fire resistance',tRes:(n,v,h,d)=>`${n} preset: ${v} resistance, ${h}% hit and ${d} Defense`,
+  pgRes:'Resistances (440 Def + 6–8% hit)',resNR:'Max Nature resistance',resFR:'Max Fire resistance',resTip:'Reaches 440 Defense with 6–8% hit, then picks the set with the most resistance. Uses resistance enchants: Fire = Lesser Arcanum of Resilience (head and legs) + Greater Fire Resistance (cloak); Nature = Savage Guard (head) + Greater Nature Resistance (cloak).',natL:'Nature resistance',fireL:'Fire resistance',tRes:(n,v,h,d)=>`${n} preset: ${v} resistance, ${h}% hit and ${d} Defense`,
   tDone:'Step completed',tSkip:'Step removed from your route',tRestore:'Step restored',tPresetW:'WoW Forever BiS List preset applied',tPresetT:'wowtbc.gg preset applied',
   ioTitle:'Export / import progress',ioText:'Progress is saved only in this browser. To move it to another device, copy the text and paste it there.',exp:'Copy progress',imp:'Import pasted text',reset:'Reset everything',resetYes:'Yes, delete',
   gameTitle:'Sync with the Difu\'sBisProRoute addon',gameText:'In game type /difu export, copy the text (Ctrl+C) and paste it here. To take your plan into the game, use "Copy for the game" and then /difu import in game.',gimp:'Import from the game',gexp:'Copy for the game',tGimp:n=>`Imported from the game: ${n} steps done, items updated`,tGimpFail:'Not a Difu\'sBisProRoute string (it must start with PR1;)',
@@ -774,7 +774,7 @@ const NODES = [
 const S_=(es,en)=>({es,en});
 const SET_H='Battlegear of Heroism';
 const SLOTS_PROT = [
- {k:'head',n:S_('Cabeza','Head'),ench:{n:'Lesser Arcanum of Voracity',ws:1507,st:{sta:8}},opts:[
+ {k:'head',n:S_('Cabeza','Head'),ench:{n:'Arcanum of Protection',ws:2545,st:{dodge:1}},opts:[
   {id:226869,n:'Faceguard of Heroism',q:4,il:60,ty:'plate',bind:'bop',set:SET_H,st:{armor:556,sta:33,str:18,def:9},src:S_('Quest T0.5 · Saving the Best for Last','T0.5 quest · Saving the Best for Last'),req:['t12'],bis:['wfbA','wfbH','wtbc']},
   {id:13404,n:'Mask of the Unforgiven',q:3,il:57,rl:52,ty:'leather',bind:'bop',st:{armor:132,sta:13,def:6,hit:2,crit:1},src:S_('The Unforgiven · Stratholme','The Unforgiven · Stratholme'),req:['dun_strat'],bis:['hit','ep']},
   {id:12620,n:'Enchanted Thorium Helm',q:3,il:62,rl:57,ty:'plate',bind:'boe',st:{armor:526,sta:25,str:12,def:9},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
@@ -826,7 +826,7 @@ const SLOTS_PROT = [
   {id:17750,n:'Chloromesh Girdle',q:3,il:51,rl:46,ty:'back',bind:'bop',st:{armor:41,sta:6,nr:20},src:S_('Razorlash · Maraudon','Razorlash · Maraudon'),req:['dun_mara'],xo:1},
   {id:13526,n:'Flamescarred Girdle',q:3,il:62,rl:57,ty:'leather',bind:'bop',st:{armor:98,sta:12,def:5,fr:20},src:S_('Maleki the Pallid · Stratholme','Maleki the Pallid · Stratholme'),req:['dun_strat'],xo:1},
   {id:272403,n:'Valiant\'s Waistguard',q:4,il:60,rl:60,ty:'plate',bind:'bop',st:{armor:385,sta:11,str:14,agi:24},src:S_('Pix Xizzix · Reals','Pix Xizzix · Reals'),req:['reals'],xo:1}]},
- {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1507,st:{sta:8}},opts:[
+ {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Arcanum of Protection',ws:2545,st:{dodge:1}},opts:[
   {id:226868,n:'Legguards of Heroism',q:3,il:66,ty:'plate',bind:'bop',set:SET_H,st:{armor:601,sta:24,str:16,def:7,bv:21},src:S_('Quest T0.5 · Anthion\'s Parting Words','T0.5 quest · Anthion\'s Parting Words'),req:['t7'],bis:['wfbA','wfbH','wtbc']},
   {id:237825,n:'Sentinel\'s Plate Legguards',q:4,il:78,rl:60,ty:'plate',bind:'bop',st:{armor:768,sta:39,str:27,hit:1,crit:2},src:S_('Silverwing Sentinels Exaltado · Warsong Gulch','Silverwing Sentinels Exalted · Warsong Gulch'),req:['rep_wsg'],fac:'A',bis:['hit'],noopt:1},
   {id:22328,n:'Legplates of Vigilance',q:3,il:63,rl:58,ty:'plate',bind:'bop',st:{armor:575,sta:22,def:15,hit:1},src:S_('Sothos & Jarien (summon) · Stratholme','Sothos & Jarien (summon) · Stratholme'),req:['summon']},
@@ -3676,7 +3676,7 @@ function xT0(c){ const [t0,t5]=X_T0[c]; return {es:`Cada paso T0.5 (${t5}) consu
  en:`Each T0.5 step (${t5}) uses up the T0 piece (${t0}) of the same slot. T0 pieces drop in LBRS, UBRS, Scholomance and Stratholme.`}; }
 function swapWith(list,v){ if(v==null) return v; if(typeof v==='string'){ let t=v; list.forEach(([a,b])=>{ t=t.split(a).join(b); }); return t; }
   const o={}; for(const k in v) o[k]=swapWith(list,v[k]); return o; }
-function applySpec(){ SLOTS=SPEC_SLOTS[S.spec]||SLOTS_PROT; indexItems();
+function applySpec(){ SLOTS=SPEC_SLOTS[S.spec]||SLOTS_PROT; setEnchMode(S.encho||''); indexItems();
   NODES.forEach(n=>{ if(!/^t\d+$/.test(n.id)) return; if(!NODE_ORIG[n.id]) NODE_ORIG[n.id]={title:n.title,desc:n.desc};
     const o=NODE_ORIG[n.id], c=CLS(), L=X_T0[c]?xSwap(c):c==='mage'?MG_SWAP:c==='paladin'?PAL_SWAP:WL_SWAP, t0=X_T0[c]?xT0(c):c==='mage'?MG_T0:c==='paladin'?PAL_T0:WL_T0;
     NODE[n.id].title=c!=='warrior'?swapWith(L,o.title):o.title;
@@ -4302,6 +4302,12 @@ document.addEventListener('change',e=>{
 // Resistance sets (Protection): reach 440 Defense with 6-8% hit, then the most Nature / Fire resistance.
 // Re-found (1.0.19) without the Wild Leather Armor Kit's +16 Defense, one set per faction. Pre-raid only: no raid drops, no raid quests
 // (Onyxia head, Hydraxis/MC), no recipes from the new raid (Hyjal artisan tier), no raid reputations (The Watchers), no PvP.
+// Resistance presets swap in resistance enchants (WoWSims effect ids). Savage Guard is head-only in WoWSims.
+const ENCH_OV={
+  fr:{head:{n:'Lesser Arcanum of Resilience',ws:1505,st:{fr:20}},legs:{n:'Lesser Arcanum of Resilience',ws:1505,st:{fr:20}},back:{n:'Enchant Cloak - Greater Fire Resistance',ws:2619,st:{fr:15}}},
+  nr:{head:{n:'Savage Guard',ws:2681,st:{nr:10}},back:{n:'Enchant Cloak - Greater Nature Resistance',ws:2620,st:{nr:15}}}
+};
+function setEnchMode(m){ SLOTS_PROT.forEach(sl=>{ if(!('base' in sl)) sl.base=sl.ench; sl.ench=(m&&ENCH_OV[m]&&ENCH_OV[m][sl.k])||sl.base; }); }
 const RES_SETS={
   nr:{A:{head:13404,neck:275736,shoulder:13533,back:18495,chest:14624,wrist:250582,hands:13532,waist:17750,legs:22328,feet:13530,finger1:272409,finger2:22331,trinket1:276743,trinket2:272440,mainhand:274658,offhand:12602,ranged:12651},H:{head:13404,neck:275736,shoulder:13533,back:18495,chest:14624,wrist:250582,hands:13532,waist:17750,legs:22328,feet:250562,finger1:272409,finger2:22331,trinket1:18466,trinket2:272440,mainhand:274658,offhand:14002,ranged:12651}},
   bal:{head:12640,neck:275736,shoulder:226867,back:272415,chest:226862,wrist:226865,hands:226870,waist:272403,legs:13498,feet:287033,finger1:19325,finger2:272408,trinket1:18466,trinket2:272437,mainhand:11684,offhand:19321,ranged:18323},
@@ -4335,6 +4341,7 @@ function applyPreset(k){
   else if(k==='bal'&&S.spec==='prot'){ Object.assign(SEL(),RES_SETS.bal); const c=calc(); toast(U('tBal')(Math.round(c.D),c.hit.toFixed(1),Math.round(c.ep))); }
   else if(RES_SETS[k]&&S.spec==='prot'){ Object.assign(SEL(),RES_SETS[k][S.faction]||RES_SETS[k]); const c=calc(); toast(U('tRes')(k==='nr'?U('natL'):U('fireL'),Math.round(k==='nr'?c.nr:c.fr),c.hit.toFixed(1),Math.round(c.D))); }
   else { const p=S.presets[+k]; if(p){ Object.assign(SEL(),p.sel); toast(U('tPresetApplied')(p.name)); } }
+  if(S.spec==='prot'){ S.encho=(k==='fr'||k==='nr')?k:''; setEnchMode(S.encho); }
   S.lastPre=k; render();
 }
 document.addEventListener('click',e=>{

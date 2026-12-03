@@ -925,6 +925,7 @@ local function openPresetMenu(anchor)
           PR.char.lastPre = nil
           print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("presetDel"), p and p.name or "?"))
         else
+          if PR.spec == "prot" then PR.SetEnchMode(nil) end
           it.run(); PR.char.lastPre = it.key
         end
         PR.Refresh(false)

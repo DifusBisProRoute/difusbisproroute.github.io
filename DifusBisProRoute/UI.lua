@@ -79,6 +79,9 @@ local SPEC_INFO = {
   arcane = { tab = 1, name = "Arcane", icon = "Interface\\Icons\\Spell_Holy_MagicalSentry", bg = "MageArcane" },
   fire = { tab = 2, name = "Fire", icon = "Interface\\Icons\\Spell_Fire_FireBolt02", bg = "MageFire" },
   frost = { tab = 3, name = "Frost", icon = "Interface\\Icons\\Spell_Frost_FrostBolt02", bg = "MageFrost" },
+  holy = { tab = 1, name = "Holy", icon = "Interface\\Icons\\Spell_Holy_HolyBolt", bg = "PaladinHoly" },
+  pprot = { tab = 2, name = "Protection", icon = "Interface\\Icons\\Spell_Holy_DevotionAura", bg = "PaladinProtection" },
+  ret = { tab = 3, name = "Retribution", icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", bg = "PaladinCombat" },
 }
 local function specInfo(spec)
   -- GetTalentTabInfo returns different shapes per client; read it defensively
@@ -92,7 +95,7 @@ local function specInfo(spec)
     local v = vals[k]
     if type(v) == "string" then
       if v:find("Interface") or v:find("\\") then info.icon = v
-      elseif v:find("^Warrior") or v:find("^Warlock") or v:find("^Mage") then info.bg = v
+      elseif v:find("^Warrior") or v:find("^Warlock") or v:find("^Mage") or v:find("^Paladin") then info.bg = v
       elseif #v < 32 then names[#names + 1] = v end
     elseif type(v) == "number" then
       if v > 1000 then info.iconId = info.iconId or v
@@ -118,7 +121,7 @@ local function applyArt(f, area)
   local low = bg:lower()
   -- 1) atlases used by newer talent UIs
   if C_Texture and C_Texture.GetAtlasInfo then
-    local cl = PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
+    local cl = PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
     for _, a in ipairs({ "talents-background-" .. low, "talents-background-" .. cl,
       "talentframe-background-" .. cl, "spec-background-" .. cl }) do
       if C_Texture.GetAtlasInfo(a) then
@@ -130,7 +133,7 @@ local function applyArt(f, area)
     end
   end
   -- 2) single-file backgrounds
-  local cl2 = PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
+  local cl2 = PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
   for _, path in ipairs({ "Interface\\TalentFrame\\" .. bg, "Interface\\TalentFrame\\bg-" .. cl2,
     "Interface\\TalentFrame\\talentbg-" .. cl2 }) do
     if fileExists(path) then
@@ -722,19 +725,23 @@ local function presetItems()
     { header = PR.T("pgLists") },
     { key = "wfb", label = "WoW Forever BiS List", run = function() PR.ApplyTag("wfb" .. PR.faction) end },
   }
-  if not PR.IsMage() then -- wowtbc.gg has no Mage list here
+  if not PR.IsMage() and not PR.IsPal() then -- wowtbc.gg has no Mage / Paladin list here
     L[#L + 1] = { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end }
   end
   local function say(fmt, v) print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T(fmt), v)) end
   local function sayWL()
     local c = PR.Calc()
+    if PR.IsHeal() then
+      print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("doneH"), math.floor(c.school + 0.5), c.crit, math.floor(c.mp5 + 0.5), math.floor(c.ep + 0.5)))
+      return
+    end
     print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("doneWL"), c.hit, math.floor((c.school or c.sp) + 0.5), c.crit, math.floor(c.ep + 0.5)))
   end
   if PR.IsWL() then
     L[#L + 1] = { header = PR.T("pgOptWL") }
     L[#L + 1] = { key = "opt", label = PR.T("optWL"), run = function() PR.ApplyMaxHit(); sayWL() end }
     L[#L + 1] = { key = "nocraft", label = PR.T("nocraftWL"), run = function() PR.ApplyMaxHit(nil, true); sayWL() end }
-  elseif not PR.IsFury() then
+  elseif PR.spec == "prot" then
     L[#L + 1] = { key = "bal", label = PR.T("balP"), run = function()
       if PR.ApplyRes("bal") then
         local c = PR.Calc()
@@ -744,23 +751,25 @@ local function presetItems()
   end
   if PR.IsWL() then -- done above
   elseif PR.IsFury() then
-    L[#L + 1] = { key = "su", label = "sixtyupgrades", run = function() PR.ApplyTag("su") end }
+    if PR.spec == "fury" then L[#L + 1] = { key = "su", label = "sixtyupgrades", run = function() PR.ApplyTag("su") end } end
     L[#L + 1] = { header = PR.T("pgOptF") }
     L[#L + 1] = { key = "hit", label = PR.T("maxHitF"), run = function() say("maxHitDoneF", PR.ApplyMaxHit()) end }
     L[#L + 1] = { key = "nocraft", label = PR.T("nocraftPF"), run = function() say("nocraftDoneF", PR.ApplyMaxHit(nil, true)) end }
   else
     L[#L + 1] = { header = PR.T("pgOpt") }
     L[#L + 1] = { key = "hit", label = PR.T("maxHit"), run = function() say("maxHitDone", PR.ApplyMaxHit()) end }
-    L[#L + 1] = { key = "dmg", label = PR.T("dmgP"), run = function() say("dmgDone", PR.ApplyMaxHit("dmg")) end }
+    if PR.spec == "prot" then L[#L + 1] = { key = "dmg", label = PR.T("dmgP"), run = function() say("dmgDone", PR.ApplyMaxHit("dmg")) end } end
     L[#L + 1] = { key = "tank", label = PR.T("tankP"), run = function() say("tankDone", PR.ApplyMaxHit("tank")) end }
     L[#L + 1] = { key = "nocraft", label = PR.T("nocraftP"), run = function() say("nocraftDone", PR.ApplyMaxHit(nil, true)) end }
     local function res(kind)
       local v, h, d = PR.ApplyRes(kind)
       if v then print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("resDone"), v, h, d)) end
     end
-    L[#L + 1] = { header = PR.T("pgRes") }
-    L[#L + 1] = { key = "nr", label = PR.T("resNR"), run = function() res("nr") end }
-    L[#L + 1] = { key = "fr", label = PR.T("resFR"), run = function() res("fr") end }
+    if PR.spec == "prot" then -- resistance sets: Warrior only
+      L[#L + 1] = { header = PR.T("pgRes") }
+      L[#L + 1] = { key = "nr", label = PR.T("resNR"), run = function() res("nr") end }
+      L[#L + 1] = { key = "fr", label = PR.T("resFR"), run = function() res("fr") end }
+    end
   end
   local mine = {}
   for i, p in ipairs(PR.char.presets) do
@@ -882,7 +891,13 @@ end
 
 function UI.DeltaText(a, b)
   local parts = {}
-  local spec = PR.IsWL() and {
+  local spec = PR.IsHeal() and {
+    { "heal", PR.T("healL"), function(x) return string.format("%d", math.floor(x + 0.5)) end },
+    { "crit", "Crit", function(x) return string.format("%.2f%%", x) end },
+    { "int", "Int", function(x) return string.format("%d", math.floor(x + 0.5)) end },
+    { "mp5", "MP5", function(x) return string.format("%d", math.floor(x + 0.5)) end },
+    { "ep", "EP", function(x) return string.format("%.1f", x) end },
+  } or PR.IsWL() and {
     { "hit", "Hit", function(x) return string.format("%.1f%%", x) end },
     { "sp", "SP", function(x) return string.format("%d", math.floor(x + 0.5)) end },
     { "crit", "Crit", function(x) return string.format("%.2f%%", x) end },

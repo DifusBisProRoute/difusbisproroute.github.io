@@ -28,6 +28,8 @@ local function slotsFor(equipLoc, classID, subClassID)
   elseif equipLoc == "INVTYPE_FEET" then return { "feet" }
   elseif equipLoc == "INVTYPE_FINGER" then return { "finger1", "finger2" }
   elseif equipLoc == "INVTYPE_TRINKET" then return { "trinket1", "trinket2" }
+  elseif equipLoc == "INVTYPE_RELIC" then return PR.IsPal() and { "ranged" } or {} -- Paladin libram
+  elseif PR.IsPal() and equipLoc == "INVTYPE_2HWEAPON" then return PR.spec ~= "pprot" and { "mainhand" } or {} -- Holy / Retribution two-hander
   elseif PR.IsWL() then -- Warlock: staff or one-hand + held in off-hand, wand
     if equipLoc == "INVTYPE_2HWEAPON" or equipLoc == "INVTYPE_WEAPON" or equipLoc == "INVTYPE_WEAPONMAINHAND" then return { "mainhand" }
     elseif equipLoc == "INVTYPE_HOLDABLE" or equipLoc == "INVTYPE_WEAPONOFFHAND" then return { "offhand" }
@@ -301,15 +303,19 @@ function PR.CalcPick(pick)
     end
   end
   local R = PR.LiveRanks()
-  g.D = (fury or PR.IsWL()) and nil or (300 + R.anticip * PR.TALENTS.anticip.per + g.def)
-  if PR.IsWL() then g.hit = g.hit + (PR.WLRanks(true)) end -- total spell hit (gear + Suppression)
+  local tal = PR.TK().tal(R)
+  g.D = (fury or PR.IsWL()) and nil or (300 + tal.a * 4 + g.def)
+  if PR.IsWL() then g.hit = g.hit + (PR.WLRanks(true)) -- total spell hit (gear + Suppression)
+  elseif fury then g.hit = g.hit + PR.MEL().hitTal(R) -- + Precision (Retribution)
+  else g.hit = g.hit + tal.h end
   return g
 end
 
 local lastKey, lastRes
 function PR.OptimizeCurrent(force)
   local cands, pending = PR.OwnedCandidates()
-  local parts = { PR.spec, PR.useEnchants and 1 or 0, PR.LiveRanks().anticip, (PR.WLRanks(true)) }
+  local LR = PR.LiveRanks()
+  local parts = { PR.spec, PR.useEnchants and 1 or 0, LR.anticip, (PR.WLRanks(true)), LR.panticip or 0, LR.pprec or 0 }
   for _, sl in ipairs(PR.SLOTS) do
     if PR.char.off[sl.k] then parts[#parts + 1] = "x" .. sl.k end
     for _, o in ipairs(cands[sl.k]) do parts[#parts + 1] = sl.k .. o.key end
@@ -441,11 +447,14 @@ function UI.UpdateOpt()
   local wl = PR.IsWL()
   p.sub:SetText(PR.T(wl and "optSubWL" or fury and "optSubF" or "optSub") .. "  " .. bankNote)
   local n, c = res.newStats, res.curStats
-  local cap = PR.MODEL.defCap
-  local hc = wl and PR.WMODEL.hitCap or fury and PR.FMODEL.hitCap or PR.MODEL.hitCap
+  local cap = PR.TK().M.defCap
+  local hc = wl and PR.WMODEL.hitCap or fury and PR.MEL().M.hitCap or PR.TK().M.hitCap
   local function defStr(D) return ((D >= cap) and UI.H.GOOD or "|cffe5604f") .. math.floor(D + 0.5) .. "|r / " .. cap end
   local function hitStr(h) return ((h >= hc - 0.05) and UI.H.GOOD or "|cffffd100") .. string.format("%.1f%%", h) .. "|r / " .. hc .. "%" end
-  if fury or wl then
+  if PR.IsHeal() then -- a healer has no hit cap
+    p.sum:SetText(string.format("%s: EP %d", PR.T("optBest"), n.ep))
+    p.cur:SetText(string.format("%s: EP %d", PR.T("optNow"), c.ep))
+  elseif fury or wl then
     p.sum:SetText(string.format("%s: %s %s · EP %d", PR.T("optBest"), PR.T("hitShort"), hitStr(n.hit), n.ep))
     p.cur:SetText(string.format("%s: %s %.1f%% · EP %d", PR.T("optNow"), PR.T("hitShort"), c.hit, c.ep))
   else

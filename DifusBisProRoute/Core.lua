@@ -124,10 +124,50 @@ addL("en", {
   doneWL = "Preset applied: %.1f%% hit · %d SP · %.1f%% crit · %d EP",
   ohTwo = "Empty: the staff uses both hands", optSubWL = "Best set from what you own: as close to 17% spell hit as possible, then the most EP.",
 })
-local SCHOOL_L = { aff = "shadowL", demo = "fireSpL", destro = "fireSpL", arcane = "arcaneL", fire = "fireSpL", frost = "frostL" }
+-- Paladin strings ("key@spec" overrides key for that spec)
+addL("es", {
+  cls_PALADIN = "Paladin", spec_holy = "Holy", spec_pprot = "Prot", spec_ret = "Retri",
+  specN_holy = "Sagrado", specN_pprot = "Protección", specN_ret = "Reprensión",
+  healL = "Sanación", secHealH = "Sanación", capsH = "Stats de Holy", modelH = "Plan: ítems + enchants, sin buffs (sanador: sin tope de hit)",
+  pgOptH = "Optimizados (máximo EP)", optH = "Óptimo: máximo EP", nocraftH = "Sin crafteos ni AH: máximo EP",
+  doneH = "Preset aplicado: %d de sanación · %.1f%% crit · %d MP5 · %d EP",
+  ["model@pprot"] = "Plan: ítems + enchants + talentos del build (Anticipation 3, Deflection 5, Toughness 2, Precision 3), sin buffs · vs jefe 63",
+  ["modelF@ret"] = "Plan: ítems + enchants + Precision 3 y Conviction 3, sin buffs · vs jefe 63",
+  ["capsF@ret"] = "Caps de Reprensión", ["bandSubF@ret"] = "Ruta pre-raid de Paladín Reprensión · WoW Forever",
+  ["bandSub@pprot"] = "Ruta pre-raid de Paladín Protección · WoW Forever",
+  ["hitNote@pprot"] = "Precision 3 da 3%%: el equipo pone 5%% · máx. pre-raid: %.1f%% con 440 Def",
+  ["hitNoteF@ret"] = "Tope 8%% (dos manos): Precision 3 da 3%% · máx. pre-raid: %.1f%%",
+  ["maxHitDoneF@ret"] = "Preset Óptimo: %.1f%% de hit (con Precision 3) y máximo EP.",
+  ["nocraftDoneF@ret"] = "Preset sin crafteos: %.1f%% de hit (con Precision 3) y máximo EP.",
+  ["optSubWL@holy"] = "Mejor set con lo que tienes: el máximo EP de sanación.", ["pgOptWL@holy"] = "Optimizados (máximo EP)",
+  ["optWL@holy"] = "Óptimo: máximo EP", ["nocraftWL@holy"] = "Sin crafteos ni AH: máximo EP",
+  notSupported = "Difu'sBisProRoute tiene rutas para Warrior, Warlock, Mage y Paladin; esta clase usa los datos de Warrior.",
+})
+addL("en", {
+  cls_PALADIN = "Paladin", spec_holy = "Holy", spec_pprot = "Prot", spec_ret = "Ret",
+  specN_holy = "Holy", specN_pprot = "Protection", specN_ret = "Retribution",
+  healL = "Healing", secHealH = "Healing", capsH = "Holy stats", modelH = "Plan: items + enchants, unbuffed (a healer has no hit cap)",
+  pgOptH = "Optimized (most EP)", optH = "Optimal: most EP", nocraftH = "No crafts or AH: most EP",
+  doneH = "Preset applied: %d healing · %.1f%% crit · %d MP5 · %d EP",
+  ["model@pprot"] = "Plan: items + enchants + build talents (Anticipation 3, Deflection 5, Toughness 2, Precision 3), unbuffed · vs boss 63",
+  ["modelF@ret"] = "Plan: items + enchants + Precision 3 and Conviction 3, unbuffed · vs boss 63",
+  ["capsF@ret"] = "Retribution caps", ["bandSubF@ret"] = "Retribution Paladin pre-raid route · WoW Forever",
+  ["bandSub@pprot"] = "Protection Paladin pre-raid route · WoW Forever",
+  ["hitNote@pprot"] = "Precision 3 gives 3%%: gear brings 5%% · pre-raid max: %.1f%% at 440 Def",
+  ["hitNoteF@ret"] = "8%% cap (two-hander): Precision 3 gives 3%% · pre-raid max: %.1f%%",
+  ["maxHitDoneF@ret"] = "Optimal preset: %.1f%% hit (with Precision 3) and the most EP.",
+  ["nocraftDoneF@ret"] = "No-craft preset: %.1f%% hit (with Precision 3) and the most EP.",
+  ["optSubWL@holy"] = "Best set from what you own: the most healing EP.", ["pgOptWL@holy"] = "Optimized (most EP)",
+  ["optWL@holy"] = "Optimal: most EP", ["nocraftWL@holy"] = "No crafts or AH: most EP",
+  notSupported = "Difu'sBisProRoute has routes for Warrior, Warlock, Mage and Paladin; this class uses the Warrior data.",
+})
+local SCHOOL_L = { aff = "shadowL", demo = "fireSpL", destro = "fireSpL", arcane = "arcaneL", fire = "fireSpL", frost = "frostL", holy = "healL" }
 function PR.T(key)
   if key == "schoolL" then key = SCHOOL_L[PR.spec] or "fireSpL" end -- the damage school of the current caster spec
-  return (PR.L[PR.lang] or PR.L.en)[key] or key
+  local L = PR.L[PR.lang] or PR.L.en
+  local o = PR.spec and (L[key .. "@" .. PR.spec] or PR.L.en[key .. "@" .. PR.spec]) -- per-spec wording (Paladin)
+  if o then return o end
+  return L[key] or PR.L.en[key] or key
 end
 
 -- pick a localized / faction-specific value from the generated data
@@ -146,6 +186,7 @@ PR.REALS = 226404
 PR.VALOR_WR = { 16730, 16731, 16732, 16733, 16734, 16735, 16736, 16737 }
 PR.VALOR_WL = { 16698, 16699, 16700, 16701, 16702, 16703, 16704, 16705 } -- Dreadmist Raiment
 PR.VALOR_MG = { 16682, 16683, 16684, 16685, 16686, 16687, 16688, 16689 } -- Magister's Regalia
+PR.VALOR_PAL = { 16853, 16854, 16855, 16856, 16857, 16858, 16859, 16860 } -- Lightforge Armor
 PR.VALOR = PR.VALOR_WR
 PR.AUTO = {
   key_dm      = { items = { 18249 } },
@@ -189,16 +230,21 @@ for spec, list in pairs(PR.SPEC_SLOTS) do
   end
 end
 PR.spec = "prot"
-function PR.IsFury() return PR.spec == "fury" end
--- caster specs (Warlock and Mage share the spell model; "WL" kept as the internal name)
-PR.WL_SPECS = { aff = true, demo = true, destro = true, arcane = true, fire = true, frost = true }
+-- melee DPS specs (Fury Warrior, Retribution Paladin) share the melee model
+PR.MELEE_SPECS = { fury = true, ret = true }
+function PR.IsFury(spec) return PR.MELEE_SPECS[spec or PR.spec] or false end
+-- caster specs (Warlock, Mage and the Holy Paladin healer share the spell model; "WL" kept as the internal name)
+PR.WL_SPECS = { aff = true, demo = true, destro = true, arcane = true, fire = true, frost = true, holy = true }
 PR.MAGE_SPECS = { arcane = true, fire = true, frost = true }
+PR.PAL_SPECS = { holy = true, pprot = true, ret = true }
 function PR.IsWL(spec) return PR.WL_SPECS[spec or PR.spec] or false end
 function PR.IsMage(spec) return PR.MAGE_SPECS[spec or PR.spec] or false end
+function PR.IsPal(spec) return PR.PAL_SPECS[spec or PR.spec] or false end
+function PR.IsHeal(spec) return (spec or PR.spec) == "holy" end
 -- specs offered to this character (the class decides)
-PR.CLASS_SPECS = { WARRIOR = { "prot", "fury" }, WARLOCK = { "aff", "demo", "destro" }, MAGE = { "arcane", "fire", "frost" } }
-PR.CLASS_ORDER = { "WARRIOR", "WARLOCK", "MAGE" }
-function PR.SpecClass(spec) return PR.MAGE_SPECS[spec] and "MAGE" or PR.WL_SPECS[spec] and "WARLOCK" or "WARRIOR" end
+PR.CLASS_SPECS = { WARRIOR = { "prot", "fury" }, WARLOCK = { "aff", "demo", "destro" }, MAGE = { "arcane", "fire", "frost" }, PALADIN = { "holy", "pprot", "ret" } }
+PR.CLASS_ORDER = { "WARRIOR", "WARLOCK", "MAGE", "PALADIN" }
+function PR.SpecClass(spec) return PR.PAL_SPECS[spec] and "PALADIN" or PR.MAGE_SPECS[spec] and "MAGE" or PR.WL_SPECS[spec] and "WARLOCK" or "WARRIOR" end
 function PR.PlayerClass() local _, cls = UnitClass and UnitClass("player"); return cls end
 -- the supported class you play (another class falls back to Warrior)
 function PR.MyClass() local c = PR.PlayerClass(); return PR.CLASS_SPECS[c] and c or "WARRIOR" end
@@ -277,6 +323,16 @@ local MG_SWAP = { { "Battlegear of Valor (T0)", "Magister's Regalia (T0)" }, { "
   { " If you wear Boots of Valor, you lose them here.", "" } }
 local MG_T0 = { es = "Cada paso T0.5 consume la pieza T0 (Magister's Regalia) del mismo slot. Las piezas caen en LBRS, UBRS, Scholomance y Stratholme: confirma en Wowhead dónde cae cada una.",
   en = "Each T0.5 step uses up the T0 piece (Magister's Regalia) of the same slot. The pieces drop in LBRS, UBRS, Scholomance and Stratholme: check each one on Wowhead." }
+local PAL_SWAP = { { "Battlegear of Valor (T0)", "Lightforge Armor (T0)" }, { "Battlegear of Valor", "Lightforge Armor" },
+  { "Pauldrons + Sabatons of Heroism", "Soulforge shoulders + boots + legs" }, { "Faceguard + Chestguard of Heroism", "Soulforge helm + chest" },
+  { "Wristguards of Heroism", "Soulforge bracers" }, { "Waistguard of Heroism", "Soulforge belt + gloves" },
+  { "Boots, Legplates y Spaulders of Valor", "Lightforge Boots, Legplates y Spaulders" }, { "Boots, Legplates and Spaulders of Valor", "Lightforge Boots, Legplates and Spaulders" },
+  { "Belt y Gauntlets of Valor", "Lightforge Belt y Lightforge Gauntlets" }, { "Belt and Gauntlets of Valor", "Lightforge Belt and Lightforge Gauntlets" },
+  { "Helm + Breastplate of Valor", "Lightforge Helm + Lightforge Breastplate" }, { "Bracers of Valor", "Lightforge Bracers" },
+  { " Si usas Boots of Valor como pies, las pierdes aqui.", "" }, { " Si usas Boots of Valor como pies, las pierdes aquí.", "" },
+  { " If you wear Boots of Valor, you lose them here.", "" } }
+local PAL_T0 = { es = "Cada paso T0.5 consume la pieza T0 (Lightforge Armor) del mismo slot. Soulforge tiene tres versiones (Radiant = Retri, Merciful = Holy, Divine Will = Prot): elige la caja de tu spec. Las piezas T0 caen en LBRS, UBRS, Scholomance y Stratholme.",
+  en = "Each T0.5 step uses up the T0 piece (Lightforge Armor) of the same slot. Soulforge comes in three versions (Radiant = Ret, Merciful = Holy, Divine Will = Prot): pick the box for your spec. T0 pieces drop in LBRS, UBRS, Scholomance and Stratholme." }
 local function swapWith(list, v)
   if type(v) == "string" then for _, p in ipairs(list) do v = plainReplace(v, p[1], p[2]) end return v end
   if type(v) == "table" then local o = {}; for k, x in pairs(v) do o[k] = swapWith(list, x) end return o end
@@ -284,8 +340,9 @@ local function swapWith(list, v)
 end
 local NODE_ORIG = {}
 function PR.SwapNodes()
-  local wl, mage = PR.IsWL(), PR.IsMage()
-  local list, t0 = mage and MG_SWAP or WL_SWAP, mage and MG_T0 or WL_T0
+  local mage, pal = PR.IsMage(), PR.IsPal()
+  local wl = PR.SpecClass(PR.spec) ~= "WARRIOR"
+  local list, t0 = pal and PAL_SWAP or mage and MG_SWAP or WL_SWAP, pal and PAL_T0 or mage and MG_T0 or WL_T0
   for _, n in ipairs(PR.NODES) do
     if n.id:match("^t%d+$") then
       NODE_ORIG[n.id] = NODE_ORIG[n.id] or { title = n.title, desc = n.desc }
@@ -322,7 +379,7 @@ end
 
 function PR.ValorCount()
   local c = 0
-  for _, id in ipairs(PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do if PR.Owned(id) then c = c + 1 end end
+  for _, id in ipairs(PR.IsPal() and PR.VALOR_PAL or PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do if PR.Owned(id) then c = c + 1 end end
   return c
 end
 
@@ -479,7 +536,7 @@ end
 PR.PROT_SETS = { ["Battlegear of Heroism"] = { { need = 4, pe = 4.7 }, { need = 6, st = { str = 20 } } } }
 function PR.ProtSetBonus(cnt)
   local st, pe = {}, 0
-  for name, list in pairs(PR.PROT_SETS) do
+  for name, list in pairs(PR.TK().sets) do
     for _, b in ipairs(list) do
       if (cnt[name] or 0) >= b.need then
         pe = pe + (b.pe or 0)
@@ -500,29 +557,54 @@ function PR.OffP(o, k)
   return e
 end
 local function protSetEP(c)
-  local st, pe = PR.ProtSetBonus({ ["Battlegear of Heroism"] = c })
-  for k, v in pairs(st) do pe = pe + v * (PR.EPW[k] or 0) end
+  local TK = PR.TK()
+  local st, pe = PR.ProtSetBonus({ [TK.track] = c })
+  for k, v in pairs(st) do pe = pe + v * (TK.W[k] or 0) end
   return pe
+end
+-- stat k given by the tracked set's bonuses at c pieces (Deathbone 2 = +3 Defense counts for the cap)
+local function trackStat(sets, name, c, k)
+  local v = 0
+  for _, b in ipairs((sets or {})[name or ""] or {}) do if c >= b.need then v = v + ((b.st and b.st[k]) or 0) end end
+  return v
+end
+local function melSetEP(c)
+  local M = PR.MEL()
+  local e = 0
+  for _, b in ipairs(M.sets[M.track or ""] or {}) do
+    if c >= b.need then e = e + (b.pe or 0); for k, v in pairs(b.st or {}) do e = e + v * (M.W[k] or 0) end end
+  end
+  return e
 end
 runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local fury, wl = PR.IsFury(), PR.IsWL()
-  local setsOn = not fury and not wl and mode ~= "tank" -- Protection EP counts the Heroism set bonuses
-  local mageSets = wl and PR.IsMage() -- Mage EP counts the Sorcerer's Regalia bonuses
-  local SETN = mageSets and "Sorcerer's Regalia" or "Battlegear of Heroism"
+  local TK, ML = PR.TK(), PR.MEL()
+  local casterSet = wl and ((PR.CASTER[PR.spec] or {}).set or (PR.IsMage() and "Sorcerer's Regalia")) or nil
+  local mageSets = casterSet ~= nil -- Mage (Sorcerer's Regalia) and Holy (Soulforge) EP count their set bonuses
+  -- tracked set: Protection counts Heroism (Warrior) / Deathbone (Paladin: its Defense counts for the cap), Retribution counts Soulforge
+  local TRK = fury and ML.track or (not wl and TK.track) or nil
+  local TSETS = fury and ML.sets or TK.sets
+  local setsOn
+  if fury then setsOn = TRK ~= nil
+  elseif wl then setsOn = false
+  else setsOn = mode ~= "tank" or trackStat(TSETS, TRK, 9, "def") > 0 end
+  local SETN = mageSets and casterSet or TRK
   local R = cands and PR.LiveRanks() or PR.Ranks() -- Optimize tab: your real talents; presets: the build's
+  local tal = TK.tal(R)
   local enchDef = 0
   if PR.useEnchants and not cands then -- owned items already carry their real enchant
     for _, sl in ipairs(PR.SLOTS) do
       if not PR.char.off[sl.k] and sl.ench and sl.ench.st and sl.ench.st.def then enchDef = enchDef + sl.ench.st.def end
     end
   end
-  local need = (fury or wl) and 0 or math.max(0, PR.MODEL.defCap - 300 - R.anticip * PR.TALENTS.anticip.per - enchDef)
-  local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and PR.FMODEL.hitCap or PR.MODEL.hitCap) * 10 + 0.5)
+  local need = (fury or wl) and 0 or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
+  -- hit cap for gear = cap - hit from talents (Precision)
+  local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and (ML.M.hitCap - ML.hitTal(R)) or (TK.M.hitCap - tal.h)) * 10 + 0.5)
   -- state key: defense (capped at need) * 1000 + hit tenths (capped). Nodes keep a parent pointer
   -- instead of copying the whole pick table (no per-state garbage).
   local h0 = variant and variant.st.hit or 0
   local nh0 = math.min(HC, math.floor(h0 * 10 + 0.5))
-  local dp = { [nh0] = { d = 0, h = nh0, c = 0, hit = h0, score = fury and h0 * PR.EPW_F.hit or 0 } }
+  local dp = { [nh0] = { d = 0, h = nh0, c = 0, hit = h0, score = fury and h0 * (ML.W.hit or 0) or 0 } }
   for _, sl in ipairs(PR.SLOTS) do
     if not PR.char.off[sl.k] then
       local opts, filtered = cands and (cands[sl.k] or {}) or PR.OptsFor(sl), {}
@@ -547,15 +629,16 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
         for _, o in ipairs((wl and k == "offhand" and v.two) and {} or opts) do
           if not ((k == "finger2" and v.f1 == o.id) or (k == "trinket2" and v.t1 == o.id)) then
             local st = o.st or {}
-            local nd = math.min(need, v.d + (st.def or 0))
-            local hit = v.hit + (st.hit or 0)
+            local c = (setsOn or mageSets) and math.min(6, (v.c or 0) + (o.set == SETN and 1 or 0)) or 0
+            local vc = v.c or 0
+            local nd = math.min(need, v.d + (st.def or 0) + (setsOn and (trackStat(TSETS, TRK, c, "def") - trackStat(TSETS, TRK, vc, "def")) or 0))
+            local hit = v.hit + (st.hit or 0) + (setsOn and (trackStat(TSETS, TRK, c, "hit") - trackStat(TSETS, TRK, vc, "hit")) or 0)
             local nh = math.min(HC, math.floor(hit * 10 + 0.5))
             local score = v.score + (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
             if wl and k == "mainhand" and o.two and not cands and PR.useEnchants and sl.ench and sl.ench.st then
               score = score + PR.EPWL({ st = sl.ench.st }, PR.spec) -- only a staff takes the 2H enchant
             end
             local two = (k == "mainhand") and (o.two and true or false) or v.two
-            local c = (setsOn or mageSets) and math.min(6, (v.c or 0) + (o.set == SETN and 1 or 0)) or 0
             local key = nd * 1000 + nh + (two and 500000 or 0) + c * 1000000
             local cur = nx[key]
             if not cur or score > cur.score then
@@ -571,7 +654,9 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local best
   if setsOn then
     for _, v in pairs(dp) do
-      if mode == "dmg" then v.score = v.score + ((v.c or 0) >= 6 and 20 * PR.OFFW.str or 0) + 0.01 * protSetEP(v.c or 0)
+      if fury then v.score = v.score + melSetEP(v.c or 0)
+      elseif mode == "tank" then -- Deathbone only tracked for its Defense
+      elseif mode == "dmg" then v.score = v.score + ((v.c or 0) >= 6 and 20 * PR.OFFW.str or 0) + 0.01 * protSetEP(v.c or 0)
       else v.score = v.score + protSetEP(v.c or 0) end
     end
   end
@@ -604,7 +689,10 @@ function PR.RunOptimizer(cands) return runOpt(false, "ep", false, nil, cands) en
 function PR.ApplyMaxHit(mode, noCraft)
   local best = PR.OptimizeHit(false, mode, noCraft)
   for k, id in pairs(best.pick) do PR.char.sel[k] = id; PR.char.off[k] = nil end
-  return best.hit
+  -- total hit for the messages: gear + hit from build talents (Paladin Precision)
+  local R = PR.Ranks()
+  if PR.IsWL() then return best.hit end
+  return best.hit + (PR.IsFury() and PR.MEL().hitTal(R) or PR.TK().tal(R).h)
 end
 
 function PR.SavePreset(name)
@@ -630,6 +718,21 @@ function PR.Has(id) return PR.char.have[id] or PR.Owned(id) ~= nil end
 PR.MODEL = { baseAgi = 80, baseSta = 110, baseHP = 1689, anticip = 10, deflect = 5, shieldSpec = 5,
   bossSkill = 315, bossLvl = 63, defCap = 440, hitCap = 8, expCap = 6.5, crushCap = 102.4 }
 PR.useEnchants = true
+-- Protection Paladin: level 60 vs boss 63. Build (WoW Forever BiS List): Anticipation 3 (+12 Def), Deflection 5, Toughness 2,
+-- Precision 3 (+3% hit: gear needs 5%), Divine Strength 5 (+10% Strength). Human base stats.
+PR.PMODEL = { baseAgi = 65, baseSta = 100, baseHP = 1381, bossSkill = 315, bossLvl = 63, defCap = 440, hitCap = 8, expCap = 6.5, crushCap = 102.4 }
+-- per-spec tank data: model, weights, set bonuses (one tracked set), talents (a = Anticipation ranks, d = parry %, s = block %,
+-- t = armor % from items, h = hit %), weapon DPS weight
+function PR.TK(spec)
+  spec = spec or PR.spec
+  if spec == "pprot" then
+    return { M = PR.PMODEL, W = PR.EPW_PP, sets = PR.PPROT_SETS, track = "Deathbone Guardian", wdps = 0, strMult = 1.1,
+      tal = function(R) return { a = R.panticip or 0, d = R.pdeflect or 0, s = 0, t = (R.ptough or 0) * 2, h = R.pprec or 0 } end }
+  end
+  return { M = PR.MODEL, W = PR.EPW, sets = PR.PROT_SETS, track = "Battlegear of Heroism", wdps = 1.235, strMult = 1,
+    tal = function(R) return { a = R.anticip or 0, d = (R.deflect or 0) * PR.TALENTS.deflect.per, s = (R.shieldSpec or 0) * PR.TALENTS.shieldSpec.per,
+      t = (R.tough or 0) * PR.TALENTS.tough.per, h = 0 } end }
+end
 
 -- Talents that change tank stats. Names in English and Spanish clients.
 -- Each talent is recognised three ways, so it works on any client language and on Forever's tree:
@@ -653,9 +756,22 @@ PR.TALENTS = {
     names = { "Precision", "Elemental Precision", "Precisión", "Precisión elemental", "Precisão", "Präzision", "Précision" } },
   dev = { cls = "WARLOCK", per = 1, id = 18130, pos = { 3, 3, 3 }, icon = "spell_fire_flameshock",              -- +1% crit (Destruction spells)
     names = { "Devastation", "Devastación", "Devastação", "Verwüstung", "Dévastation", "Devastazione" } },
+  -- Paladin (Forever tree: Holy, Protection, Retribution)
+  panticip = { cls = "PALADIN", per = 4, id = 105636, pos = { 2, 4, 3 }, icon = "spell_magic_lesserinvisibilty",    -- +4 defense per rank
+    names = { "Anticipation", "Anticipación", "Antecipação", "Antizipation", "Anticipazione" } },
+  pdeflect = { cls = "PALADIN", per = 1, id = 105707, pos = { 3, 1, 2 }, icon = "ability_parry",                    -- +1% parry per rank
+    names = { "Deflection", "Desvío", "Desviación", "Deflexão", "Abwehr", "Déviation", "Deviazione" } },
+  ptough = { cls = "PALADIN", per = 2, id = 105630, pos = { 2, 3, 4 }, icon = "spell_holy_devotion",                -- +2% armor from items per rank
+    names = { "Toughness", "Dureza", "Robustez", "Zähigkeit", "Robustesse", "Robustezza" } },
+  pprec = { cls = "PALADIN", per = 1, id = 105638, pos = { 2, 2, 1 }, icon = "ability_rogue_ambush",                -- +1% hit per rank (3)
+    names = { "Precision", "Precisión", "Precisão", "Präzision", "Précision", "Precisione" } },
+  conv = { cls = "PALADIN", per = 2, id = 105703, pos = { 3, 2, 2 }, icon = "spell_holy_retributionaura",           -- +2% crit per rank (3)
+    names = { "Conviction", "Convicción", "Convicção", "Überzeugung", "Conviction", "Convinzione" } },
 }
 for _, t in pairs(PR.TALENTS) do t.cls = t.cls or "WARRIOR" end
-PR.DEFAULT_RANKS = { anticip = 5, deflect = 5, shieldSpec = 5, tough = 0, cruelty = 5, sup = 5, dev = 5, prec = 3 }
+-- the build talents the plan assumes (Paladin: WoW Forever BiS List builds)
+PR.DEFAULT_RANKS = { anticip = 5, deflect = 5, shieldSpec = 5, tough = 0, cruelty = 5, sup = 5, dev = 5, prec = 3,
+  panticip = 3, pdeflect = 5, ptough = 2, pprec = 3, conv = 3 }
 
 local iconIdCache = {}
 local function iconMatches(tex, wanted)
@@ -871,7 +987,7 @@ local function tabName(tab)
     if vals[1] then
       for k = 2, #vals do
         local v = vals[k]
-        if type(v) == "string" and #v < 32 and not v:find("\\") and not v:find("^Warrior") and not v:find("^Warlock") then return v end
+        if type(v) == "string" and #v < 32 and not v:find("\\") and not v:find("^Warrior") and not v:find("^Warlock") and not v:find("^Paladin") then return v end
         if type(v) == "table" and v.name then return v.name end
       end
     end
@@ -957,6 +1073,12 @@ function PR.DumpTalents()
   PR.liveRanks = PR.ReadTalents()
   local R, live = PR.LiveRanks()
   local how = PR.talentHow or {}
+  if PR.IsPal() then
+    print(P .. (live and "OK" or "DEFAULT") .. string.format(": Anticipation %d (%s) · Deflection %d (%s) · Toughness %d (%s) · Precision %d (%s) · Conviction %d (%s)",
+      R.panticip or 0, how.panticip or "-", R.pdeflect or 0, how.pdeflect or "-", R.ptough or 0, how.ptough or "-",
+      R.pprec or 0, how.pprec or "-", R.conv or 0, how.conv or "-"))
+    return
+  end
   if PR.IsMage() then
     print(P .. (live and "OK" or "DEFAULT") .. string.format(": Precision %d (%s)", R.prec or 0, how.prec or "-"))
     return
@@ -988,6 +1110,9 @@ end
 function PR.Ranks() return PR.DEFAULT_RANKS, false end
 -- required rank of each talent shown on the stats sheet, per class/spec
 function PR.ReqTalents()
+  if PR.spec == "pprot" then return { { "panticip", "Anticipation", 3 }, { "pdeflect", "Deflection", 5 }, { "ptough", "Toughness", 2 }, { "pprec", "Precision", 3 } } end
+  if PR.spec == "ret" then return { { "pprec", "Precision", 3 }, { "conv", "Conviction", 3 } } end
+  if PR.spec == "holy" then return {} end
   if PR.IsMage() then return { { "prec", "Precision", 3 } } end
   if PR.IsWL() then
     local t = { { "sup", "Suppression", PR.spec == "demo" and 1 or 5 } }
@@ -999,8 +1124,9 @@ function PR.ReqTalents()
 end
 
 function PR.BaseStats()
+  if PR.OtherClass() then local M = PR.TK().M; return M.baseAgi, M.baseSta end -- planning another class: its model
   if PR.baseCache then return PR.baseCache[1], PR.baseCache[2] end
-  local agi, sta = PR.MODEL.baseAgi, PR.MODEL.baseSta
+  local agi, sta = PR.TK().M.baseAgi, PR.TK().M.baseSta
   if UnitStat then
     local okA, bA = pcall(UnitStat, "player", 2)
     local okS, bS = pcall(UnitStat, "player", 3)
@@ -1037,6 +1163,7 @@ function PR.Live()
     if L.shadow and L.fire then L.sp = math.min(L.shadow, L.fire, L.frost or L.fire, L.arcane or L.fire) end
     local sch = ({ aff = "shadow", demo = "fire", destro = "fire", arcane = "arcane", fire = "fire", frost = "frost" })[PR.spec]
     L.school = sch and L[sch]
+    if PR.IsHeal() then L.heal = try(GetSpellBonusHealing); L.school = L.heal; L.crit = try(GetSpellCritChance, 2); L.hit = nil end
     local _, it = try(UnitStat, "player", 4); L.int = it
     local _, sp = try(UnitStat, "player", 5); L.spi = sp
   end
@@ -1045,6 +1172,13 @@ end
 
 -- WoW Forever BiS List tank weights (EP). Defense and hit are constraints (440 / 8%), not weights.
 PR.EPW = { sta = 1, str = 0.539, agi = 0.574, armor = 0.052, ap = 0.235, crit = 5.235, dodge = 3.026, parry = 3.391, bv = 0.661, blk = 0.087, exp = 19.3, def = 0.17 } -- WFB tank weights, 21 Nov 2026
+-- WoW Forever BiS List Protection Paladin weights; def 1.22 = the avoidance one Defense point gives above the cap.
+PR.EPW_PP = { sta = 1, str = 0.025, armor = 0.045, bv = 0.484, sp = 0.031, hop = 0.031, int = 0.2, agi = 0.568, crit = 0.296, haste = 2.25,
+  blk = 5.167, dodge = 8.537, parry = 8.302, def = 1.22 }
+-- set bonuses with stats: Deathbone 2 = +3 Defense, Krol'dok 2 = +100 armor / 3 = +5 Defense, Soulforge 3 = +8 MP5 / 6 = +23 spell power
+PR.PPROT_SETS = { ["Deathbone Guardian"] = { { need = 2, st = { def = 3 } } },
+  ["Krol'dok Battlegear"] = { { need = 2, st = { armor = 100 } }, { need = 3, st = { def = 5 } } },
+  ["Soulforge Armor"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23, heal = 23 } } } }
 local epCache = setmetatable({}, { __mode = "k" })
 function PR.EP(o, slotK)
   if not o then return 0 end
@@ -1059,22 +1193,40 @@ end
 -- expertise 23.5 EP/% up to 6.5%. Item EP counts hit at 4.21; the extra value under the cap is added in CalcFury.
 PR.FMODEL = { baseStr = 120, baseAgi = 80, baseSta = 110, baseHP = 1689, hitCap = 8, whiteCap = 27, expCap = 6.5 }
 PR.EPW_F = { str = 2.2, agi = 1.7, ap = 1, crit = 31.64, sta = 0.1, exp = 23.5, hit = 4.21 }
-function PR.EPFury(o, slotK)
+-- Retribution Paladin (two-hander): build Precision 3 (+3% hit), Conviction 3 (+6% crit), Divine Strength 5, Divine Intellect 5. Human base stats.
+PR.RMODEL = { baseStr = 105, baseAgi = 65, baseSta = 100, baseHP = 1381, hitCap = 8, whiteCap = 8, expCap = 6.5 }
+-- WFB Retribution weights; hit (68.3 EP per 1% up to the cap) and expertise (51) are the values WFB's item EP implies.
+-- Two-hander: 13.85 EP per weapon DPS + 158.5 per 1.0 speed over 3.3.
+PR.EPW_R = { str = 2.4, agi = 2.23, ap = 1, crit = 43.12, int = 2.06, sta = 0.1, sp = 2.36, hop = 2.36, mp5 = 0.23, haste = 18.1, pen = 0.01, exp = 51 }
+-- per-spec melee data: weapon weights, hit EP up to the cap, hit / crit from talents, tracked set
+function PR.MEL(spec)
+  spec = spec or PR.spec
+  if spec == "ret" then
+    return { M = PR.RMODEL, W = PR.EPW_R, mh = 13.85, spd = 158.5, spd0 = 3.3, oh = 0, hitEP = 68.3, strMult = 1.1, track = "Soulforge Armor",
+      sets = { ["Soulforge Armor"] = { { need = 3, st = { mp5 = 8 } }, { need = 4, pe = 23.5 }, { need = 6, st = { sp = 23, heal = 23 } } } },
+      hitTal = function(R) return R.pprec or 0 end, critTal = function(R) return (R.conv or 0) * 2 end }
+  end
+  return { M = PR.FMODEL, W = PR.EPW_F, mh = 12.59, spd = 23.9, spd0 = 0, oh = 2.66, hitEP = 16.9, strMult = 1, track = nil, sets = {},
+    hitTal = function() return 0 end, critTal = function(R) return (R.cruelty or 0) * PR.TALENTS.cruelty.per end }
+end
+function PR.EPFury(o, slotK, spec)
+  local ML = PR.MEL(spec or o.spec)
   local e, st = 0, o.st or {}
-  for k, w in pairs(PR.EPW_F) do e = e + (st[k] or 0) * w end
+  for k, w in pairs(ML.W) do e = e + (st[k] or 0) * w end
   if o.dps then
-    if slotK == "mainhand" then e = e + o.dps * 12.59 + (o.spd or 0) * 23.9
-    elseif slotK == "offhand" then e = e + o.dps * 2.66
+    if slotK == "mainhand" then e = e + o.dps * ML.mh + ((o.spd or 0) - ML.spd0) * ML.spd
+    elseif slotK == "offhand" then e = e + o.dps * ML.oh
     else e = e + o.dps end
   end
   return e + (o.pe or 0)
 end
 function PR.EPRaw(o, slotK)
-  if o.spec == "fury" then return PR.EPFury(o, slotK) end
+  if PR.MELEE_SPECS[o.spec] then return PR.EPFury(o, slotK, o.spec) end
   if PR.WL_SPECS[o.spec] then return PR.EPWL(o, o.spec) end
+  local TK = PR.TK(o.spec)
   local e, st = 0, o.st or {}
-  for k, w in pairs(PR.EPW) do e = e + (st[k] or 0) * w end
-  if o.dps then e = e + o.dps * (slotK == "ranged" and 1 or 1.235) end
+  for k, w in pairs(TK.W) do e = e + (st[k] or 0) * w end
+  if o.dps then e = e + o.dps * (slotK == "ranged" and (TK.wdps > 0 and 1 or 0) or TK.wdps) end
   return e + (o.pe or 0) -- procs: WFB's own estimated EP (Ironfoe, Flurry Axe...)
 end
 
@@ -1083,15 +1235,17 @@ end
 -- WFB gives hit no weight: up to the cap 1% hit counts as max(14, 1.4 x 1% crit), an estimate.
 PR.WMODEL = { hitCap = 17, baseInt = 125, baseSta = 80, baseCrit = 1.7, intPerCrit = 60.6, dk = 60 }
 PR.CLASS_MODEL = { WARLOCK = { baseInt = 125, baseSta = 80, baseCrit = 1.7, intPerCrit = 60.6 },
-  MAGE = { baseInt = 125, baseSta = 75, baseCrit = 0.2, intPerCrit = 59.5 } }
+  MAGE = { baseInt = 125, baseSta = 75, baseCrit = 0.2, intPerCrit = 59.5 }, PALADIN = { baseInt = 75, baseSta = 100, baseCrit = 3.3, intPerCrit = 54 } }
 -- per spec: the main school and the crit from talents the WFB builds use (assumed, not read)
 PR.CASTER = { aff = { school = "shp" }, demo = { school = "fip" }, destro = { school = "fip" },
   arcane = { school = "arp", critTal = 9, critNote = "Arcane Instability 3 + Arcane Impact 3", intMult = 1.1 },
-  fire = { school = "fip", critTal = 6, critNote = "Critical Mass 3" }, frost = { school = "frp", critTal = 0 } }
+  fire = { school = "fip", critTal = 6, critNote = "Critical Mass 3" }, frost = { school = "frp", critTal = 0 },
+  holy = { school = "heal", critTal = 0, healer = true, set = "Soulforge Armor" } } -- Holy Paladin: a healer, no hit cap
 -- WoW Forever BiS List hit value (EP per 1% up to 17%), from each spec's page
-PR.HIT_EP = { aff = 6.94, demo = 10.81, destro = 11.59, arcane = 16.39, fire = 14.49, frost = 16.69 }
+PR.HIT_EP = { aff = 6.94, demo = 10.81, destro = 11.59, arcane = 16.39, fire = 14.49, frost = 16.69, holy = 0 }
 -- Sorcerer's Regalia (Mage T0.5): 3 pieces = +8 MP5, 6 = +23 spell power
-PR.CASTER_SETS = { ["Sorcerer's Regalia"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23 } } } }
+PR.CASTER_SETS = { ["Sorcerer's Regalia"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23 } } },
+  ["Soulforge Armor"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23, heal = 23 } } } }
 function PR.CasterSetBonus(cnt)
   local st = {}
   for name, list in pairs(PR.CASTER_SETS) do
@@ -1108,6 +1262,7 @@ PR.EPW_WL = {
   arcane = { sp = 1, arp = 0.89, fip = 0.11, int = 0.88, spi = 0.14, sta = 0.1, crit = 10.79, mp5 = 0.18, pen = 1.85, haste = 27.8 },
   fire = { sp = 1, fip = 0.88, arp = 0.12, int = 0.33, sta = 0.1, crit = 11.43, pen = 2.27, haste = 6.81 },
   frost = { sp = 1, frp = 1, int = 0.19, sta = 0.1, spi = 0.01, mp5 = 0.01, crit = 9.38, haste = 11.11 },
+  holy = { heal = 1, int = 0.45, spi = 0.15, mp5 = 0.7, crit = 7, sta = 0.1, haste = 5 },
 }
 function PR.EPWL(o, spec)
   local e, st, W = 0, o.st or {}, PR.EPW_WL[spec] or PR.EPW_WL.destro
@@ -1124,6 +1279,7 @@ end
 -- useLive: the talents read from the client (Optimize tab, export); otherwise the build's (the plan)
 function PR.WLRanks(useLive)
   local R, live = PR.LiveRanks()
+  if PR.IsHeal() then return 0, 0, live, 0 end
   if PR.IsMage() then
     local r = (useLive and live) and (R.prec or 0) or 3
     return r * 2, 0, live, r
@@ -1132,7 +1288,7 @@ function PR.WLRanks(useLive)
   local s = PR.spec == "demo" and 1 or 5
   return s, 5, live, s
 end
-function PR.WLGearCap(useLive) local sup = PR.WLRanks(useLive); return math.max(0, PR.WMODEL.hitCap - sup) end
+function PR.WLGearCap(useLive) if PR.IsHeal() then return 0 end local sup = PR.WLRanks(useLive); return math.max(0, PR.WMODEL.hitCap - sup) end
 -- a staff in the main hand leaves the off hand empty
 function PR.OHBlocked()
   if not PR.IsWL() then return false end
@@ -1141,7 +1297,7 @@ function PR.OHBlocked()
 end
 function PR.CalcWL(overSlot, overOpt)
   local M, W = PR.WMODEL, PR.EPW_WL[PR.spec] or PR.EPW_WL.destro
-  local g = { sp = 0, shp = 0, fip = 0, frp = 0, arp = 0, int = 0, sta = 0, spi = 0, hit = 0, crit = 0, mp5 = 0, haste = 0, pen = 0, armor = 0 }
+  local g = { sp = 0, shp = 0, fip = 0, frp = 0, arp = 0, heal = 0, int = 0, sta = 0, spi = 0, hit = 0, crit = 0, mp5 = 0, haste = 0, pen = 0, armor = 0 }
   local ep, mh, cnt = 0, nil, {}
   for _, sl in ipairs(PR.SLOTS) do
     if sl.k == "mainhand" then mh = (overSlot == "mainhand" and overOpt) or PR.Selected(sl) end
@@ -1162,18 +1318,19 @@ function PR.CalcWL(overSlot, overOpt)
   local sup, dev = PR.WLRanks()
   ep = ep + math.min(g.hit, PR.WLGearCap()) * PR.HitW_WL()
   local C = PR.CASTER[PR.spec] or PR.CASTER.destro
-  local CM = PR.CLASS_MODEL[PR.IsMage() and "MAGE" or "WARLOCK"]
+  local CM = PR.CLASS_MODEL[PR.SpecClass(PR.spec)] or PR.CLASS_MODEL.WARLOCK
   local int = math.floor((CM.baseInt + g.int) * (C.intMult or 1) + 0.5)
   local sp = g.sp + (PR.spec == "demo" and M.dk or 0)
   return { wl = true, hit = g.hit + sup, ghit = g.hit, sp = sp, shadow = sp + g.shp, fire = sp + g.fip, frost = sp + g.frp, arcane = sp + g.arp,
-    school = sp + (g[C.school] or 0), int = int, sta = CM.baseSta + g.sta, spi = g.spi,
+    heal = g.heal, school = C.healer and g.heal or sp + (g[C.school] or 0), int = int, sta = CM.baseSta + g.sta, spi = g.spi,
     crit = CM.baseCrit + int / CM.intPerCrit + g.crit + (PR.spec == "destro" and dev or 0) + (C.critTal or 0),
     mp5 = g.mp5, pen = g.pen, haste = g.haste, armor = g.armor, ep = ep }
 end
 
 function PR.CalcFury(overSlot, overOpt)
-  local M = PR.FMODEL
-  local g = { hit = 0, sta = 0, str = 0, agi = 0, armor = 0, exp = 0, ap = 0, crit = 0 }
+  local ML = PR.MEL()
+  local M, W = ML.M, ML.W
+  local g = { hit = 0, sta = 0, str = 0, agi = 0, armor = 0, exp = 0, ap = 0, crit = 0, int = 0, sp = 0, mp5 = 0, hop = 0, heal = 0, haste = 0, spi = 0 }
   local ep, mh, oh, sets = 0, 0, 0, {}
   for _, sl in ipairs(PR.SLOTS) do
     if not PR.char.off[sl.k] or overSlot == sl.k then
@@ -1189,8 +1346,16 @@ function PR.CalcFury(overSlot, overOpt)
         if PR.useEnchants and sl.ench and sl.ench.st then
           local v = sl.ench.st[k] or 0
           g[k] = g[k] + v
-          ep = ep + v * (PR.EPW_F[k] or 0)
+          ep = ep + v * (W[k] or 0)
         end
+      end
+    end
+  end
+  if ML.track then -- tracked set (Retribution: Soulforge 3 = +8 MP5, 4 = proc, 6 = +23 spell power)
+    for _, b in ipairs(ML.sets[ML.track] or {}) do
+      if (sets[ML.track] or 0) >= b.need then
+        ep = ep + (b.pe or 0)
+        for k, v in pairs(b.st or {}) do g[k] = (g[k] or 0) + v; ep = ep + v * (W[k] or 0) end
       end
     end
   end
@@ -1199,21 +1364,24 @@ function PR.CalcFury(overSlot, overOpt)
     local sb = PR.SET_BONUS and PR.SET_BONUS[name]
     if sb and n >= sb.need then
       setOn = name
-      for k, v in pairs(sb.st) do g[k] = (g[k] or 0) + v; ep = ep + v * (PR.EPW_F[k] or 0) end
+      for k, v in pairs(sb.st) do g[k] = (g[k] or 0) + v; ep = ep + v * (W[k] or 0) end
     end
   end
-  ep = ep + math.min(g.hit, M.hitCap) * (16.9 - 4.21) - math.max(0, g.hit - M.whiteCap) * 4.21 - math.max(0, g.exp - M.expCap) * 23.5
   local R = PR.Ranks()
-  local str, agi, sta = M.baseStr + g.str, M.baseAgi + g.agi, M.baseSta + g.sta
-  return { fury = true, hit = g.hit, exp = g.exp, str = str, agi = agi, sta = sta, ap = 160 + str * 2 + g.ap,
-    crit = agi / 20 + g.crit + (R.cruelty or 0) * PR.TALENTS.cruelty.per, hp = M.baseHP + 20 + (sta - 20) * 10,
-    armor = g.armor + agi * 2, mh = mh, oh = oh, ep = ep, setOn = setOn }
+  local hitTal = ML.hitTal(R)
+  local gcap, wHit, wExp = M.hitCap - hitTal, W.hit or 0, W.exp or 0
+  ep = ep + math.min(g.hit, gcap) * (ML.hitEP - wHit) - math.max(0, g.hit - (M.whiteCap - hitTal)) * wHit - math.max(0, g.exp - M.expCap) * wExp
+  local str, agi, sta = (M.baseStr + g.str) * ML.strMult, M.baseAgi + g.agi, M.baseSta + g.sta
+  return { fury = true, hit = g.hit + hitTal, ghit = g.hit, exp = g.exp, str = str, agi = agi, sta = sta, ap = 160 + str * 2 + g.ap,
+    crit = agi / 20 + g.crit + ML.critTal(R), hp = M.baseHP + 20 + (sta - 20) * 10,
+    armor = g.armor + agi * 2, mh = mh, oh = oh, ep = ep, setOn = setOn, sp = g.sp, int = g.int }
 end
 
 function PR.Calc(overSlot, overOpt)
   if PR.IsFury() then return PR.CalcFury(overSlot, overOpt) end
   if PR.IsWL() then return PR.CalcWL(overSlot, overOpt) end
-  local M = PR.MODEL
+  local TK = PR.TK()
+  local M = TK.M
   local g = { def = 0, hit = 0, sta = 0, agi = 0, armor = 0, exp = 0, blk = 0, dodge = 0, parry = 0, bv = 0, str = 0, ap = 0, crit = 0, nr = 0, fr = 0 }
   local ep, cnt = 0, {}
   for _, sl in ipairs(PR.SLOTS) do
@@ -1228,26 +1396,27 @@ function PR.Calc(overSlot, overOpt)
     end
   end
   local sbSt, sbPe = PR.ProtSetBonus(cnt)
-  for k, v in pairs(sbSt) do g[k] = (g[k] or 0) + v; ep = ep + v * (PR.EPW[k] or 0) end
+  for k, v in pairs(sbSt) do g[k] = (g[k] or 0) + v; ep = ep + v * (TK.W[k] or 0) end
   ep = ep + sbPe
   local R = PR.Ranks()
-  local T = PR.TALENTS
+  local tal = TK.tal(R)
   local baseAgi, baseSta = PR.BaseStats()
-  local D = 300 + R.anticip * T.anticip.per + g.def
+  local D = 300 + tal.a * 4 + g.def
   local d = (D - M.bossSkill) * 0.04
   local agi, sta = baseAgi + g.agi, baseSta + g.sta
-  local r = { D = D, hit = g.hit, exp = g.exp, sta = sta, bv = g.bv }
+  local r = { D = D, hit = g.hit + tal.h, ghit = g.hit, exp = g.exp, sta = sta, bv = g.bv }
   r.miss = 5 + d
   r.dodge = agi / 20 + d + g.dodge
-  r.parry = 5 + R.deflect * T.deflect.per + d + g.parry
-  r.block = 5 + R.shieldSpec * T.shieldSpec.per + d + g.blk
+  r.parry = 5 + tal.d + d + g.parry
+  r.block = 5 + tal.s + d + g.blk
   r.crit = math.max(0, 5 - d)
   r.avoid = r.miss + r.dodge + r.parry
   r.full = r.avoid + r.block
-  r.armor = g.armor * (1 + R.tough * T.tough.per / 100) + agi * 2
+  r.armor = g.armor * (1 + tal.t / 100) + agi * 2
   r.dr = math.min(75, r.armor / (r.armor + 400 + 85 * M.bossLvl) * 100)
   r.hp = M.baseHP + 20 + (sta - 20) * 10
-  r.str, r.ap, r.critP, r.ep = g.str, g.ap + g.str * 2, g.crit, ep
+  local str = g.str * TK.strMult
+  r.str, r.ap, r.critP, r.ep = str, g.ap + str * 2, g.crit, ep
   r.nr, r.fr = g.nr, g.fr
   return r
 end
@@ -1352,6 +1521,7 @@ PR.SIM_URL = "https://www.wowsims.com/forever/warrior/protection/"
 PR.SIM_URL_FURY = "https://www.wowsims.com/forever/warrior/dps/"
 PR.SIM_URL_WL = "https://www.wowsims.com/forever/warlock/dps/"
 PR.SIM_URL_MG = "https://www.wowsims.com/forever/mage/dps/"
+PR.SIM_URL_PAL = { holy = "https://www.wowsims.com/forever/paladin/holy/", pprot = "https://www.wowsims.com/forever/paladin/protection/", ret = "https://www.wowsims.com/forever/paladin/retribution/" }
 PR.WS_ORDER = { "head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet",
   "finger1", "finger2", "trinket1", "trinket2", "mainhand", "offhand", "ranged" }
 
@@ -1407,13 +1577,13 @@ function PR.SimURL()
     if sl and not PR.char.off[k] and not (k == "offhand" and PR.OHBlocked()) then
       local o = PR.Selected(sl)
       if o then pbInt(it, 1, o.id) end
-      if PR.useEnchants and sl.ench and sl.ench.ws and not (PR.IsWL() and k == "mainhand" and not (o and o.two)) then pbInt(it, 3, sl.ench.ws) end
+      if PR.useEnchants and sl.ench and sl.ench.ws and not (PR.IsWL() and not PR.IsHeal() and k == "mainhand" and not (o and o.two)) then pbInt(it, 3, sl.ench.ws) end
     end
     pbMsg(eq, 1, it)
   end
-  local pl = {}; pbInt(pl, 54, 2); if PR.IsMage() then pbInt(pl, 1, 4) end; pbMsg(pl, 3, eq) -- the Mage sim needs a race (4)        -- player: class Warrior, equipment
+  local pl = {}; pbInt(pl, 54, 2); if PR.IsMage() or PR.IsPal() then pbInt(pl, 1, 4) end; pbMsg(pl, 3, eq) -- the Mage sim needs a race (4)        -- player: class Warrior, equipment
   local set = {}; pbInt(set, 15, 2); pbMsg(set, 3, pl)      -- settings: player
-  return (PR.IsMage() and PR.SIM_URL_MG or PR.IsWL() and PR.SIM_URL_WL or PR.IsFury() and PR.SIM_URL_FURY or PR.SIM_URL) .. "?i=g#" .. base64(zlibStored(set))
+  return (PR.SIM_URL_PAL[PR.spec] or PR.IsMage() and PR.SIM_URL_MG or PR.IsWL() and PR.SIM_URL_WL or PR.IsFury() and PR.SIM_URL_FURY or PR.SIM_URL) .. "?i=g#" .. base64(zlibStored(set))
 end
 
 -- ---------------------------------------------------------------------------
@@ -1438,8 +1608,14 @@ function PR.Export()
   end
   return table.concat({ "PR1", "p=" .. PR.spec, "f=" .. PR.faction, "s=" .. table.concat(sel, ","), "h=" .. table.concat(have, ","),
     "d=" .. table.concat(done, ","), "k=" .. table.concat(skip, ","), "l=" .. table.concat(later, ","), "x=" .. table.concat(off, ","),
-    PR.IsWL() and PR.ExportTalWL() or
+    PR.IsPal() and PR.ExportTalPal() or PR.IsWL() and PR.ExportTalWL() or
     "t=" .. string.format("a%d,d%d,s%d,t%d,c%d", PR.LiveRanks().anticip, PR.LiveRanks().deflect, PR.LiveRanks().shieldSpec, PR.LiveRanks().tough, PR.LiveRanks().cruelty or 0) }, ";")
+end
+-- Paladin talents read from the client (web keys pa, pd, pt, pp, cv)
+function PR.ExportTalPal()
+  local R, live = PR.LiveRanks()
+  if not live then return "t=" end
+  return string.format("t=pa%d,pd%d,pt%d,pp%d,cv%d", R.panticip or 0, R.pdeflect or 0, R.ptough or 0, R.pprec or 0, R.conv or 0)
 end
 -- Warlock talents, only when they were read from the client (the web marks them "read from the addon")
 function PR.ExportTalWL()
@@ -1511,7 +1687,7 @@ local function scanBank()
     local inBank = (GetItemCount(id, true) or 0) - (GetItemCount(id) or 0)
     PR.char.bank[id] = inBank > 0 or nil
   end
-  for _, id in ipairs(PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do
+  for _, id in ipairs(PR.IsPal() and PR.VALOR_PAL or PR.IsMage() and PR.VALOR_MG or PR.IsWL() and PR.VALOR_WL or PR.VALOR_WR) do
     local inBank = (GetItemCount(id, true) or 0) - (GetItemCount(id) or 0)
     PR.char.bank[id] = inBank > 0 or nil
   end
@@ -1562,7 +1738,7 @@ function PR.DoRefresh(announce)
     local oldRanks = PR.liveRanks
     PR.liveRanks = PR.ReadTalents()
     PR.baseCache = nil
-    local function rk(r) return r and (r.anticip .. "," .. r.deflect .. "," .. r.shieldSpec .. "," .. r.tough .. "," .. (r.cruelty or 0)) or "" end
+    local function rk(r) return r and (r.anticip .. "," .. r.deflect .. "," .. r.shieldSpec .. "," .. r.tough .. "," .. (r.cruelty or 0) .. "," .. (r.panticip or 0) .. "," .. (r.pdeflect or 0) .. "," .. (r.ptough or 0) .. "," .. (r.pprec or 0) .. "," .. (r.conv or 0)) or "" end
     if rk(oldRanks) ~= rk(PR.liveRanks) then PR.InvalidateOpt() end
     if not PR.liveRanks and (PR.talentTries or 0) < 10 then
       PR.talentTries = (PR.talentTries or 0) + 1

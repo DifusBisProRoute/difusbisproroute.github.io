@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Difu'sBisProRoute: ruta pre-raid para Warrior (Prot y Fury) Warlock (Aflicción, Demonología y Destrucción) y Mage (Arcano, Fuego y Escarcha) en WoW Forever, con optimizador de caps, enlace a WoWSims y addon gratuito.">
+<meta name="description" content="Difu'sBisProRoute: ruta pre-raid para Warrior (Prot y Fury) Warlock (Aflicción, Demonología y Destrucción), Mage (Arcano, Fuego y Escarcha) y Paladin (Sagrado, Protección y Reprensión) en WoW Forever, con optimizador de caps, enlace a WoWSims y addon gratuito.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Difu'sBisProRoute</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -75,6 +75,11 @@ main.wrap{padding-block:18px 60px;display:grid;gap:18px;position:relative;z-inde
 :root[data-cls="mage"][data-theme="light"]{--blood:#1f7fae}
 :root[data-cls="mage"] .bgwar{display:none}
 :root[data-cls="mage"] .bgwl{display:block;color:var(--blood)}
+:root[data-cls="paladin"]{--blood:#d65a96;--blood-ink:#fff5fa}
+@media (prefers-color-scheme: light){:root[data-cls="paladin"]:not([data-theme="dark"]){--blood:#b03a76}}
+:root[data-cls="paladin"][data-theme="light"]{--blood:#b03a76}
+:root[data-cls="paladin"] .bgwar{display:none}
+:root[data-cls="paladin"] .bgwl{display:block;color:var(--blood)}
 @media (max-width:640px){.bgwar{opacity:.06;right:-80px}}
 .next{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-left:4px solid var(--blood);border-radius:10px;padding:14px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--blood) 14%,var(--panel)),var(--panel) 75%)}
 .next .eyebrow{font:500 11px var(--f-mono);color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
@@ -475,7 +480,24 @@ header.bar{background:var(--panel);box-shadow:0 1px 0 var(--line),0 8px 20px -14
 <script>
 // ---------- UI STRINGS ----------
 const UI={
- es:{sub:'Prot Warrior pre-raid · WoW Forever · nivel 60',A:'Alianza',H:'Horda',sim:'Simular en WoWSims ↗',tabRoute:'Ruta',tabGear:'Equipo',tabData:'Fuentes y progreso',
+ es:{cls_paladin:'Paladin',spec_holy:'Sagrado',spec_pprot:'Protección',spec_ret:'Reprensión',healL:'Sanación',talBuildN:n=>`build ${n}`,
+  talNoteH:'Ningún talento de Holy cambia los topes: el plan usa los ítems, los enchants y tu Intelecto.',
+  epNoteH:'EP = pesos de WoW Forever BiS List para Holy: sanación 1 · Int 0.45 · MP5 0.7 · 1% crit 7 · Espíritu 0.15. Sanador: no hay tope de hit.',
+  tHeal:(h,c,m,e)=>`Preset aplicado: ${h} de sanación · ${c}% crit · ${m} MP5 · ${e} EP`,
+  'sub@pprot':'Paladín Protección pre-raid · WoW Forever · nivel 60','sub@ret':'Paladín Reprensión pre-raid · WoW Forever · nivel 60',
+  'subF@ret':'Paladín Reprensión (DPS, dos manos) pre-raid · WoW Forever · nivel 60',
+  'model@pprot':'Paladín nivel 60 vs jefe 63 · ítems + enchants + talentos del build (Anticipation 3, Deflection 5, Toughness 2, Precision 3) · Humano, sin buffs',
+  'modelF@ret':'Paladín nivel 60 vs jefe 63 · ítems + enchants + Precision 3 y Conviction 3 · Humano, sin buffs',
+  'capsF@ret':'Caps de Reprensión',
+  'hitNote@pprot':n=>`Precision 3 da 3%, así que el equipo debe aportar 5% para el 8%. Hit por encima no sirve. Máx. pre-raid con estas opciones: ${n}% sin bajar de 440 de Defensa.`,
+  'hitNoteF@ret':n=>`8% es el tope con un arma a dos manos. Precision 3 da 3%, así que el equipo debe aportar 5%. Máx. pre-raid con estas opciones: ${n}%.`,
+  'maxHitTip@pprot':'Llega a 440 de Defensa y al 8% de hit (5% del equipo + Precision 3), y con eso fijo elige el set con más EP (aguante, esquiva, parada, bloqueo, armadura…).',
+  'maxHitTipF@ret':'Llega al 8% de hit (5% del equipo + Precision 3) y con eso fijo busca el máximo EP (crit, fuerza, AP, DPS del arma, poder de hechizos). Cuenta el bono de 6 piezas Soulforge.',
+  'epNote@pprot':'EP = pesos de WoW Forever BiS List para Paladín tanque (Aguante 1 · 1% esquiva 8.5 · 1% parada 8.3 · 1% bloqueo 5.2 · Agilidad 0.57 · Block value 0.48 · Armadura 0.045 · Int 0.2). Defensa y hit son topes (440 / 8%), no pesos. Bonos de set: Deathbone (2 = +3 Defensa), Krol\'dok y Soulforge.',
+  'epNoteF@ret':'EP = pesos de WoW Forever BiS List para Reprensión: Fuerza 2.4 · Agilidad 2.2 · AP 1 · 1% crit 43 · DPS del arma 13.9 · Int 2.1 · poder de hechizos 2.4. 1% de hit hasta el tope = 68 EP y 1% de pericia = 51 EP (los valores que implica el EP por ítem de WFB). Soulforge: 4 piezas = proc (23.5 EP de WFB), 6 = +23 poder de hechizos.',
+  'modelWL@holy':'Paladín nivel 60 · ítems + enchants · Humano, sin buffs','capsWL@holy':'Stats de Holy',
+  srcPAL:`<h3>Fuentes (Paladín)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/paladin/protection/" target="_blank" rel="noopener">WoW Forever BiS List · Paladín</a>: listas por EP de Holy, Protección y Reprensión (Alianza y Horda), con sus pesos de stats.</li><li>Talentos del build: los de WoW Forever BiS List (Protección: Anticipation 3, Deflection 5, Toughness 2, Precision 3 · Reprensión: Precision 3, Conviction 3, Divine Strength 5, Divine Intellect 5).</li><li>Tope de Defensa 440 contra jefes nivel 63; hit 8%.</li></ul>`,
+  sub:'Prot Warrior pre-raid · WoW Forever · nivel 60',A:'Alianza',H:'Horda',sim:'Simular en WoWSims ↗',tabRoute:'Ruta',tabGear:'Equipo',tabData:'Fuentes y progreso',
   showDone:'Mostrar completados',showSkipped:'Mostrar omitidos',ttHint:'· Pasa el cursor (o toca) un ítem subrayado para ver su tooltip',preset:'Preset:',enchSim:'Incluir enchants en el sim',
   cls_mage:'Mage',spec_arcane:'Arcano',spec_fire:'Fuego',spec_frost:'Escarcha',arcaneL:'Daño Arcano',frostL:'Daño de Escarcha',
   mageCritNote:(n,v)=>`Crítico de talentos asumido: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% de Intelecto (asumido).',
@@ -490,7 +512,7 @@ const UI={
   nocraftWL:'Sin crafteos ni AH: EP con hit',
   tWL:(h,sp,c,e)=>`Preset aplicado: ${h}% hit · ${sp} SP · ${c}% crit · ${e} EP`,ohTwo:'Vacía: el bastón usa las dos manos',
   srcWL:`<h3>Fuentes (Warlock)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/warlock/affliction/" target="_blank" rel="noopener">WoW Forever BiS List · Warlock</a>: listas por EP de Aflicción, Demonología y Destrucción (Alianza y Horda).</li><li><a href="https://wowtbc.gg/warcraftforever/bis-list/" target="_blank" rel="noopener">wowtbc.gg · Warlock</a>: listas pre-raid (Sageblade + off-hand).</li><li>Tope de hit 17%: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a> e <a href="https://www.icy-veins.com/wow-forever/destruction-warlock-ranged-dps-pve-stat-priority" target="_blank" rel="noopener">Icy Veins</a>.</li></ul>`,
-  defGear:'Defensa',capsT:'Caps de tanque',model:'Warrior nivel 60 vs jefe 63 · ítems + enchants + talentos de abajo · Humano, sin buffs',defL:'Defensa',hitL:'Hit',expL:'Pericia',crushL:'Anti-crush (fallo+esq.+parada+bloqueo)',critImm:'Inmune a críticos del jefe',cryNet:'red',copyId:'Copiar Pay ID',payNote:'Sin comisión entre usuarios de Binance: en la app ve a Pay → Enviar y pega el Pay ID. Debe aparecer el nombre DifuWoW.',copy:'Copiar dirección',copied:'Dirección copiada',cryWarn:(n,net)=>`Envía solo ${n} por la red ${net}. Otra moneda u otra red se pierde. Donar es opcional y no desbloquea nada en el addon.`,dlTitle:'Descarga el addon',dlText:'Difu\'sBisProRoute para WoW Forever (Warrior Prot y Fury). Descomprime y copia la carpeta DifusBisProRoute en World of Warcraft\\_forever_\\Interface\\AddOns. En el juego: /difu.',dlBtn:'Descargar última versión',supTitle:'Apoya el proyecto',supText:'El addon es y será gratis. Si te sirve, puedes apoyarlo dándole una estrella en GitHub, compartiendo la guía o con una donación.',subF:'Fury Warrior (DPS, dual wield) pre-raid · WoW Forever · nivel 60',capsF:'Caps de Fury',modelF:'Warrior nivel 60 vs jefe 63 · ítems + enchants + Cruelty · Humano, sin buffs',hitNoteF:n=>`8% es el tope de los ataques especiales (Bloodthirst, Whirlwind); los golpes blancos con dos armas llegan a 27%. Máx. pre-raid con estas opciones: ${n}%.`,expNoteF:'Pericia: 23.5 EP por 1% hasta 6.5%; después no suma.',critTot:'Crítico total',apTot:'Poder de ataque',strT:'Fuerza',agiT:'Agilidad',mhL:'DPS mano derecha',ohL:'DPS mano izquierda',setOn:(n,b)=>`Bonus de set activo: ${n} (${b})`,epNoteF:'EP = pesos de WoW Forever BiS List para Fury (preset WoWSims Pre-BiS): Fuerza 2.2 · Agilidad 1.7 · AP 1 · 1% crit 31.6 · 1% hit 16.9 hasta 8% (luego 4.2) · 1% pericia 23.5 · DPS arma derecha 12.6 · izquierda 2.7. Trinkets valorados con simulaciones de WoWSims (DPS ganado vs ranura vacía); Felstriker con el EP estimado de WFB.',hitShortF:n=>`Te falta ${n}% de hit para el 8%.`,pgOptF:'Optimizados (8% hit + máximo EP)',maxHitF:'Óptimo: 8% hit + EP',maxHitTipF:'Llega al 8% de hit y con eso fijo busca el máximo EP (crit, fuerza, AP, agilidad, pericia, DPS de armas). Prueba también con el set Devilsaur (+2% hit).',nocraftPF:'Sin crafteos ni AH: 8% hit + EP',tPresetSU:'Preset sixtyupgrades aplicado',tFury:(h,c,e)=>`Preset aplicado: ${h}% hit · ${c}% crit · ${e} EP`,
+  defGear:'Defensa',capsT:'Caps de tanque',model:'Warrior nivel 60 vs jefe 63 · ítems + enchants + talentos de abajo · Humano, sin buffs',defL:'Defensa',hitL:'Hit',expL:'Pericia',crushL:'Anti-crush (fallo+esq.+parada+bloqueo)',critImm:'Inmune a críticos del jefe',cryNet:'red',copyId:'Copiar Pay ID',payNote:'Sin comisión entre usuarios de Binance: en la app ve a Pay → Enviar y pega el Pay ID. Debe aparecer el nombre DifuWoW.',copy:'Copiar dirección',copied:'Dirección copiada',cryWarn:(n,net)=>`Envía solo ${n} por la red ${net}. Otra moneda u otra red se pierde. Donar es opcional y no desbloquea nada en el addon.`,dlTitle:'Descarga el addon',dlText:'Difu\'sBisProRoute para WoW Forever (Warrior, Warlock, Mage y Paladin). Descomprime y copia la carpeta DifusBisProRoute en World of Warcraft\\_forever_\\Interface\\AddOns. En el juego: /difu.',dlBtn:'Descargar última versión',supTitle:'Apoya el proyecto',supText:'El addon es y será gratis. Si te sirve, puedes apoyarlo dándole una estrella en GitHub, compartiendo la guía o con una donación.',subF:'Fury Warrior (DPS, dual wield) pre-raid · WoW Forever · nivel 60',capsF:'Caps de Fury',modelF:'Warrior nivel 60 vs jefe 63 · ítems + enchants + Cruelty · Humano, sin buffs',hitNoteF:n=>`8% es el tope de los ataques especiales (Bloodthirst, Whirlwind); los golpes blancos con dos armas llegan a 27%. Máx. pre-raid con estas opciones: ${n}%.`,expNoteF:'Pericia: 23.5 EP por 1% hasta 6.5%; después no suma.',critTot:'Crítico total',apTot:'Poder de ataque',strT:'Fuerza',agiT:'Agilidad',mhL:'DPS mano derecha',ohL:'DPS mano izquierda',setOn:(n,b)=>`Bonus de set activo: ${n} (${b})`,epNoteF:'EP = pesos de WoW Forever BiS List para Fury (preset WoWSims Pre-BiS): Fuerza 2.2 · Agilidad 1.7 · AP 1 · 1% crit 31.6 · 1% hit 16.9 hasta 8% (luego 4.2) · 1% pericia 23.5 · DPS arma derecha 12.6 · izquierda 2.7. Trinkets valorados con simulaciones de WoWSims (DPS ganado vs ranura vacía); Felstriker con el EP estimado de WFB.',hitShortF:n=>`Te falta ${n}% de hit para el 8%.`,pgOptF:'Optimizados (8% hit + máximo EP)',maxHitF:'Óptimo: 8% hit + EP',maxHitTipF:'Llega al 8% de hit y con eso fijo busca el máximo EP (crit, fuerza, AP, agilidad, pericia, DPS de armas). Prueba también con el set Devilsaur (+2% hit).',nocraftPF:'Sin crafteos ni AH: 8% hit + EP',tPresetSU:'Preset sixtyupgrades aplicado',tFury:(h,c,e)=>`Preset aplicado: ${h}% hit · ${c}% crit · ${e} EP`,
   srcF:`<h3>Fuentes (Fury)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/warrior/fury/" target="_blank" rel="noopener">WoW Forever BiS List · Fury</a>: lista por EP (preset WoWSims Pre-BiS - Fury), Alianza y Horda.</li><li><a href="https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/" target="_blank" rel="noopener">wowtbc.gg · Fury Warrior</a>: lista pre-raid.</li><li><a href="https://sixtyupgrades.com/forever/set/hAu4TBWuuxxm9Btn41BSHH" target="_blank" rel="noopener">sixtyupgrades · prebis without aids</a>: set de referencia (8.5% hit).</li><li>Stats de ítems fuera de esas listas: tooltips de Wowhead Forever.</li></ul>`,strL:'Fuerza (equipo)',apL:'Poder de ataque (equipo)',critL:'Crítico (equipo)',epNote:'EP = pesos de stats de WoW Forever BiS List para tanque (Aguante 1 · Fuerza 0.54 · Agilidad 0.57 · AP 0.24 · 1% crit 5.2 · 1% esquiva 3.0 · 1% parada 3.4 · Block value 0.66 · Armadura 0.052 · DPS de arma 1.24). Defensa y hit se tratan como topes.',critN:n=>`El jefe te crítica ${n}%`,missL:'Fallo (miss)',dodgeL:'Esquiva (dodge)',parryL:'Parada (parry)',blockL:'Bloqueo (block)',avoidL:'Evasión total',armorL:'Armadura',drL:'reducción',hpL:'Vida máxima (estimada)',maxHit:'Óptimo: 8% hit + 440 Def',maxHitTip:'Llega a 440 de Defensa y al 8% de hit, y con eso fijo elige el set con más EP (aguante, fuerza, AP, crit, armadura…)',tMaxHit:n=>`Preset Óptimo aplicado: ${n}% de hit, 440+ de Defensa y máximo EP`,tTank:n=>`Preset Tanque aplicado: ${n}% de hit, 440+ de Defensa y máximo aguante/armadura`,tNoCraft:(n,d)=>`Preset Sin crafteos ni AH aplicado: ${n}% de hit y ${d} de Defensa`,nocraftP:'Sin crafteos ni AH: 8% hit + 440 Def',nocraftTip:'Igual que Óptimo, pero solo con ítems de mazmorra, quest, vendedor o reputación: nada crafteado ni comprado en la casa de subastas',presetL:'Preset',presetPick:'Elegir preset…',pgLists:'Listas BiS',pgOpt:'Optimizados (8% hit + 440 Def)',pgMine:'Mis presets',tankP:'Tanque: 8% hit + 440 Def (aguante)',dmgP:'Daño: 8% hit + 440 Def (máx. amenaza)',dmgTip:'Llega a 440 de Defensa y 8% de hit, y con eso fijo busca el máximo daño y amenaza (fuerza, AP, crit, pericia, DPS del arma y efectos de trinkets medidos en WoWSims). Sacrifica algo de aguante.',tDmg:(n,d)=>`Preset Daño aplicado: ${n}% de hit, ${d} de Defensa y máxima amenaza`,tankTip:'La versión original: llega a 440 de Defensa y 8% de hit, y con eso fijo prioriza solo aguante y armadura (ignora fuerza, AP, crit)',hitNote:(n)=>`Es un tope, no un mínimo: hit por encima del 8% no sirve. Pre-raid, con las opciones de esta guía, el máximo es ${n}% sin bajar de 440 de Defensa (preset Óptimo). WFB prioriza Defensa; el hit sube tu amenaza.`,talT:'Tus talentos',talNote:'El plan y los presets asumen los talentos del build. En rojo, los que te faltan. Se actualizan al importar desde el addon.',staL:'Aguante',bvL:'Valor de bloqueo',cur:'actual',prevL:'Vista previa:',sbN:n=>`Con Shield Block activo (+75% bloqueo): ${n}%`,hit:'Hit',sta:'Stamina',armor:'Armor',steps:'pasos',nextEy:'Siguiente paso',unlocks:'desbloquea',complete:'Completar',skip:'Omitir',restore:'Restaurar',
   routeDone:'Ruta completa',routeEmpty:'No hay pasos pendientes',routeDoneP:'Todo lo de tu lista está hecho u omitido. Simula tu set final en WoWSims.',routeEmptyP:'Marca qué ítems te faltan en Equipo.',
   requires:'requiere',verify:'verificar fuente',nothing:'Nada que mostrar con estos filtros.',have:'Ya lo tengo',ignore:'Ignorar slot',hasLbl:'Tienes',target:'objetivo',wfbBis:'WFB BiS',wtbcBis:'WTBC BiS',verifyB:'VERIFICAR',
@@ -504,7 +526,24 @@ const UI={
   tCopied:'Progreso copiado',tCopyFail:'Selecciona y copia el texto',tImp:'Progreso importado',tImpFail:'El texto no es un progreso válido',tReset:'Progreso reiniciado',ioPh:'Pega aquí un progreso exportado',
   how:`<h3>Cómo se arma la ruta</h3><p>Cada ítem que eliges en <b>Equipo</b> está atado a los pasos que lo desbloquean (llaves, quests, mazmorras, profesiones). La ruta junta esos pasos, les suma sus prerrequisitos y los ordena para que nunca hagas un paso antes de lo que lo abre. Si cambias un ítem, la ruta se recalcula.</p><ul><li><b>Completar</b> marca el paso como hecho y cuenta para tu progreso.</li><li><b>Omitir</b> lo saca de tu ruta y del total (por ejemplo, si un compañero tiene la llave de UBRS). Se restaura con "Mostrar omitidos".</li><li><b>Ya lo tengo</b> va en cada una de las 3 opciones. Si marcas la opción elegida del slot, la ruta saca los pasos que solo servían para ese ítem. Si marcas otra, queda registrada como lo que llevas puesto y la ruta sigue apuntando a la opción elegida (tu mejora).</li><li><b>Para después</b> deja el paso en tu ruta sin completarlo ni omitirlo; aparece al final de la Ruta y lo retomas cuando quieras.</li><li><b>Cambiar</b> en cada slot despliega sus 3 opciones; al elegir una se vuelve a cerrar.</li><li><b>+ Guardar preset</b> guarda tu selección actual con un nombre para volver a aplicarla.</li><li><b>Ignorar slot</b> excluye el slot de la ruta y del sim.</li></ul>`,
   src:`<h3>Fuentes</h3><ul><li><a href="https://wowforeverbislist.com/preraid/warrior/protection/" target="_blank" rel="noopener">WoW Forever BiS List</a>: lista por EP con caps de 440 Defense, 8% hit y 6.5% expertise (datos del 21 nov 2026). Badge <span class="b wfb">WFB</span>.</li><li><a href="https://wowtbc.gg/warcraftforever/bis-list/protection-warrior/" target="_blank" rel="noopener">wowtbc.gg</a>: lista pre-raid de la comunidad. Badge <span class="b wtbc">WTBC</span>.</li><li><a href="https://www.wowsims.com/forever/warrior/protection/" target="_blank" rel="noopener">WoWSims Forever</a>: el botón arma el mismo tipo de link que usa WoW Forever BiS List (equipo y enchants; talentos y consumibles quedan como los tengas en WoWSims).</li><li>Tooltips: armados con los stats que publican esas listas. Cada ítem enlaza a Wowhead Forever para el tooltip oficial.</li><li>Presets de resistencias (Naturaleza / Fuego): calculados sobre la base de datos de ítems de WoWSims Forever, sin drops de raid ni PvP.</li><li>Cadena T0.5 y Tarnished Undermine Real: guías de LepreStore y ConquestCapped. Los ítems con <span class="b warn">VERIFICAR</span> tienen fuente incierta.</li></ul>`},
- en:{sub:'Prot Warrior pre-raid · WoW Forever · level 60',A:'Alliance',H:'Horde',sim:'Sim on WoWSims ↗',tabRoute:'Route',tabGear:'Gear',tabData:'Sources & progress',
+ en:{cls_paladin:'Paladin',spec_holy:'Holy',spec_pprot:'Protection',spec_ret:'Retribution',healL:'Healing',talBuildN:n=>`build ${n}`,
+  talNoteH:'No Holy talent changes any cap: the plan uses the items, the enchants and your Intellect.',
+  epNoteH:'EP = WoW Forever BiS List Holy weights: healing 1 · Int 0.45 · MP5 0.7 · 1% crit 7 · Spirit 0.15. A healer has no hit cap.',
+  tHeal:(h,c,m,e)=>`Preset applied: ${h} healing · ${c}% crit · ${m} MP5 · ${e} EP`,
+  'sub@pprot':'Protection Paladin pre-raid · WoW Forever · level 60','sub@ret':'Retribution Paladin pre-raid · WoW Forever · level 60',
+  'subF@ret':'Retribution Paladin (DPS, two-hander) pre-raid · WoW Forever · level 60',
+  'model@pprot':'Level 60 Paladin vs level 63 boss · items + enchants + build talents (Anticipation 3, Deflection 5, Toughness 2, Precision 3) · Human, unbuffed',
+  'modelF@ret':'Level 60 Paladin vs level 63 boss · items + enchants + Precision 3 and Conviction 3 · Human, unbuffed',
+  'capsF@ret':'Retribution caps',
+  'hitNote@pprot':n=>`Precision 3 gives 3%, so gear must bring 5% for 8%. Hit above that is wasted. Pre-raid max with these options: ${n}% without dropping below 440 Defense.`,
+  'hitNoteF@ret':n=>`8% is the cap with a two-hander. Precision 3 gives 3%, so gear must bring 5%. Pre-raid max with these options: ${n}%.`,
+  'maxHitTip@pprot':'Reaches 440 Defense and 8% hit (5% from gear + Precision 3), then picks the set with the most EP (stamina, dodge, parry, block, armor…).',
+  'maxHitTipF@ret':'Reaches 8% hit (5% from gear + Precision 3), then picks the most EP (crit, strength, AP, weapon DPS, spell power). Counts the 6-piece Soulforge bonus.',
+  'epNote@pprot':'EP = WoW Forever BiS List Paladin tank weights (Stamina 1 · 1% dodge 8.5 · 1% parry 8.3 · 1% block 5.2 · Agility 0.57 · Block value 0.48 · Armor 0.045 · Int 0.2). Defense and hit are caps (440 / 8%), not weights. Set bonuses: Deathbone (2 = +3 Defense), Krol\'dok and Soulforge.',
+  'epNoteF@ret':'EP = WoW Forever BiS List Retribution weights: Strength 2.4 · Agility 2.2 · AP 1 · 1% crit 43 · weapon DPS 13.9 · Int 2.1 · spell power 2.4. 1% hit up to the cap = 68 EP and 1% expertise = 51 EP (the values implied by the WFB per-item EP). Soulforge: 4 pieces = proc (WFB 23.5 EP), 6 = +23 spell power.',
+  'modelWL@holy':'Level 60 Paladin · items + enchants · Human, unbuffed','capsWL@holy':'Holy stats',
+  srcPAL:`<h3>Sources (Paladin)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/paladin/protection/" target="_blank" rel="noopener">WoW Forever BiS List · Paladin</a>: EP-based Holy, Protection and Retribution lists (Alliance and Horde), with their stat weights.</li><li>Build talents: the WoW Forever BiS List ones (Protection: Anticipation 3, Deflection 5, Toughness 2, Precision 3 · Retribution: Precision 3, Conviction 3, Divine Strength 5, Divine Intellect 5).</li><li>Defense cap 440 against level 63 bosses; hit 8%.</li></ul>`,
+  sub:'Prot Warrior pre-raid · WoW Forever · level 60',A:'Alliance',H:'Horde',sim:'Sim on WoWSims ↗',tabRoute:'Route',tabGear:'Gear',tabData:'Sources & progress',
   showDone:'Show completed',showSkipped:'Show skipped',ttHint:'· Hover (or tap) an underlined item to see its tooltip',preset:'Preset:',enchSim:'Include enchants in the sim',
   cls_mage:'Mage',spec_arcane:'Arcane',spec_fire:'Fire',spec_frost:'Frost',arcaneL:'Arcane damage',frostL:'Frost damage',
   mageCritNote:(n,v)=>`Assumed crit from talents: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% Intellect (assumed).',
@@ -519,7 +558,7 @@ const UI={
   nocraftWL:'No crafts or AH: EP with hit',
   tWL:(h,sp,c,e)=>`Preset applied: ${h}% hit · ${sp} SP · ${c}% crit · ${e} EP`,ohTwo:'Empty: the staff uses both hands',
   srcWL:`<h3>Sources (Warlock)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/warlock/affliction/" target="_blank" rel="noopener">WoW Forever BiS List · Warlock</a>: EP-based Affliction, Demonology and Destruction lists (Alliance and Horde).</li><li><a href="https://wowtbc.gg/warcraftforever/bis-list/" target="_blank" rel="noopener">wowtbc.gg · Warlock</a>: pre-raid lists (Sageblade + off-hand).</li><li>17% hit cap: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a> and <a href="https://www.icy-veins.com/wow-forever/destruction-warlock-ranged-dps-pve-stat-priority" target="_blank" rel="noopener">Icy Veins</a>.</li></ul>`,
-  defGear:'Defense',capsT:'Tank caps',model:'Level 60 Warrior vs level 63 boss · items + enchants + the talents below · Human, unbuffed',defL:'Defense',hitL:'Hit',expL:'Expertise',crushL:'Anti-crush (miss+dodge+parry+block)',critImm:'Immune to boss crits',cryNet:'network',copyId:'Copy Pay ID',payNote:'No fee between Binance users: in the app go to Pay → Send and paste the Pay ID. The name DifuWoW must appear.',copy:'Copy address',copied:'Address copied',cryWarn:(n,net)=>`Send only ${n} on the ${net} network. Any other coin or network will be lost. Donating is optional and never unlocks anything in the addon.`,dlTitle:'Download the addon',dlText:'Difu\'sBisProRoute for WoW Forever (Warrior Prot and Fury). Unzip and copy the DifusBisProRoute folder into World of Warcraft\\_forever_\\Interface\\AddOns. In game: /difu.',dlBtn:'Download latest version',supTitle:'Support the project',supText:'The addon is and will stay free. If it helps you, you can support it by starring it on GitHub, sharing the guide or donating.',subF:'Fury Warrior (DPS, dual wield) pre-raid · WoW Forever · level 60',capsF:'Fury caps',modelF:'Level 60 Warrior vs level 63 boss · items + enchants + Cruelty · Human, unbuffed',hitNoteF:n=>`8% is the cap for special attacks (Bloodthirst, Whirlwind); dual-wield white swings go up to 27%. Pre-raid max with these options: ${n}%.`,expNoteF:'Expertise: 23.5 EP per 1% up to 6.5%; nothing after that.',critTot:'Total crit',apTot:'Attack power',strT:'Strength',agiT:'Agility',mhL:'Main-hand DPS',ohL:'Off-hand DPS',setOn:(n,b)=>`Set bonus active: ${n} (${b})`,epNoteF:'EP = WoW Forever BiS List Fury weights (WoWSims Pre-BiS preset): Strength 2.2 · Agility 1.7 · AP 1 · 1% crit 31.6 · 1% hit 16.9 up to 8% (then 4.2) · 1% expertise 23.5 · main-hand DPS 12.6 · off-hand 2.7. Trinkets valued with WoWSims simulations (DPS gained vs an empty slot); Felstriker uses the WFB estimated EP.',hitShortF:n=>`You are ${n}% hit short of 8%.`,pgOptF:'Optimized (8% hit + max EP)',maxHitF:'Optimal: 8% hit + EP',maxHitTipF:'Reaches 8% hit, then picks the set with the most EP (crit, strength, AP, agility, expertise, weapon DPS). Also tries the Devilsaur set (+2% hit).',nocraftPF:'No crafts or AH: 8% hit + EP',tPresetSU:'sixtyupgrades preset applied',tFury:(h,c,e)=>`Preset applied: ${h}% hit · ${c}% crit · ${e} EP`,
+  defGear:'Defense',capsT:'Tank caps',model:'Level 60 Warrior vs level 63 boss · items + enchants + the talents below · Human, unbuffed',defL:'Defense',hitL:'Hit',expL:'Expertise',crushL:'Anti-crush (miss+dodge+parry+block)',critImm:'Immune to boss crits',cryNet:'network',copyId:'Copy Pay ID',payNote:'No fee between Binance users: in the app go to Pay → Send and paste the Pay ID. The name DifuWoW must appear.',copy:'Copy address',copied:'Address copied',cryWarn:(n,net)=>`Send only ${n} on the ${net} network. Any other coin or network will be lost. Donating is optional and never unlocks anything in the addon.`,dlTitle:'Download the addon',dlText:'Difu\'sBisProRoute for WoW Forever (Warrior, Warlock, Mage and Paladin). Unzip and copy the DifusBisProRoute folder into World of Warcraft\\_forever_\\Interface\\AddOns. In game: /difu.',dlBtn:'Download latest version',supTitle:'Support the project',supText:'The addon is and will stay free. If it helps you, you can support it by starring it on GitHub, sharing the guide or donating.',subF:'Fury Warrior (DPS, dual wield) pre-raid · WoW Forever · level 60',capsF:'Fury caps',modelF:'Level 60 Warrior vs level 63 boss · items + enchants + Cruelty · Human, unbuffed',hitNoteF:n=>`8% is the cap for special attacks (Bloodthirst, Whirlwind); dual-wield white swings go up to 27%. Pre-raid max with these options: ${n}%.`,expNoteF:'Expertise: 23.5 EP per 1% up to 6.5%; nothing after that.',critTot:'Total crit',apTot:'Attack power',strT:'Strength',agiT:'Agility',mhL:'Main-hand DPS',ohL:'Off-hand DPS',setOn:(n,b)=>`Set bonus active: ${n} (${b})`,epNoteF:'EP = WoW Forever BiS List Fury weights (WoWSims Pre-BiS preset): Strength 2.2 · Agility 1.7 · AP 1 · 1% crit 31.6 · 1% hit 16.9 up to 8% (then 4.2) · 1% expertise 23.5 · main-hand DPS 12.6 · off-hand 2.7. Trinkets valued with WoWSims simulations (DPS gained vs an empty slot); Felstriker uses the WFB estimated EP.',hitShortF:n=>`You are ${n}% hit short of 8%.`,pgOptF:'Optimized (8% hit + max EP)',maxHitF:'Optimal: 8% hit + EP',maxHitTipF:'Reaches 8% hit, then picks the set with the most EP (crit, strength, AP, agility, expertise, weapon DPS). Also tries the Devilsaur set (+2% hit).',nocraftPF:'No crafts or AH: 8% hit + EP',tPresetSU:'sixtyupgrades preset applied',tFury:(h,c,e)=>`Preset applied: ${h}% hit · ${c}% crit · ${e} EP`,
   srcF:`<h3>Sources (Fury)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/warrior/fury/" target="_blank" rel="noopener">WoW Forever BiS List · Fury</a>: EP-based list (WoWSims Pre-BiS - Fury preset), Alliance and Horde.</li><li><a href="https://wowtbc.gg/warcraftforever/bis-list/fury-warrior/" target="_blank" rel="noopener">wowtbc.gg · Fury Warrior</a>: pre-raid list.</li><li><a href="https://sixtyupgrades.com/forever/set/hAu4TBWuuxxm9Btn41BSHH" target="_blank" rel="noopener">sixtyupgrades · prebis without aids</a>: reference set (8.5% hit).</li><li>Stats for items outside those lists: Wowhead Forever tooltips.</li></ul>`,strL:'Strength (gear)',apL:'Attack power (gear)',critL:'Crit (gear)',epNote:'EP = WoW Forever BiS List tank stat weights (Stamina 1 · Strength 0.54 · Agility 0.57 · AP 0.24 · 1% crit 5.2 · 1% dodge 3.0 · 1% parry 3.4 · Block value 0.66 · Armor 0.052 · Weapon DPS 1.24). Defense and hit are treated as caps.',critN:n=>`Boss crits you ${n}%`,missL:'Miss',dodgeL:'Dodge',parryL:'Parry',blockL:'Block',avoidL:'Total avoidance',armorL:'Armor',drL:'reduction',hpL:'Max health (estimated)',maxHit:'Optimal: 8% hit + 440 Def',maxHitTip:'Reaches 440 Defense and 8% hit, then picks the set with the most EP (stamina, strength, AP, crit, armor…)',tMaxHit:n=>`Optimal preset applied: ${n}% hit, 440+ Defense and max EP`,tTank:n=>`Tank preset applied: ${n}% hit, 440+ Defense and max stamina/armor`,tNoCraft:(n,d)=>`No crafts / AH preset applied: ${n}% hit and ${d} Defense`,nocraftP:'No crafts or AH: 8% hit + 440 Def',nocraftTip:'Same as Optimal, but only dungeon, quest, vendor or reputation items: nothing crafted or bought on the Auction House',presetL:'Preset',presetPick:'Choose preset…',pgLists:'BiS lists',pgOpt:'Optimized (8% hit + 440 Def)',pgMine:'My presets',tankP:'Tank: 8% hit + 440 Def (stamina)',dmgP:'Damage: 8% hit + 440 Def (max threat)',dmgTip:'Reaches 440 Defense and 8% hit, then picks the most damage and threat (strength, AP, crit, expertise, weapon DPS and trinket effects measured in WoWSims). Gives up some stamina.',tDmg:(n,d)=>`Damage preset applied: ${n}% hit, ${d} Defense and max threat`,tankTip:'The original version: reaches 440 Defense and 8% hit, then only favors stamina and armor (ignores strength, AP, crit)',hitNote:(n)=>`It is a cap, not a minimum: hit above 8% is wasted. Pre-raid, with this guide's options, the most you can get is ${n}% without dropping below 440 Defense (Optimal preset). WFB prioritizes Defense; hit raises your threat.`,talT:'Your talents',talNote:'The plan and presets assume the build talents. In red, the ones you are missing. Updated when you import from the addon.',staL:'Stamina',bvL:'Block value',cur:'current',prevL:'Preview:',sbN:n=>`With Shield Block up (+75% block): ${n}%`,hit:'Hit',sta:'Stamina',armor:'Armor',steps:'steps',nextEy:'Next step',unlocks:'unlocks',complete:'Complete',skip:'Skip',restore:'Restore',
   routeDone:'Route complete',routeEmpty:'No pending steps',routeDoneP:'Everything on your list is done or skipped. Sim your final set on WoWSims.',routeEmptyP:'Mark which items you still need in Gear.',
   requires:'requires',verify:'verify source',nothing:'Nothing to show with these filters.',have:'I have it',ignore:'Ignore slot',hasLbl:'You have',target:'target',wfbBis:'WFB BiS',wtbcBis:'WTBC BiS',verifyB:'VERIFY',
@@ -658,7 +697,17 @@ const NODES = [
  {id:'t11',phase:'t05',title:{es:'Mea Culpa: Lord Valthalak',en:'Mea Culpa: Lord Valthalak'},where:{es:'UBRS · sala de The Beast',en:'UBRS · The Beast\'s room'},
   desc:{es:'Final Preparations (40 Blackrock Bracers + Flask of Supreme Power) → invoca y mata a Lord Valthalak.',en:'Final Preparations (40 Blackrock Bracers + Flask of Supreme Power) → summon and kill Lord Valthalak.'},deps:['t10']},
  {id:'t12',phase:'t05',title:{es:'Saving the Best for Last → Faceguard + Chestguard of Heroism',en:'Saving the Best for Last → Faceguard + Chestguard of Heroism'},where:{A:DM,H:MK},
-  desc:{es:'Back to the Beginning y entrega Helm + Breastplate of Valor. Fin de la cadena.',en:'Back to the Beginning, then turn in Helm + Breastplate of Valor. End of the chain.'},deps:['t11']}
+  desc:{es:'Back to the Beginning y entrega Helm + Breastplate of Valor. Fin de la cadena.',en:'Back to the Beginning, then turn in Helm + Breastplate of Valor. End of the chain.'},deps:['t11']},
+ {id:'q_codex_pal',phase:'quest',title:{es:'The Light and How To Swing It → Royal Seal of Eldre\'Thalas',en:'The Light and How To Swing It → Royal Seal of Eldre\'Thalas'},where:{es:'Dire Maul North · libro de paladín',en:'Dire Maul North · Paladin book'},desc:{es:'El libro de paladín cae en Dire Maul North; entrégalo para la quest de clase. Recompensa: Royal Seal of Eldre\'Thalas.',en:'The Paladin book drops in Dire Maul North; turn it in for the class quest. Reward: Royal Seal of Eldre\'Thalas.'},deps:['key_dm']},
+ {id:'rare_world',phase:'quest',title:{es:'Raros élite del mundo',en:'World rare elites'},where:{es:'Felwood (Mongress) · Feralas (Arash-ethis) · Stranglethorn (Kurmokk) · Hinterlands (Ironback)',en:'Felwood (Mongress) · Feralas (Arash-ethis) · Stranglethorn (Kurmokk) · Hinterlands (Ironback)'},desc:{es:'Raros con reaparición larga: revisa su punto de aparición cuando pases por la zona.',en:'Rares with long respawns: check their spawn point when you pass through the zone.'},deps:[]},
+ {id:'dun_ulda',phase:'dun',title:{es:'Uldaman',en:'Uldaman'},where:{es:'Badlands',en:'Badlands'},desc:{es:'Mazmorra de nivel bajo.',en:'Low-level dungeon.'},deps:[]},
+ {id:'q_deadliest_catch',phase:'quest',title:{es:'Deadliest Catch',en:'Deadliest Catch'},where:{es:'Azshara',en:'Azshara'},desc:{es:'Quest de WoW Forever en Azshara. Confirma los pasos en Wowhead.',en:'WoW Forever quest in Azshara. Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_bait_the_beast',phase:'quest',title:{es:'Bait the Beast',en:'Bait the Beast'},where:{es:'Mount Hyjal',en:'Mount Hyjal'},desc:{es:'Quest de la zona nueva de Mount Hyjal. Confirma los pasos en Wowhead.',en:'Quest in the new Mount Hyjal zone. Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_legplates_of_the_chromat',phase:'quest',title:{es:'Legplates of the Chromatic Defier',en:'Legplates of the Chromatic Defier'},where:{es:'Western Plaguelands',en:'Western Plaguelands'},desc:{es:'Quest de WoW Forever en Western Plaguelands. Confirma los pasos en Wowhead.',en:'WoW Forever quest in Western Plaguelands. Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_forging_the_mightstone',phase:'quest',title:{es:'Forging the Mightstone',en:'Forging the Mightstone'},where:{es:'Wailing Caverns',en:'Wailing Caverns'},desc:{es:'Quest de WoW Forever ligada a Wailing Caverns. Confirma los pasos en Wowhead.',en:'WoW Forever quest tied to Wailing Caverns. Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_arena_grandmaster',phase:'quest',title:{es:'Arena Grandmaster',en:'Arena Grandmaster'},where:{es:'Stranglethorn Vale · Gurubashi Arena',en:'Stranglethorn Vale · Gurubashi Arena'},desc:{es:'Entrega el Arena Master trinket a Short John Mithril (Gurubashi Arena). Confirma los pasos en Wowhead.',en:'Turn in the Arena Master trinket to Short John Mithril (Gurubashi Arena). Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_you_are_rakh_likh_demon',phase:'quest',title:{es:'You Are Rakh\'likh, Demon',en:'You Are Rakh\'likh, Demon'},where:{es:'Blasted Lands',en:'Blasted Lands'},desc:{es:'Quest de WoW Forever en Blasted Lands. Confirma los pasos en Wowhead.',en:'WoW Forever quest in Blasted Lands. Check the steps on Wowhead.'},deps:[],verify:true},
+ {id:'q_greater_friend_of_the_li',phase:'quest',title:{es:'Greater Friend of the Library',en:'Greater Friend of the Library'},where:{es:'Dire Maul',en:'Dire Maul'},desc:{es:'Quest de WoW Forever (biblioteca). Confirma los pasos en Wowhead.',en:'WoW Forever quest (library). Check the steps on Wowhead.'},deps:[],verify:true}
 ];
 
 // item fields: id, n, q (quality), il (item level), rl (req level), ty (type key), bind, st, fx (effect keys), dmg, src {es,en}, req, bis, verify, flag, fac, set
@@ -1526,30 +1575,344 @@ const SET_BONUS={'Devilsaur Armor':{need:2,st:{hit:2}}};
 // Protection: Battlegear of Heroism bonuses that count (WoW Forever BiS List): 4 pieces = proc heal + 10 rage (est. 4.7 EP),
 // 6 pieces = +20 Strength. The 2 (+8 resistances) and 3 (+15 HP5) piece bonuses have no tank weight.
 const PROT_SETS={'Battlegear of Heroism':[{need:4,pe:4.7},{need:6,st:{str:20}}]};
-function protSetBonus(cnt){ const st={}; let pe=0;
-  for(const name in PROT_SETS) for(const b of PROT_SETS[name]) if((cnt[name]||0)>=b.need){ pe+=b.pe||0; for(const k in b.st||{}) st[k]=(st[k]||0)+b.st[k]; }
+function protSetBonus(cnt){ const st={}; let pe=0; const PS=TK().sets;
+  for(const name in PS) for(const b of PS[name]) if((cnt[name]||0)>=b.need){ pe+=b.pe||0; for(const k in b.st||{}) st[k]=(st[k]||0)+b.st[k]; }
   return {st,pe}; }
-const protSetEP=c=>{ const b=protSetBonus({'Battlegear of Heroism':c}); let e=b.pe; for(const k in b.st) e+=b.st[k]*(EPW[k]||0); return e; };
+const protSetEP=c=>{ const b=protSetBonus({[TK().track]:c}); let e=b.pe; for(const k in b.st) e+=b.st[k]*(TK().W[k]||0); return e; };
+// Defense / hit given by the tracked set's bonus at c pieces (the optimizer adds them when the count crosses a threshold)
+const trackStat=(sets,name,c,k)=>{ let v=0; for(const b of (sets[name]||[])) if(c>=b.need) v+=(b.st&&b.st[k])||0; return v; };
 
-const SPEC_SLOTS={prot:SLOTS_PROT,fury:SLOTS_FURY,aff:SLOTS_AFF,demo:SLOTS_DEMO,destro:SLOTS_DESTRO,arcane:SLOTS_ARCANE,fire:SLOTS_FIRE,frost:SLOTS_FROST};
+// Paladin (Holy / Protection / Retribution): WoW Forever BiS List lists, top + alternatives, Alliance and Horde
+const SLOTS_HOLY = [
+ {k:'head',n:S_('Cabeza','Head'),ench:{n:'Arcanum of Focus',ws:2544,st:{sp:8,heal:8}},opts:[
+  {id:252561,n:'Living Crown',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:25,armor:152,int:18,spi:14,heal:73},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw'],bis:['wfbA','wfbH']},
+  {id:14140,n:'Mooncloth Circlet',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:17,armor:71,spi:15,heal:51,sta:13},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:226981,n:'Soulforge Crown',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:11,armor:556,crit:1,int:17,spi:16,heal:33,sta:16},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
+  {id:260212,n:'Bad Hat',q:3,il:56,rl:50,ty:'armor',bind:'bop',st:{sp:12,armor:65,int:17,spi:17,heal:37},src:S_('Quest · Deadliest Catch · Azshara','Quest · Deadliest Catch · Azshara'),req:['q_deadliest_catch']},
+  {id:13102,n:'Cassandra\'s Grace',q:3,il:47,rl:42,ty:'armor',bind:'boe',st:{sp:15,armor:55,spi:9,heal:44,sta:7},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
+ {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Healing Power',ws:8219,st:{heal:11,sp:4}},opts:[
+  {id:18723,n:'Animated Chain Necklace',q:3,il:62,rl:57,ty:'neck',bind:'bop',st:{sp:11,spi:7,heal:33,sta:8},src:S_('Ramstein the Gorger · Stratholme','Ramstein the Gorger · Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:1443,n:'Jeweled Amulet of Cainwyn',q:4,il:60,rl:55,ty:'neck',bind:'boe',st:{sp:6,int:18,spi:10,heal:18},src:{es: "Drop mundial (subasta)", en: "World drop (Auction House)"},req:['ah']},
+  {id:13960,n:'Heart of the Fiend',q:3,il:61,rl:56,ty:'neck',bind:'bop',st:{sp:7,spi:10,heal:22,sta:10},src:S_('Kirtonos the Herald · Scholomance','Kirtonos the Herald · Scholomance'),req:['dun_scholo']},
+  {id:19426,n:'Orb of the Darkmoon',q:4,il:65,rl:60,ty:'neck',bind:'bop',st:{sp:22,spi:8,sta:11,heal:22},src:{es: "Quest · 1200 Tickets - Orb of the Darkmoon / Vendedor · Gelvas Grimegate", en: "Quest · 1200 Tickets - Orb of the Darkmoon / Vendor · Gelvas Grimegate"},req:['dmf']},
+  {id:10769,n:'Glowing Eye of Mordresh',q:3,il:41,rl:36,ty:'neck',bind:'bop',st:{sp:7,int:8,heal:20},src:S_('Mordresh Fire Eye · Razorfen Downs','Mordresh Fire Eye · Razorfen Downs'),req:['dun_rfd']}]},
+ {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
+  {id:12625,n:'Dawnbringer Shoulders',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{sp:15,armor:455,spi:10,heal:44},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:14139,n:'Mooncloth Shoulders',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:13,armor:65,spi:11,heal:37,sta:9},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:250579,n:'Prefect\'s Pauldrons',q:3,il:47,rl:42,ty:'armor',bind:'boe',st:{sp:10,armor:375,int:10,heal:29,sta:8},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:22234,n:'Mantle of Lost Hope',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{sp:9,armor:57,int:11,mp5:4,heal:26,sta:5},src:S_('Lord Roccor · Blackrock Depths','Lord Roccor · Blackrock Depths'),req:['dun_brd']},
+  {id:15061,n:'Living Shoulders',q:3,il:54,rl:49,ty:'armor',bind:'boe',st:{sp:10,armor:117,spi:13,heal:31,sta:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
+ {k:'back',n:S_('Capa','Back'),opts:[
+  {id:18510,n:'Hide of the Wild',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:14,armor:48,int:10,heal:42,sta:8},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw'],bis:['wfbA','wfbH']},
+  {id:272413,n:'Drape of Recovery',q:3,il:65,rl:60,ty:'armor',bind:'bop',st:{sp:10,armor:46,mp5:4,heal:31,sta:8},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:18389,n:'Cloak of the Cosmos',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:7,armor:44,int:14,heal:20,sta:7},src:{es: "Immol'thar · Dire Maul", en: "Immol'thar · Dire Maul"},req:['dun_dmw']},
+  {id:275711,n:'Chimaera Wing Cape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:8,armor:43,heal:22,sta:10},src:S_('Quest · Bait the Beast · Mount Hyjal','Quest · Bait the Beast · Mount Hyjal'),req:['q_bait_the_beast']},
+  {id:276072,n:'Soulwoven Drape',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:7,armor:43,spi:12,heal:20,sta:8},src:S_('Vectus · Scholomance','Vectus · Scholomance'),req:['dun_scholo']}]},
+ {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
+  {id:15047,n:'Red Dragonscale Breastplate',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:19,armor:360,heal:57},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw'],bis:['wfbA','wfbH']},
+  {id:250601,n:'Breastplate of Salvation',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:14,armor:695,int:14,spi:33,heal:40},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:280027,n:'Crownroar Chestplate',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:13,armor:657,crit:1,spi:21,heal:40},src:S_('The Shaper\'s Terrace','The Shaper\'s Terrace'),req:['dun_shaper']},
+  {id:226984,n:'Soulforge Embrace',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:12,armor:684,int:16,spi:15,heal:37,sta:23},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
+  {id:13346,n:'Robes of the Exalted',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:13,armor:89,int:8,spi:25,heal:40},src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']}]},
+ {k:'wrist',n:S_('Muñecas','Wrists'),ench:{n:'Enchant Bracer - Healing Power',ws:2566,st:{heal:24,sp:8}},opts:[
+  {id:13969,n:'Loomguard Armbraces',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:10,armor:157,int:7,mp5:3,heal:29,sta:6},src:S_('Kirtonos the Herald · Scholomance','Kirtonos the Herald · Scholomance'),req:['dun_scholo'],bis:['wfbA','wfbH']},
+  {id:18525,n:'Bracers of Prosperity',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:7,armor:77,int:10,spi:5,heal:22,sta:8},src:S_('King Gordok · Dire Maul','King Gordok · Dire Maul'),req:['dun_dmn']},
+  {id:250584,n:'Prefect\'s Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{sp:8,armor:231,int:8,heal:23,sta:6},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:18459,n:'Gallant\'s Wristguards',q:2,il:60,rl:55,ty:'armor',bind:'bop',st:{sp:7,armor:249,int:10,heal:22},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
+  {id:254061,n:'Nethergeld Cuffs',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{sp:7,armor:31,int:7,spi:5,heal:20,sta:7},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']}]},
+ {k:'hands',n:S_('Manos','Hands'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
+  {id:18409,n:'Mooncloth Gloves',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:11,armor:55,int:16,heal:33,sta:9},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:250554,n:'Prefect\'s Gloves',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:12,armor:361,int:11,heal:35,sta:9},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:20296,n:'Green Dragonscale Gauntlets',q:3,il:56,rl:51,ty:'armor',bind:'boe',set:'Green Dragon Mail',st:{sp:14,armor:208,heal:40,sta:5},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
+  {id:18527,n:'Harmonious Gauntlets',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:11,armor:231,int:10,spi:10,heal:33,sta:10},src:S_('King Gordok · Dire Maul','King Gordok · Dire Maul'),req:['dun_dmn']},
+  {id:12554,n:'Hands of the Exalted Herald',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{sp:10,armor:52,int:13,spi:12,heal:31},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
+ {k:'waist',n:S_('Cintura','Waist'),opts:[
+  {id:14553,n:'Sash of Mercy',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:18,armor:105,spi:12,heal:53,sta:14},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah'],bis:['wfbA','wfbH']},
+  {id:18702,n:'Belt of the Ordained',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{sp:11,armor:353,int:14,heal:33,sta:11},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18391,n:'Eyestalk Cord',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:10,armor:98,int:18,heal:31,sta:9},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']},
+  {id:19047,n:'Wisdom of the Timbermaw',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{sp:11,armor:46,int:14,spi:9,heal:31},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:18327,n:'Whipvine Cord',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{sp:10,armor:47,int:9,mp5:6,heal:29},src:S_('Alzzin the Wildshaper · Dire Maul','Alzzin the Wildshaper · Dire Maul'),req:['dun_dme']}]},
+ {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Arcanum of Focus',ws:2544,st:{sp:8,heal:8}},opts:[
+  {id:250600,n:'Martyr\'s Legplates',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:25,armor:608,int:14,spi:18,heal:73},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:12945,n:'Legplates of the Chromatic Defier',q:4,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:15,armor:349,int:16,spi:19,heal:44,sta:14},src:S_('Quest · Legplates of the Chromatic Defier · Western Plaguelands','Quest · Legplates of the Chromatic Defier · Western Plaguelands'),req:['q_legplates_of_the_chromat']},
+  {id:252486,n:'Ironfeather Leggings',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:38,armor:164,crit:1,int:18,heal:38},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
+  {id:18682,n:'Ghoul Skin Leggings',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:15,armor:150,int:8,spi:9,heal:44,sta:20},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:18386,n:'Padre\'s Trousers',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{sp:12,armor:76,int:20,mp5:7,heal:37},src:S_('Illyanna Ravenoak · Dire Maul','Illyanna Ravenoak · Dire Maul'),req:['dun_dmw']}]},
+ {k:'feet',n:S_('Pies','Feet'),ench:{n:'Mystic Rugged Armor Kit',ws:8492,st:{sp:6,heal:6,armor:40}},opts:[
+  {id:275621,n:'Broodwatcher\'s Treaders',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{sp:14,armor:236,heal:43,sta:10},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw'],bis:['wfbA','wfbH']},
+  {id:275609,n:'Swarmtender\'s Footpads',q:3,il:58,rl:53,ty:'armor',bind:'boe',st:{sp:14,armor:57,heal:43,sta:10},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:13954,n:'Verdant Footpads',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:12,armor:120,mp5:5,heal:38},src:S_('Stonespine · Stratholme','Stonespine · Stratholme'),req:['dun_strat']},
+  {id:254107,n:'Gilded Sandals',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:11,armor:54,int:9,heal:31,sta:13},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:18507,n:'Boots of the Full Moon',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{sp:9,armor:60,int:12,spi:11,heal:26,sta:12},src:S_('Captain Kromcrush · Dire Maul','Captain Kromcrush · Dire Maul'),req:['dun_dmn']}]},
+ {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
+  {id:16058,n:'Fordring\'s Seal',q:3,il:63,rl:52,ty:'finger',bind:'bop',st:{sp:12,int:6,heal:37,sta:5},src:S_('Quest · In Dreams · Western Plaguelands','Quest · In Dreams · Western Plaguelands'),req:['q_dreams'],bis:['wfbA','wfbH']},
+  {id:272407,n:'Blessed Band of Light',q:3,il:65,rl:60,ty:'finger',bind:'bop',st:{sp:10,spi:8,heal:31,sta:10},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:13178,n:'Rosewine Circle',q:3,il:60,rl:55,ty:'finger',bind:'bop',st:{sp:8,mp5:6,heal:24},src:S_('Urok Doomhowl · Blackrock Spire','Urok Doomhowl · Blackrock Spire'),req:['dun_lbrs']},
+  {id:18022,n:'Royal Seal of Alexis',q:3,il:62,rl:56,ty:'finger',bind:'bop',fac:'H',st:{sp:7,spi:8,heal:22,sta:10},src:S_('Quest · Ramstein · Stratholme','Quest · Ramstein · Stratholme'),req:['dun_strat']},
+  {id:286428,n:'Band of Bossman',q:3,il:45,rl:40,ty:'finger',bind:'bop',st:{sp:7,spi:5,heal:22,sta:6},src:S_('Bossman Toof · Krol\'dok Stronghold','Bossman Toof · Krol\'dok Stronghold'),req:['dun_kroldok']},
+  {id:18395,n:'Emerald Flame Ring',q:3,il:62,rl:57,ty:'finger',bind:'bop',fac:'A',st:{sp:5,int:12,spi:8,heal:15,sta:7},src:S_('Prince Tortheldrin · Dire Maul','Prince Tortheldrin · Dire Maul'),req:['dun_dmw']}]},
+ {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
+  {id:22334,n:'Band of Mending',q:3,il:62,rl:57,ty:'finger',bind:'bop',st:{sp:10,int:7,spi:6,heal:31,sta:7},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:272407,n:'Blessed Band of Light',q:3,il:65,rl:60,ty:'finger',bind:'bop',st:{sp:10,spi:8,heal:31,sta:10},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:13178,n:'Rosewine Circle',q:3,il:60,rl:55,ty:'finger',bind:'bop',st:{sp:8,mp5:6,heal:24},src:S_('Urok Doomhowl · Blackrock Spire','Urok Doomhowl · Blackrock Spire'),req:['dun_lbrs']},
+  {id:18022,n:'Royal Seal of Alexis',q:3,il:62,rl:56,ty:'finger',bind:'bop',fac:'H',st:{sp:7,spi:8,heal:22,sta:10},src:S_('Quest · Ramstein · Stratholme','Quest · Ramstein · Stratholme'),req:['dun_strat']},
+  {id:286428,n:'Band of Bossman',q:3,il:45,rl:40,ty:'finger',bind:'bop',st:{sp:7,spi:5,heal:22,sta:6},src:S_('Bossman Toof · Krol\'dok Stronghold','Bossman Toof · Krol\'dok Stronghold'),req:['dun_kroldok']},
+  {id:18395,n:'Emerald Flame Ring',q:3,il:62,rl:57,ty:'finger',bind:'bop',fac:'A',st:{sp:5,int:12,spi:8,heal:15,sta:7},src:S_('Prince Tortheldrin · Dire Maul','Prince Tortheldrin · Dire Maul'),req:['dun_dmw']}]},
+ {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
+  {id:18472,n:'Royal Seal of Eldre\'Thalas',q:3,il:62,rl:54,ty:'trinket',bind:'bop',st:{sp:7,heal:22},src:S_('Quest · The Light and How To Swing It · Dire Maul','Quest · The Light and How To Swing It · Dire Maul'),req:['q_codex_pal'],bis:['wfbA','wfbH']},
+  {id:20512,n:'Sanctified Orb',q:3,il:52,rl:50,ty:'trinket',bind:'bop',fac:'A',st:{sp:15,heal:15},pe:6.6,use:'Use: Restores 319 to 361 Mana. This effect is doubled in Wasteland and Haunted areas. (5 Min Cooldown)',src:S_('Quest · Forging the Mightstone · Wailing Caverns','Quest · Forging the Mightstone · Wailing Caverns'),req:['q_forging_the_mightstone']},
+  {id:11302,n:'Uther\'s Strength',q:3,il:52,rl:47,ty:'trinket',bind:'boe',st:{sp:6,heal:18},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
+  {id:11819,n:'Second Wind',q:3,il:59,rl:54,ty:'trinket',bind:'bop',st:{sp:5,heal:15},pe:1.2,use:'Use: Restores 63 Mana every 1 sec for 10 sec. This effect is doubled in Mountainous areas. (15 Min Cooldown)',src:S_('Golem Lord Argelmach · Blackrock Depths','Golem Lord Argelmach · Blackrock Depths'),req:['dun_brd']},
+  {id:12930,n:'Briarwood Reed',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{sp:15,heal:15},src:{es: "Jed Runewatcher · Blackrock Spire", en: "Jed Runewatcher · Blackrock Spire"},req:['dun_ubrs']},
+  {id:270225,n:'Jewel of the Guard Captain',q:2,il:51,rl:46,ty:'trinket',bind:'bop',fac:'H',st:{sp:8,crit:0.5,heal:8},src:{es: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands", en: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands"},req:['q_revantusk']}]},
+ {k:'trinket2',n:S_('Abalorio 2','Trinket 2'),opts:[
+  {id:272439,n:'Serenity Field',q:3,il:65,rl:60,ty:'trinket',bind:'bop',st:{sp:7,heal:21},pe:0.9,use:'Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)',src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
+  {id:20512,n:'Sanctified Orb',q:3,il:52,rl:50,ty:'trinket',bind:'bop',fac:'A',st:{sp:15,heal:15},pe:6.6,use:'Use: Restores 319 to 361 Mana. This effect is doubled in Wasteland and Haunted areas. (5 Min Cooldown)',src:S_('Quest · Forging the Mightstone · Wailing Caverns','Quest · Forging the Mightstone · Wailing Caverns'),req:['q_forging_the_mightstone']},
+  {id:272438,n:'Weakness Analyzer',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:1,st:{sp:18,heal:18},pe:0.6,use:'Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (6 Min Cooldown)',src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
+  {id:11302,n:'Uther\'s Strength',q:3,il:52,rl:47,ty:'trinket',bind:'boe',st:{sp:6,heal:18},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
+  {id:11819,n:'Second Wind',q:3,il:59,rl:54,ty:'trinket',bind:'bop',st:{sp:5,heal:15},pe:1.2,use:'Use: Restores 63 Mana every 1 sec for 10 sec. This effect is doubled in Mountainous areas. (15 Min Cooldown)',src:S_('Golem Lord Argelmach · Blackrock Depths','Golem Lord Argelmach · Blackrock Depths'),req:['dun_brd']},
+  {id:12930,n:'Briarwood Reed',q:3,il:60,rl:55,ty:'trinket',bind:'bop',fac:'H',st:{sp:15,heal:15},src:{es: "Jed Runewatcher · Blackrock Spire", en: "Jed Runewatcher · Blackrock Spire"},req:['dun_ubrs']}]},
+ {k:'mainhand',n:S_('Arma','Weapon'),ench:{n:'Enchant 2H Weapon - Mighty Healing Power',ws:8212,st:{heal:100,sp:34}},opts:[
+  {id:18717,n:'Hammer of the Grand Crusader',q:3,il:63,rl:58,ty:'two',bind:'bop',two:1,st:{sp:45,int:26,spi:17,heal:135,sta:10},dmg:{dps:40,spd:2.7},src:S_('Stratholme','Stratholme'),req:['dun_strat'],bis:['wfbA','wfbH']},
+  {id:22333,n:'Hammer of Divine Might',q:3,il:62,rl:57,ty:'two',bind:'bop',two:1,st:{sp:45,int:26,heal:135,sta:21},dmg:{dps:39.29,spd:2.1},src:S_('Kormok · Scholomance','Kormok · Scholomance'),req:['summon']},
+  {id:276069,n:'Gravetoll Gavel',q:3,il:59,rl:54,ty:'two',bind:'bop',two:1,st:{sp:42,int:21,spi:13,heal:127,sta:16},dmg:{dps:37.58,spd:3.3},src:S_('Marduk Blackpool · Scholomance','Marduk Blackpool · Scholomance'),req:['dun_scholo']},
+  {id:274430,n:'Rock Sentinel Slicer',q:3,il:44,rl:39,ty:'two',bind:'bop',two:1,st:{sp:31,int:12,heal:94},dmg:{dps:28.75,spd:2.8},src:S_('Obsidian Sentinel · Uldaman','Obsidian Sentinel · Uldaman'),req:['dun_ulda']},
+  {id:276397,n:'Hand of the Zealous',q:3,il:60,rl:55,ty:'two',bind:'bop',two:1,st:{sp:68,crit:1,int:16,heal:68,sta:22},dmg:{dps:38.24,spd:3.7},src:S_('Malor the Zealous · Stratholme','Malor the Zealous · Stratholme'),req:['dun_strat']}]},
+ {k:'ranged',n:S_('Libram','Libram'),opts:[
+  {id:272436,n:'Libram of Economy',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:23.1,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals'],bis:['wfbA','wfbH']},
+  {id:228175,n:'Libram of Holy Alacrity',q:3,il:60,rl:55,ty:'relic',bind:'boe',st:{},pe:18.8,src:S_('Crafteado (Enchanting) / Crafteado (Pix Xizzix)','Crafted (Enchanting) / Crafted (Pix Xizzix)'),req:['craft']},
+  {id:22400,n:'Libram of Truth',q:3,il:57,rl:52,ty:'relic',bind:'bop',st:{},pe:0.1,src:S_('Magmus · Blackrock Depths','Magmus · Blackrock Depths'),req:['dun_brd']},
+  {id:23203,n:'Libram of Fervor',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
+  {id:272434,n:'Sentinel\'s Libram',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']}]}
+];
+const SLOTS_PPROT = [
+ {k:'head',n:S_('Cabeza','Head'),ench:{n:'Arcanum of Protection',ws:2545,st:{dodge:1}},opts:[
+  {id:226989,n:'Soulforge Faceguard',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:13,armor:556,def:4,int:18,sta:33,heal:13},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12'],bis:['wfbA','wfbH']},
+  {id:12620,n:'Enchanted Thorium Helm',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{armor:526,def:9,sta:25,str:12},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft']},
+  {id:276071,n:'The Black Helm',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{armor:501,def:8,sta:25,str:13},src:S_('Marduk Blackpool · Scholomance','Marduk Blackpool · Scholomance'),req:['dun_scholo']},
+  {id:250597,n:'Enriched Thorium Helm',q:3,il:63,rl:58,ty:'armor',bind:'boe',st:{sp:23,armor:534,def:8,sta:21,heal:23},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:12952,n:'Gyth\'s Skull',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:509,def:9,sta:20},src:{es: "Gyth · UBRS", en: "Gyth · UBRS"},req:['dun_ubrs']}]},
+ {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Deflection',ws:925,st:{def:5}},opts:[
+  {id:13177,n:'Talisman of Evasion',q:3,il:60,rl:55,ty:'neck',bind:'bop',st:{agi:8,def:6,dodge:1},src:S_('War Master Voone · Blackrock Spire','War Master Voone · Blackrock Spire'),req:['dun_lbrs'],bis:['wfbA','wfbH']},
+  {id:13091,n:'Medallion of Grand Marshal Morris',q:3,il:57,rl:52,ty:'neck',bind:'boe',st:{def:10,sta:7},src:{es: "World drop BoE (subasta)", en: "BoE world drop (AH)"},req:['ah']},
+  {id:18381,n:'Evil Eye Pendant',q:3,il:62,rl:57,ty:'neck',bind:'bop',st:{agi:15,def:7},src:{es: "Immol'thar · DM West", en: "Immol'thar · DM West"},req:['dun_dmw']},
+  {id:287024,n:'Mark of Captivity',q:3,il:52,rl:47,ty:'neck',bind:'bop',st:{ap:15,def:5,sta:11},src:S_('Alcaz Prison','Alcaz Prison'),req:['dun_new']},
+  {id:275736,n:'Horn of Ve\'han',q:3,il:61,rl:54,ty:'neck',bind:'bop',st:{def:5,hit:1.3,sta:10},src:{es: "Quest · Work Well Done (Mount Hyjal)", en: "Quest · Work Well Done (Mount Hyjal)"},req:['q_hyjal']}]},
+ {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
+  {id:14552,n:'Stockade Pauldrons',q:4,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:12,armor:472,def:10,sta:20,heal:12},src:{es: "World drop BoE (subasta)", en: "BoE world drop (AH)"},req:['ah'],bis:['wfbA','wfbH']},
+  {id:250578,n:'Warder\'s Pauldrons',q:3,il:47,rl:42,ty:'armor',bind:'boe',st:{sp:9,armor:375,def:10,sta:13,heal:9},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:250577,n:'Sentinel\'s Pauldrons',q:3,il:47,rl:42,ty:'armor',bind:'bop',st:{armor:375,def:10,sta:13,str:8},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['bs'],verify:true},
+  {id:18384,n:'Bile-etched Spaulders',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{armor:485,def:7,int:9,sta:10,str:17},src:S_('Immol\'thar · Dire Maul','Immol\'thar · Dire Maul'),req:['dun_dmw']},
+  {id:18493,n:'Bulky Iron Spaulders',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:470,def:7,spi:5,sta:12,str:15},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']}]},
+ {k:'back',n:S_('Capa','Back'),ench:{n:'Enchant Cloak - Superior Defense',ws:1889,st:{armor:70}},opts:[
+  {id:18495,n:'Redoubt Cloak',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:45,def:7,sta:15},src:{es: "Mizzle the Crafty · DM North (tributo)", en: "Mizzle the Crafty · DM North (tribute)"},req:['dun_dmn'],bis:['wfbA','wfbH']},
+  {id:18413,n:'Cloak of Warding',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{armor:214,def:5},src:S_('Crafteado (Tailoring)','Crafted (Tailoring)'),req:['craft']},
+  {id:284197,n:'Hide of Mongress',q:2,il:52,rl:47,ty:'armor',bind:'bop',st:{armor:34,def:5,sta:8},src:S_('Mongress · Felwood','Mongress · Felwood'),req:['rare_world']},
+  {id:12967,n:'Bloodmoon Cloak',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:45,def:3,sta:17},src:S_('The Beast · Blackrock Spire','The Beast · Blackrock Spire'),req:['dun_ubrs']},
+  {id:281746,n:'Kurmokk\'s Pelt',q:2,il:42,rl:37,ty:'armor',bind:'bop',st:{armor:28,def:4,str:7},src:S_('Kurmokk · Stranglethorn Vale','Kurmokk · Stranglethorn Vale'),req:['rare_world']}]},
+ {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Major Stamina',ws:1892,st:{sta:10}},opts:[
+  {id:14624,n:'Deathbone Chestplate',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:637,def:17,int:11,sta:16},src:{es: "Scholomance", en: "Scholomance"},req:['dun_scholo'],bis:['wfbA','wfbH']},
+  {id:275005,n:'Krol\'dok Warplate Chest',q:3,il:46,rl:41,ty:'armor',bind:'bop',set:'Krol\'dok Battlegear',st:{armor:490,def:13,sta:10,str:10},src:S_('Nar\'gurk · Krol\'dok Stronghold','Nar\'gurk · Krol\'dok Stronghold'),req:['dun_kroldok']},
+  {id:15413,n:'Ornate Adamantium Breastplate',q:3,il:63,rl:52,ty:'armor',bind:'bop',st:{armor:807,def:10,sta:22,str:9},src:{es: "Quest · In Dreams", en: "Quest · In Dreams"},req:['q_dreams']},
+  {id:18503,n:'Kromcrush\'s Chestplate',q:3,il:62,rl:57,ty:'armor',bind:'bop',st:{armor:777,def:10,sta:16,str:16},src:S_('Captain Kromcrush · Dire Maul','Captain Kromcrush · Dire Maul'),req:['dun_dmn']},
+  {id:12618,n:'Enchanted Thorium Breastplate',q:3,il:63,rl:58,ty:'armor',bind:'boe',st:{armor:657,def:9,sta:26,str:12},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft']}]},
+ {k:'wrist',n:S_('Muñecas','Wrists'),ench:{n:'Enchant Bracer - Superior Deflection',ws:8214,st:{def:9}},opts:[
+  {id:250583,n:'Warder\'s Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'boe',st:{sp:7,armor:231,def:8,sta:11,heal:7},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:250582,n:'Sentinel\'s Wristguards',q:3,il:50,rl:45,ty:'armor',bind:'bop',st:{armor:231,def:8,sta:11,str:6},src:{es: "Crafteado · planos 90 Merchant's Favor", en: "Crafted · plans 90 Merchant's Favor"},req:['bs']},
+  {id:287023,n:'Iron-Wrought Cuffs',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{armor:244,def:8,spi:7,sta:8},src:{es: "Alcaz Prison", en: "Alcaz Prison"},req:['dun_new']},
+  {id:18351,n:'Magically Sealed Bracers',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{armor:359,def:5},src:S_('Magister Kalendris · Dire Maul','Magister Kalendris · Dire Maul'),req:['dun_dmw']},
+  {id:12550,n:'Runed Golem Shackles',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{armor:244,def:5,str:14},src:S_('Blackrock Depths','Blackrock Depths'),req:['dun_brd']}]},
+ {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Greater Agility',ws:8206,st:{agi:10}},opts:[
+  {id:250553,n:'Warder\'s Gloves',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:11,armor:361,def:11,sta:16,heal:11},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft'],bis:['wfbA','wfbH']},
+  {id:250552,n:'Sentinel\'s Gloves',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{armor:361,def:11,sta:16,str:9},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['bs'],verify:true},
+  {id:14622,n:'Deathbone Gauntlets',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:398,def:10,int:11,sta:14},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:13072,n:'Stonegrip Gauntlets',q:3,il:60,rl:55,ty:'armor',bind:'boe',st:{armor:392,def:10,sta:14,str:9},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
+  {id:18383,n:'Force Imbued Gauntlets',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{armor:478,def:7,sta:14},src:S_('Illyanna Ravenoak · Dire Maul','Illyanna Ravenoak · Dire Maul'),req:['dun_dmw']}]},
+ {k:'waist',n:S_('Cintura','Waist'),opts:[
+  {id:14620,n:'Deathbone Girdle',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:358,def:9,int:11,sta:15},src:{es: "Scholomance", en: "Scholomance"},req:['dun_scholo'],bis:['wfbA','wfbH']},
+  {id:250573,n:'Warder\'s Waistguard',q:3,il:55,rl:50,ty:'armor',bind:'boe',st:{sp:15,armor:324,def:10,sta:14,heal:15},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:250572,n:'Sentinel\'s Waistguard',q:3,il:55,rl:50,ty:'armor',bind:'bop',st:{armor:324,def:10,sta:14,str:13},src:{es: "Crafteado BoP · 90 Merchant's Favor", en: "Crafted BoP · 90 Merchant's Favor"},req:['bs']},
+  {id:16736,n:'Belt of Valor',q:3,il:58,rl:53,ty:'armor',bind:'bop',set:'Battlegear of Valor',st:{agi:7,armor:341,def:6,spi:4,sta:12,str:14},src:S_('Stratholme','Stratholme'),req:['dun_strat']},
+  {id:12115,n:'Stalwart Clutch',q:2,il:56,rl:48,ty:'armor',bind:'bop',st:{armor:300,def:6,spi:9,sta:9},src:S_('Quest · Disharmony of Fire · Blackrock Depths / Quest · Incendius! · Blackrock Depths','Quest · Disharmony of Fire · Blackrock Depths / Quest · Incendius! · Blackrock Depths'),req:['dun_brd']}]},
+ {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Arcanum of Protection',ws:2545,st:{dodge:1}},opts:[
+  {id:226988,n:'Soulforge Legguards',q:3,il:66,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:16,armor:601,bv:14,def:9,int:16,sta:24,heal:16},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH'],verify:true},
+  {id:22328,n:'Legplates of Vigilance',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:575,def:15,hit:1,sta:22},src:{es: "Sothos & Jarien (summon) · Stratholme", en: "Sothos & Jarien (summon) · Stratholme"},req:['summon']},
+  {id:14623,n:'Deathbone Legguards',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:557,def:13,int:14,sta:20},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:250596,n:'Enriched Thorium Leggings',q:3,il:63,rl:58,ty:'armor',bind:'boe',st:{sp:14,armor:575,def:9,sta:26,heal:14},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:11927,n:'Legplates of the Eternal Guardian',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{armor:682,blk:2,def:15},src:{es: "Blackrock Depths", en: "Blackrock Depths"},req:['dun_brd']}]},
+ {k:'feet',n:S_('Pies','Feet'),ench:{n:'Enchant Boots - Greater Stamina',ws:929,st:{sta:7}},opts:[
+  {id:226991,n:'Soulforge Sabatons',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:8,armor:470,def:3,int:12,sta:26,heal:8},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
+  {id:14621,n:'Deathbone Sabatons',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Deathbone Guardian',st:{armor:438,def:10,int:14,sta:11},src:S_('Scholomance','Scholomance'),req:['dun_scholo']},
+  {id:250563,n:'Warder\'s Sabatons',q:3,il:52,rl:47,ty:'armor',bind:'boe',st:{sp:14,armor:376,def:9,sta:13,heal:14},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:250562,n:'Sentinel\'s Sabatons',q:3,il:52,rl:47,ty:'armor',bind:'bop',st:{armor:376,def:9,sta:13,str:12},src:{es: "Crafteado · Merchant's Favor", en: "Crafted · Merchant's Favor"},req:['bs']},
+  {id:250548,n:'Warder\'s Boots',q:3,il:45,rl:40,ty:'armor',bind:'boe',st:{sp:9,armor:330,def:9,sta:13,heal:9},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']}]},
+ {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
+  {id:22331,n:'Band of the Steadfast Hero',q:3,il:62,rl:57,ty:'finger',bind:'bop',st:{def:7,sta:12,str:7},src:{es: "Kormok (summon) · Scholomance", en: "Kormok (summon) · Scholomance"},req:['summon','key_scholo'],bis:['wfbA','wfbH']},
+  {id:18315,n:'Ring of Demonic Potency',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:7,hp5:12,sta:10},src:{es: "Alzzin the Wildshaper · DM East", en: "Alzzin the Wildshaper · DM East"},req:['key_dm']},
+  {id:11669,n:'Naglering',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:5,sta:10,armor:60},fx:['nag'],src:{es: "Golem Lord Argelmach · BRD", en: "Golem Lord Argelmach · BRD"},req:['dun_brd']},
+  {id:284041,n:'Ironback Signet',q:2,il:53,rl:48,ty:'finger',bind:'bop',st:{def:4,sta:10},src:S_('Ironback · The Hinterlands','Ironback · The Hinterlands'),req:['rare_world']},
+  {id:276396,n:'Ezra\'s Seal of Authenticity',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:3,dodge:0.5,sta:12,str:9},src:S_('Ezra Grimm · Stratholme','Ezra Grimm · Stratholme'),req:['dun_strat']}]},
+ {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
+  {id:272409,n:'Ring of Awareness',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{def:9,sta:10,str:8},src:{es: "Pix Xizzix · 75 Reals", en: "Pix Xizzix · 75 Reals"},req:['reals'],bis:['wfbA','wfbH']},
+  {id:18315,n:'Ring of Demonic Potency',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:7,hp5:12,sta:10},src:{es: "Alzzin the Wildshaper · DM East", en: "Alzzin the Wildshaper · DM East"},req:['key_dm']},
+  {id:11669,n:'Naglering',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:5,sta:10,armor:60},fx:['nag'],src:{es: "Golem Lord Argelmach · BRD", en: "Golem Lord Argelmach · BRD"},req:['dun_brd']},
+  {id:284041,n:'Ironback Signet',q:2,il:53,rl:48,ty:'finger',bind:'bop',st:{def:4,sta:10},src:S_('Ironback · The Hinterlands','Ironback · The Hinterlands'),req:['rare_world']},
+  {id:276396,n:'Ezra\'s Seal of Authenticity',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{def:3,dodge:0.5,sta:12,str:9},src:S_('Ezra Grimm · Stratholme','Ezra Grimm · Stratholme'),req:['dun_strat']}]},
+ {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
+  {id:15873,n:'Ragged John\'s Neverending Cup',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{},pe:35.6,fx:['cup'],src:{es: "Quest · Mother's Milk (Ragged John · Burning Steppes, LBRS)", en: "Quest · Mother's Milk (Ragged John · Burning Steppes, LBRS)"},req:['dun_lbrs'],bis:['wfbA','wfbH']},
+  {id:18370,n:'Vigilance Charm',q:3,il:62,rl:57,ty:'trinket',bind:'bop',st:{str:10},pe:19,fx:['vig'],src:{es: "Immol'thar · DM West", en: "Immol'thar · DM West"},req:['dun_dmw']},
+  {id:19024,n:'Arena Grand Master',q:3,il:55,rl:50,ty:'trinket',bind:'bop',st:{dodge:1},pe:10.2,use:'Use: Absorbs 810 to 1350 damage. Lasts 20 sec. (9 Min Cooldown)',src:S_('Quest · Arena Grandmaster','Quest · Arena Grandmaster'),req:['q_arena_grandmaster']},
+  {id:17774,n:'Mark of the Chosen',q:2,il:48,rl:39,ty:'trinket',bind:'bop',st:{},pe:14.4,src:S_('Quest · The Pariah\'s Instructions · Maraudon','Quest · The Pariah\'s Instructions · Maraudon'),req:['dun_mara']},
+  {id:13966,n:'Mark of Tyranny',q:3,il:63,rl:55,ty:'trinket',bind:'bop',st:{dodge:1},pe:5.2,use:'Use: Increases maximum health by 620 for 15 sec. This effect is doubled in Strongholds and Cities. (5 Min Cooldown)',src:S_('Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire','Quest · For The Horde! · Blackrock Spire / Quest · General Drakkisath\'s Demise · Blackrock Spire'),req:['dun_ubrs']}]},
+ {k:'trinket2',n:S_('Abalorio 2','Trinket 2'),opts:[
+  {id:272440,n:'Defender\'s Grip Stabilizer',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:2,st:{def:13},pe:3.5,fx:['dgs'],src:{es: "Pix Xizzix · 125 Reals", en: "Pix Xizzix · 125 Reals"},req:['reals'],bis:['wfbA','wfbH']},
+  {id:14557,n:'The Lion Horn of Stormwind',q:4,il:63,rl:58,ty:'trinket',bind:'bop',st:{def:8},src:S_('Blackrock Spire','Blackrock Spire'),req:['dun_lbrs']},
+  {id:276743,n:'Fingerbreaker Stamp',q:3,il:53,rl:48,ty:'trinket',bind:'bop',st:{def:6},fx:['fin'],src:{es: "The Questioner · Alcaz Prison", en: "The Questioner · Alcaz Prison"},req:['dun_new']},
+  {id:11810,n:'Force of Will',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{def:4},pe:6,src:S_('General Angerforge · Blackrock Depths','General Angerforge · Blackrock Depths'),req:['dun_brd']},
+  {id:10779,n:'Demon\'s Blood',q:2,il:60,rl:45,ty:'trinket',bind:'bop',st:{def:4,hp5:11},src:S_('Quest · You Are Rakh\'likh, Demon · Blasted Lands','Quest · You Are Rakh\'likh, Demon · Blasted Lands'),req:['q_you_are_rakh_likh_demon']}]},
+ {k:'mainhand',n:S_('Arma','Weapon'),ench:{n:'Enchant Weapon - Agility',ws:2564,st:{agi:15}},opts:[
+  {id:22383,n:'Sageblade',q:4,il:64,rl:59,ty:'weapon',bind:'boe',st:{sp:94,hit:1,int:6,heal:94,sta:14},dmg:{dps:31.11,spd:1.8},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft'],bis:['wfbA','wfbH']},
+  {id:18347,n:'Well Balanced Axe',q:3,il:61,rl:56,ty:'weapon',bind:'bop',st:{agi:11,sta:9},dmg:{dps:40,spd:1.9},src:S_('Illyanna Ravenoak · Dire Maul','Illyanna Ravenoak · Dire Maul'),req:['dun_dmw']},
+  {id:281587,n:'Greatflank Flayer',q:3,il:60,rl:54,ty:'weapon',bind:'bop',fac:'H',st:{def:3,sta:11,str:5},dmg:{dps:39.35,spd:2.3},src:{es: "Quest · Head Scratcher (Horda)", en: "Quest · Head Scratcher (Horde)"},req:['q_head']},
+  {id:18044,n:'Hurley\'s Tankard',q:3,il:57,rl:52,ty:'weapon',bind:'bop',st:{agi:5,spi:3,sta:12},dmg:{dps:37.59,spd:2.7},src:S_('Hurley Blackbreath · Blackrock Depths','Hurley Blackbreath · Blackrock Depths'),req:['dun_brd']},
+  {id:13014,n:'Axe of Rin\'ji',q:3,il:53,rl:48,ty:'weapon',bind:'boe',st:{agi:5,sta:11},dmg:{dps:35,spd:1.9},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']},
+  {id:280022,n:'Scaleguard Scimitar',q:3,il:63,rl:58,ty:'weapon',bind:'bop',fac:'A',st:{ap:14,bv:12,sta:8},dmg:{dps:41.36,spd:2.2},src:{es: "Direhorn Matriarch · The Shaper's Terrace", en: "Direhorn Matriarch · The Shaper's Terrace"},req:['dun_shaper']}]},
+ {k:'offhand',n:S_('Escudo','Shield'),ench:{n:'Enchant Shield - Lesser Block',ws:863,st:{blk:2}},opts:[
+  {id:12602,n:'Draconian Deflector',q:3,il:63,rl:58,ty:'shield',bind:'bop',st:{armor:2153,bv:40,def:10,sta:7},src:{es: "General Drakkisath · UBRS", en: "General Drakkisath · UBRS"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
+  {id:281637,n:'Antique Bulwark',q:3,il:58,rl:50,ty:'shield',bind:'bop',st:{armor:1994,bv:36,def:8,sta:13},src:S_('Quest · Greater Friend of the Library','Quest · Greater Friend of the Library'),req:['q_greater_friend_of_the_li']},
+  {id:14002,n:'Darrowshire Strongguard',q:3,il:63,rl:57,ty:'shield',bind:'bop',st:{armor:2153,bv:40,def:5,sta:8},src:{es: "Quest · The Lich, Ras Frostwhisper (Scholomance)", en: "Quest · The Lich, Ras Frostwhisper (Scholomance)"},req:['dun_scholo']},
+  {id:10835,n:'Crest of Supremacy',q:3,il:56,rl:51,ty:'shield',bind:'bop',st:{agi:6,armor:1930,bv:35,def:5,int:7,sta:7,str:6},src:S_('Shade of Eranikus · The Temple of Atal\'Hakkar','Shade of Eranikus · The Temple of Atal\'Hakkar'),req:['dun_st']},
+  {id:275864,n:'Putridus Wall',q:3,il:50,rl:45,ty:'shield',bind:'bop',st:{armor:1739,bv:29,def:5,sta:10},src:S_('Lord Vyletongue · Maraudon','Lord Vyletongue · Maraudon'),req:['dun_mara']}]},
+ {k:'ranged',n:S_('Libram','Libram'),opts:[
+  {id:23203,n:'Libram of Fervor',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah'],bis:['wfbA','wfbH']},
+  {id:272434,n:'Sentinel\'s Libram',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:272435,n:'Libram of Law',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:272436,n:'Libram of Economy',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:22401,n:'Libram of Hope',q:3,il:62,rl:57,ty:'relic',bind:'bop',st:{},src:S_('Isalien · Dire Maul','Isalien · Dire Maul'),req:['dun_dme']}]}
+];
+const SLOTS_RET = [
+ {k:'head',n:S_('Cabeza','Head'),ench:{n:'Lesser Arcanum of Voracity',ws:1506,st:{str:8}},opts:[
+  {id:12640,n:'Lionheart Helm',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{armor:565,crit:2,hit:2,str:18},src:{es: "Crafteado (Blacksmithing)", en: "Crafted (Blacksmithing)"},req:['craft'],bis:['wfbA','wfbH']},
+  {id:250599,n:'Stalwart Helm',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:38,armor:565,hit:2,str:12,heal:38},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:13404,n:'Mask of the Unforgiven',q:3,il:57,rl:52,ty:'armor',bind:'bop',st:{armor:132,crit:1,def:6,hit:2,sta:13},src:{es: "The Unforgiven · Stratholme", en: "The Unforgiven · Stratholme"},req:['dun_strat']},
+  {id:252605,n:'Black Dragonscale Helm',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:21,armor:319,crit:1,int:38},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
+  {id:252604,n:'Blue Dragonscale Helm',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:25,armor:319,hit:1,int:18,heal:25},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
+ {k:'neck',n:S_('Cuello','Neck'),ench:{n:'Enchant Necklace - Spell Power',ws:8218,st:{heal:6,sp:6}},opts:[
+  {id:15411,n:'Mark of Fordring',q:3,il:63,rl:52,ty:'neck',bind:'bop',st:{ap:26,crit:1},src:{es: "Quest · In Dreams (Tirion Fordring)", en: "Quest · In Dreams (Tirion Fordring)"},req:['q_dreams'],bis:['wfbA','wfbH']},
+  {id:19491,n:'Amulet of the Darkmoon',q:4,il:65,rl:60,ty:'neck',bind:'bop',st:{agi:19,sta:10,str:10},src:{es: "Feria de la Luna Negra · 1200 tickets", en: "Darkmoon Faire · 1200 tickets"},req:['dmf']},
+  {id:14558,n:'Lady Maye\'s Pendant',q:4,il:64,rl:59,ty:'neck',bind:'bop',st:{sp:11,int:19,sta:10,heal:11},src:S_('General Drakkisath · Blackrock Spire','General Drakkisath · Blackrock Spire'),req:['dun_ubrs']},
+  {id:18317,n:'Tempest Talisman',q:3,il:58,rl:53,ty:'neck',bind:'bop',st:{sp:2,crit:1,int:6,spi:6,heal:7},src:S_('Hydrospawn · Dire Maul','Hydrospawn · Dire Maul'),req:['dun_dme']},
+  {id:12929,n:'Emberfury Talisman',q:3,il:61,rl:56,ty:'neck',bind:'bop',st:{sp:6,crit:1,sta:8,heal:6},src:{es: "Pyroguard Emberseer · Blackrock Spire", en: "Pyroguard Emberseer · Blackrock Spire"},req:['dun_ubrs']}]},
+ {k:'shoulder',n:S_('Hombros','Shoulders'),opts:[
+  {id:226969,n:'Soulforge Spaulders',q:3,il:65,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:8,armor:507,exp:1,int:11,sta:11,str:10,heal:8},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
+  {id:19050,n:'Mantle of the Timbermaw',q:3,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:17,armor:65,crit:1,int:13,heal:17},src:{es: "Crafteado (Tailoring)", en: "Crafted (Tailoring)"},req:['craft']},
+  {id:226987,n:'Soulforge Pauldrons',q:3,il:65,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:9,armor:507,blk:1,def:5,int:12,sta:18,heal:9},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']},
+  {id:226979,n:'Soulforge Epaulets',q:3,il:65,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:7,armor:507,int:13,spi:12,heal:22,sta:12},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']},
+  {id:18720,n:'Shroud of the Nathrezim',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{sp:7,armor:67,crit:1,int:16,spi:8,heal:7},src:{es: "Stratholme", en: "Stratholme"},req:['dun_strat']}]},
+ {k:'back',n:S_('Capa','Back'),ench:{n:'Enchant Cloak - Agility',ws:7667,st:{agi:5}},opts:[
+  {id:272411,n:'Arcanoweave Cloak',q:3,il:65,rl:60,ty:'armor',bind:'bop',uniq:1,st:{sp:16,armor:46,hit:1,int:8,heal:16},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals'],bis:['wfbA','wfbH']},
+  {id:272414,n:'Howler\'s Furs',q:3,il:65,rl:60,ty:'armor',bind:'bop',st:{armor:46,ap:28,hit:1,sta:8},src:{es: "Pix Xizzix · Reals", en: "Pix Xizzix · Reals"},req:['reals']},
+  {id:272415,n:'Stalwart Cloak',q:3,il:65,rl:60,ty:'armor',bind:'bop',st:{armor:126,hit:1,sta:14},src:{es: "Pix Xizzix · 75 Reals", en: "Pix Xizzix · 75 Reals"},req:['reals']},
+  {id:18496,n:'Heliotrope Cloak',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:43,crit:1,int:10},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
+  {id:284866,n:'Windserpent Scaled Cloak',q:2,il:51,rl:46,ty:'armor',bind:'bop',st:{agi:10,armor:33,hit:0.5},src:S_('Arash-ethis · Feralas','Arash-ethis · Feralas'),req:['rare_world']}]},
+ {k:'chest',n:S_('Pecho','Chest'),ench:{n:'Enchant Chest - Greater Stats',ws:1891,st:{str:4,agi:4,sta:4,int:4,spi:4}},opts:[
+  {id:226973,n:'Soulforge Breastplate',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:18,armor:684,crit:1,int:17,sta:17,str:16,heal:18},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12'],bis:['wfbA','wfbH']},
+  {id:226992,n:'Soulforge Chestguards',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:14,armor:684,def:5,exp:1.2,int:18,sta:29,heal:14},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t12']},
+  {id:252484,n:'Timbermaw Tunic',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:18,armor:187,crit:1,str:33},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']},
+  {id:11726,n:'Savage Gladiator Chain',q:4,il:57,rl:52,ty:'armor',bind:'bop',set:'The Gladiator',st:{agi:14,armor:369,crit:1.5,sta:18,str:16},src:{es: "Gorosh the Dervish · BRD", en: "Gorosh the Dervish · BRD"},req:['dun_brd']},
+  {id:252483,n:'Dawn Armor',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{agi:37,armor:187,crit:1,hit:1},src:{es: "Crafteado (Leatherworking)", en: "Crafted (Leatherworking)"},req:['lw']}]},
+ {k:'wrist',n:S_('Muñecas','Wrists'),ench:{n:'Enchant Bracer - Greater Spellpower',ws:7665,st:{sp:16,heal:16}},opts:[
+  {id:226970,n:'Soulforge Bracers',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:9,armor:296,int:9,sta:10,str:9,heal:9},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1'],bis:['wfbA','wfbH']},
+  {id:226977,n:'Soulforge Bindings',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:6,armor:296,int:9,spi:11,heal:18,sta:8},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1']},
+  {id:226985,n:'Soulforge Wristguards',q:3,il:65,rl:58,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:6,armor:296,def:3,int:8,sta:16,heal:6},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t1']},
+  {id:13400,n:'Vambraces of the Sadist',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:274,crit:1,sta:8,str:7},src:{es: "Timmy the Cruel · Stratholme", en: "Timmy the Cruel · Stratholme"},req:['dun_strat']},
+  {id:20481,n:'Spitfire Bracers',q:3,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:8,agi:9,armor:160,int:9,spi:9,heal:8},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']}]},
+ {k:'hands',n:S_('Manos','Hands'),ench:{n:'Enchant Gloves - Holy Power',ws:7646,st:{hop:20}},opts:[
+  {id:226975,n:'Soulforge Gauntlets',q:4,il:55,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:9,armor:393,crit:1,int:10,sta:10,str:9,heal:9},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3'],bis:['wfbA','wfbH']},
+  {id:280028,n:'Heartflame Gauntlets',q:3,il:63,rl:58,ty:'armor',bind:'bop',st:{armor:410,crit:1,hop:18,int:14},src:S_('The Shaper\'s Terrace','The Shaper\'s Terrace'),req:['dun_shaper']},
+  {id:226990,n:'Soulforge Handguards',q:4,il:55,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:12,armor:393,def:5,int:11,parry:0.8,sta:15,heal:12},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']},
+  {id:226982,n:'Soulforge Fists',q:4,il:55,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:8,armor:393,int:11,spi:18,heal:24,sta:10},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']},
+  {id:14615,n:'Bloodmail Gauntlets',q:3,il:61,rl:56,ty:'armor',bind:'bop',set:'Bloodmail Regalia',st:{armor:225,crit:1,int:10,sta:10,str:11},src:S_('Scholomance','Scholomance'),req:['dun_scholo']}]},
+ {k:'waist',n:S_('Cintura','Waist'),opts:[
+  {id:226971,n:'Soulforge Belt',q:3,il:65,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:8,armor:380,hit:1,int:11,sta:11,str:10,heal:8},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3'],bis:['wfbA','wfbH']},
+  {id:18405,n:'Belt of the Archmage',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{sp:20,armor:54,crit:1,int:16,sta:10,heal:20},src:{es: "Crafteado (Tailoring)", en: "Crafted (Tailoring)"},req:['craft']},
+  {id:11662,n:'Ban\'thok Sash',q:3,il:54,rl:49,ty:'armor',bind:'bop',st:{sp:12,armor:43,hit:1,int:10,sta:10,heal:12},src:{es: "Ok'thor the Breaker · Blackrock Depths", en: "Ok'thor the Breaker · Blackrock Depths"},req:['dun_brd']},
+  {id:226978,n:'Soulforge Cord',q:3,il:65,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:6,armor:380,crit:0.5,int:13,spi:12,heal:18,sta:12},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t3']},
+  {id:22232,n:'Marksman\'s Girdle',q:3,il:61,rl:56,ty:'armor',bind:'bop',st:{agi:21,armor:202,hit:1,mp5:2},src:{es: "Urok Doomhowl · UBRS", en: "Urok Doomhowl · UBRS"},req:['dun_ubrs']}]},
+ {k:'legs',n:S_('Piernas','Legs'),ench:{n:'Lesser Arcanum of Voracity',ws:1506,st:{str:8}},opts:[
+  {id:252606,n:'Pristine Scorpid Leggings',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:38,armor:344,crit:1,str:18,heal:38},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw'],bis:['wfbA','wfbH']},
+  {id:252486,n:'Ironfeather Leggings',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:38,armor:164,crit:1,int:18,heal:38},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
+  {id:252603,n:'Red Dragonscale Leggings',q:4,il:61,rl:56,ty:'armor',bind:'boe',st:{sp:20,armor:344,int:32,heal:20},src:S_('Crafteado (Leatherworking)','Crafted (Leatherworking)'),req:['lw']},
+  {id:13498,n:'Handcrafted Mastersmith Leggings',q:3,il:60,rl:55,ty:'armor',bind:'bop',st:{armor:548,exp:1,sta:12,str:25},src:{es: "Goraluk Anvilcrack · UBRS", en: "Goraluk Anvilcrack · UBRS"},req:['dun_ubrs']},
+  {id:14554,n:'Cloudkeeper Legplates',q:4,il:62,rl:57,ty:'armor',bind:'boe',st:{agi:20,armor:617,sta:20,str:20},pe:16.7,use:'Use: Increases Attack Power by 100 for 30 sec. (15 Min Cooldown)',src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah']}]},
+ {k:'feet',n:S_('Pies','Feet'),ench:{n:'Enchant Boots - Greater Agility',ws:1887,st:{agi:7}},opts:[
+  {id:226974,n:'Soulforge Warboots',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:13,armor:470,int:12,mp5:4,sta:13,str:12,heal:13},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7'],bis:['wfbA','wfbH']},
+  {id:226991,n:'Soulforge Sabatons',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:8,armor:470,def:3,int:12,sta:26,heal:8},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']},
+  {id:226983,n:'Soulforge Treads',q:4,il:60,ty:'armor',bind:'bop',set:'Soulforge Armor',st:{sp:7,armor:470,int:13,mp5:2,spi:20,heal:20,sta:11},src:S_('Cadena T0.5 (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)','T0.5 chain (Soulforge Armor) · Deliana (Ironforge) / Mokvar (Orgrimmar)'),req:['t7']},
+  {id:287033,n:'Furbolg Berserker\'s Boots',q:3,il:58,rl:53,ty:'armor',bind:'bop',st:{armor:417,exp:1,spi:9,str:18},src:{es: "Blackmaw Devotee · Blackmaw Hold", en: "Blackmaw Devotee · Blackmaw Hold"},req:['dun_blackmaw']},
+  {id:18692,n:'Death Knight Sabatons',q:3,il:59,rl:54,ty:'armor',bind:'bop',st:{sp:11,armor:424,int:11,sta:11,str:11,heal:11},src:S_('Marduk Blackpool · Scholomance','Marduk Blackpool · Scholomance'),req:['dun_scholo']}]},
+ {k:'finger1',n:S_('Anillo 1','Ring 1'),opts:[
+  {id:22433,n:'Don Mauricio\'s Band of Domination',q:3,il:63,rl:58,ty:'finger',bind:'bop',st:{sp:11,crit:1,sta:10,heal:11},src:{es: "Darkmaster Gandling · Scholomance", en: "Darkmaster Gandling · Scholomance"},req:['dun_scholo'],bis:['wfbA','wfbH']},
+  {id:12548,n:'Magni\'s Will',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{crit:1,sta:8,str:7},src:{es: "Quest · The Princess's Surprise (BRD)", en: "Quest · The Princess's Surprise (BRD)"},req:['dun_brd']},
+  {id:275738,n:'Jereman\'s Bauble',q:3,il:61,rl:54,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:7,heal:15},src:{es: "Quest · Return to Jereman · Mount Hyjal", en: "Quest · Return to Jereman · Mount Hyjal"},req:['q_jereman']},
+  {id:276073,n:'Band of the Damned',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{sp:15,int:11,spi:6,heal:15},src:S_('Vectus · Scholomance','Vectus · Scholomance'),req:['dun_scholo']},
+  {id:12543,n:'Songstone of Ironforge',q:3,il:60,rl:50,ty:'finger',bind:'bop',fac:'A',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess's Surprise · Blackrock Depths", en: "Quest · The Princess's Surprise · Blackrock Depths"},req:['dun_brd']},
+  {id:12545,n:'Eye of Orgrimmar',q:3,il:60,rl:48,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,pen:2,heal:18},src:{es: "Quest · The Princess Saved? · Blackrock Depths", en: "Quest · The Princess Saved? · Blackrock Depths"},req:['dun_brd']},
+  {id:13001,n:'Maiden\'s Circle',q:3,il:61,rl:55,ty:'finger',bind:'bop',fac:'H',st:{sp:18,int:7,spi:6,heal:18},src:{es: "Crimson Battle Mage · Stratholme", en: "Crimson Battle Mage · Stratholme"},req:['dun_strat']}]},
+ {k:'finger2',n:S_('Anillo 2','Ring 2'),opts:[
+  {id:272406,n:'Channeler\'s Ring',q:3,il:65,rl:60,ty:'finger',bind:'bop',uniq:1,st:{sp:9,hit:1,int:14,heal:9},src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals'],bis:['wfbA','wfbH']},
+  {id:272408,n:'Cutthroat\'s Signet',q:3,il:65,rl:60,ty:'finger',bind:'bop',st:{agi:14,hit:1,sta:8},src:{es: "Pix Xizzix · 75 Reals", en: "Pix Xizzix · 75 Reals"},req:['reals']},
+  {id:22339,n:'Rune Band of Wizardry',q:3,il:63,rl:58,ty:'finger',bind:'bop',uniq:1,st:{sp:13,hit:1,sta:7,heal:13},src:{es: "Lord Valthalak · Blackrock Spire", en: "Lord Valthalak · Blackrock Spire"},req:['t11']},
+  {id:18500,n:'Tarnished Elven Ring',q:3,il:61,rl:56,ty:'finger',bind:'bop',st:{agi:10,hit:1},src:S_('Dire Maul','Dire Maul'),req:['dun_dmn']},
+  {id:18314,n:'Ring of Demonic Guile',q:3,il:59,rl:54,ty:'finger',bind:'bop',st:{hit:1,int:10,mp5:4},src:{es: "Alzzin the Wildshaper · Dire Maul", en: "Alzzin the Wildshaper · Dire Maul"},req:['dun_dme']}]},
+ {k:'trinket1',n:S_('Abalorio 1','Trinket 1'),opts:[
+  {id:13965,n:'Blackhand\'s Breadth',q:3,il:63,rl:55,ty:'trinket',bind:'bop',st:{crit:1},pe:24,fx:['bhb'],src:{es: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)", en: "Quest · For The Horde! / General Drakkisath's Demise (UBRS)"},req:['dun_ubrs'],bis:['wfbA','wfbH']},
+  {id:11815,n:'Hand of Justice',q:3,il:58,rl:53,ty:'trinket',bind:'bop',st:{ap:12},pe:40.3,fx:['hoj'],src:{es: "Emperor Thaurissan · BRD", en: "Emperor Thaurissan · BRD"},req:['dun_brd']},
+  {id:270276,n:'Cleansed Vilebranch Icon',q:2,il:51,rl:40,ty:'trinket',bind:'bop',fac:'A',st:{sp:8,crit:0.5,heal:8},src:{es: "Quest · Saving Sharpbeak · The Hinterlands", en: "Quest · Saving Sharpbeak · The Hinterlands"},req:['q_sharpbeak']},
+  {id:270225,n:'Jewel of the Guard Captain',q:2,il:51,rl:46,ty:'trinket',bind:'bop',fac:'H',st:{sp:8,crit:0.5,heal:8},src:{es: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands", en: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands"},req:['q_revantusk']},
+  {id:20512,n:'Sanctified Orb',q:3,il:52,rl:50,ty:'trinket',bind:'bop',fac:'A',st:{sp:15,heal:15},pe:2.2,use:'Use: Restores 319 to 361 Mana. This effect is doubled in Wasteland and Haunted areas. (5 Min Cooldown)',src:S_('Quest · Forging the Mightstone · Wailing Caverns','Quest · Forging the Mightstone · Wailing Caverns'),req:['q_forging_the_mightstone']},
+  {id:12930,n:'Briarwood Reed',q:3,il:60,rl:55,ty:'trinket',bind:'bop',st:{sp:15,heal:15},src:{es: "Jed Runewatcher · Blackrock Spire", en: "Jed Runewatcher · Blackrock Spire"},req:['dun_ubrs']},
+  {id:280065,n:'Behemoth Bones',q:3,il:61,rl:56,ty:'trinket',bind:'bop',fac:'H',st:{ap:34},fx:['beh'],src:{es: "Blackmaw Behemoth · Blackmaw Hold", en: "Blackmaw Behemoth · Blackmaw Hold"},req:['dun_blackmaw']}]},
+ {k:'trinket2',n:S_('Abalorio 2','Trinket 2'),opts:[
+  {id:272437,n:'Adaptive Combat Assistant',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:2,st:{exp:1.1},fx:['aca'],src:{es: "Pix Xizzix · 125 Reals", en: "Pix Xizzix · 125 Reals"},req:['reals'],bis:['wfbA','wfbH']},
+  {id:11815,n:'Hand of Justice',q:3,il:58,rl:53,ty:'trinket',bind:'bop',st:{ap:12},pe:40.3,fx:['hoj'],src:{es: "Emperor Thaurissan · BRD", en: "Emperor Thaurissan · BRD"},req:['dun_brd']},
+  {id:272438,n:'Weakness Analyzer',q:3,il:65,rl:60,ty:'trinket',bind:'bop',uniq:1,st:{sp:18,heal:18},pe:3.4,use:'Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a non-periodic critical effect. (6 Min Cooldown)',src:{es: "Vendedor · Pix Xizzix · Stranglethorn Vale", en: "Vendor · Pix Xizzix · Stranglethorn Vale"},req:['reals']},
+  {id:270276,n:'Cleansed Vilebranch Icon',q:2,il:51,rl:40,ty:'trinket',bind:'bop',fac:'A',st:{sp:8,crit:0.5,heal:8},src:{es: "Quest · Saving Sharpbeak · The Hinterlands", en: "Quest · Saving Sharpbeak · The Hinterlands"},req:['q_sharpbeak']},
+  {id:270225,n:'Jewel of the Guard Captain',q:2,il:51,rl:46,ty:'trinket',bind:'bop',fac:'H',st:{sp:8,crit:0.5,heal:8},src:{es: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands", en: "Quest · Job Opening: Guard Captain of Revantusk Village · The Hinterlands"},req:['q_revantusk']},
+  {id:20512,n:'Sanctified Orb',q:3,il:52,rl:50,ty:'trinket',bind:'bop',fac:'A',st:{sp:15,heal:15},pe:2.2,use:'Use: Restores 319 to 361 Mana. This effect is doubled in Wasteland and Haunted areas. (5 Min Cooldown)',src:S_('Quest · Forging the Mightstone · Wailing Caverns','Quest · Forging the Mightstone · Wailing Caverns'),req:['q_forging_the_mightstone']},
+  {id:12930,n:'Briarwood Reed',q:3,il:60,rl:55,ty:'trinket',bind:'bop',fac:'H',st:{sp:15,heal:15},src:{es: "Jed Runewatcher · Blackrock Spire", en: "Jed Runewatcher · Blackrock Spire"},req:['dun_ubrs']}]},
+ {k:'mainhand',n:S_('Arma','Weapon'),ench:{n:'Enchant 2H Weapon - Spellblasting',ws:7662,st:{sp:65,heal:65}},opts:[
+  {id:647,n:'Destiny',q:4,il:57,rl:52,ty:'two',bind:'boe',two:1,st:{str:10},dmg:{dps:53.89,spd:3.6},pe:90.9,src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah'],bis:['wfbA','wfbH']},
+  {id:250617,n:'Stormcarver',q:3,il:63,rl:58,ty:'two',bind:'boe',two:1,st:{sp:32,sta:11,str:15,heal:32},dmg:{dps:53.89,spd:3.6},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:280059,n:'Tuskblade Halberd',q:3,il:60,rl:55,ty:'two',bind:'bop',two:1,st:{agi:14,exp:2,sta:18},dmg:{dps:51.39,spd:3.6},src:S_('Bonesnout the Unbroken · Blackmaw Hold','Bonesnout the Unbroken · Blackmaw Hold'),req:['dun_blackmaw']},
+  {id:12784,n:'Arcanite Reaper',q:3,il:63,rl:58,ty:'two',bind:'boe',two:1,st:{ap:62,sta:13},dmg:{dps:53.82,spd:3.8},src:S_('Crafteado (Blacksmithing)','Crafted (Blacksmithing)'),req:['craft']},
+  {id:13505,n:'Runeblade of Baron Rivendare',q:4,il:63,rl:58,ty:'two',bind:'bop',two:1,st:{hp5:60},dmg:{dps:59.44,spd:3.6},src:S_('Baron Rivendare · Stratholme','Baron Rivendare · Stratholme'),req:['dun_strat']}]},
+ {k:'ranged',n:S_('Libram','Libram'),opts:[
+  {id:23203,n:'Libram of Fervor',q:3,il:65,rl:60,ty:'relic',bind:'boe',st:{},pe:49.5,src:S_('Drop mundial (subasta)','World drop (Auction House)'),req:['ah'],bis:['wfbA','wfbH']},
+  {id:272435,n:'Libram of Law',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},pe:25.4,src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:272434,n:'Sentinel\'s Libram',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:272436,n:'Libram of Economy',q:3,il:65,rl:60,ty:'relic',bind:'bop',st:{},src:S_('Vendedor · Pix Xizzix · Stranglethorn Vale','Vendor · Pix Xizzix · Stranglethorn Vale'),req:['reals']},
+  {id:22401,n:'Libram of Hope',q:3,il:62,rl:57,ty:'relic',bind:'bop',st:{},src:S_('Isalien · Dire Maul','Isalien · Dire Maul'),req:['dun_dme']}]}
+];
+const SPEC_SLOTS={prot:SLOTS_PROT,fury:SLOTS_FURY,aff:SLOTS_AFF,demo:SLOTS_DEMO,destro:SLOTS_DESTRO,arcane:SLOTS_ARCANE,fire:SLOTS_FIRE,frost:SLOTS_FROST,holy:SLOTS_HOLY,pprot:SLOTS_PPROT,ret:SLOTS_RET};
 // class of each spec (dropdown groups) 
-const SPECS=[{cls:'warrior',specs:['prot','fury']},{cls:'warlock',specs:['aff','demo','destro']},{cls:'mage',specs:['arcane','fire','frost']}];
+const SPECS=[{cls:'warrior',specs:['prot','fury']},{cls:'warlock',specs:['aff','demo','destro']},{cls:'mage',specs:['arcane','fire','frost']},{cls:'paladin',specs:['holy','pprot','ret']}];
 let SLOTS=SLOTS_PROT;
 
 // tooltip vocabulary (game items keep their English names; tooltip lines translate)
 const TT={
  es:{bop:'Se liga al recogerlo',boe:'Se liga al equiparlo',uniq:'Único',uniq2:'Único: Undermine Trinket (1)',ilvl:'Nivel de objeto',req:'Requiere nivel',reqp:'Requiere',
   slot:{head:'Cabeza',neck:'Cuello',shoulder:'Hombros',back:'Espalda',chest:'Pecho',wrist:'Muñeca',hands:'Manos',waist:'Cintura',legs:'Piernas',feet:'Pies',finger1:'Dedo',finger2:'Dedo',trinket1:'Abalorio',trinket2:'Abalorio',mainhand:'Una mano',offhand:'Mano izquierda',ranged:'A distancia'},
-  ty:{plate:'Placas',leather:'Cuero',mail:'Malla',dagger:'Daga',neck:'',back:'Tela',finger:'',trinket:'',sword1:'Espada',axe1:'Hacha',mace1:'Maza',shield:'Escudo',bow:'Arco',gun:'Arma de fuego',xbow:'Ballesta',staff:'Bastón',wand:'Varita',held:'',cloth:'Tela'},
+  ty:{plate:'Placas',leather:'Cuero',mail:'Malla',dagger:'Daga',neck:'',back:'Tela',finger:'',trinket:'',sword1:'Espada',axe1:'Hacha',mace1:'Maza',shield:'Escudo',bow:'Arco',gun:'Arma de fuego',xbow:'Ballesta',staff:'Bastón',wand:'Varita',held:'',cloth:'Tela',armor:'',weapon:'',two:'',relic:'Libram'},
   armor:'armadura',block:'bloqueo',fireR:'resistencia a Fuego',natR:'resistencia a Naturaleza',dodge:n=>`Aumenta tu probabilidad de esquivar un ataque un ${n}%.`,parry:n=>`Aumenta tu probabilidad de parar un ataque un ${n}%.`,stamina:'Aguante',strength:'Fuerza',agility:'Agilidad',intellect:'Intelecto',spirit:'Espíritu',dmg:'Daño',speed:'Velocidad',dps:'daño por segundo',
-  eq:'Equipar:',use:'Uso:',def:n=>`Aumenta la defensa en +${n}.`,hit:n=>`Mejora tu probabilidad de golpear un ${n}%.`,crit:n=>`Mejora tu probabilidad de conseguir un golpe crítico un ${n}%.`,bv:n=>`Aumenta el valor de bloqueo de tu escudo en ${n}.`,ap:n=>`+${n} poder de ataque.`,exp:n=>`Aumenta tu pericia un ${n}%.`,blk:n=>`Aumenta tu probabilidad de bloquear ataques con un escudo un ${n}%.`,hp5:n=>`Restaura ${n} de salud cada 5 s.`,sp:n=>`Aumenta el daño y la sanación de hechizos hasta en ${n}.`,shp:n=>`Aumenta el daño de hechizos de Sombra hasta en ${n}.`,arp:n=>`Aumenta el daño de hechizos Arcanos hasta en ${n}.`,frp:n=>`Aumenta el daño de hechizos de Escarcha hasta en ${n}.`,fip:n=>`Aumenta el daño de hechizos de Fuego hasta en ${n}.`,shit:n=>`Mejora tu probabilidad de golpear con hechizos un ${n}%.`,scrit:n=>`Mejora tu probabilidad de crítico con hechizos un ${n}%.`,mp5:n=>`Restaura ${n} de maná cada 5 s.`,pen:n=>`Reduce las resistencias mágicas del objetivo en ${n}.`,haste:n=>`Aumenta tu velocidad de lanzamiento un ${n}%.`,
+  eq:'Equipar:',use:'Uso:',def:n=>`Aumenta la defensa en +${n}.`,hit:n=>`Mejora tu probabilidad de golpear un ${n}%.`,crit:n=>`Mejora tu probabilidad de conseguir un golpe crítico un ${n}%.`,bv:n=>`Aumenta el valor de bloqueo de tu escudo en ${n}.`,ap:n=>`+${n} poder de ataque.`,exp:n=>`Aumenta tu pericia un ${n}%.`,blk:n=>`Aumenta tu probabilidad de bloquear ataques con un escudo un ${n}%.`,hp5:n=>`Restaura ${n} de salud cada 5 s.`,sp:n=>`Aumenta el daño y la sanación de hechizos hasta en ${n}.`,heal:n=>`Aumenta la sanación de hechizos hasta en ${n}.`,hop:n=>`Aumenta el daño de hechizos Sagrados hasta en ${n}.`,shp:n=>`Aumenta el daño de hechizos de Sombra hasta en ${n}.`,arp:n=>`Aumenta el daño de hechizos Arcanos hasta en ${n}.`,frp:n=>`Aumenta el daño de hechizos de Escarcha hasta en ${n}.`,fip:n=>`Aumenta el daño de hechizos de Fuego hasta en ${n}.`,shit:n=>`Mejora tu probabilidad de golpear con hechizos un ${n}%.`,scrit:n=>`Mejora tu probabilidad de crítico con hechizos un ${n}%.`,mp5:n=>`Restaura ${n} de maná cada 5 s.`,pen:n=>`Reduce las resistencias mágicas del objetivo en ${n}.`,haste:n=>`Aumenta tu velocidad de lanzamiento un ${n}%.`,
   fx:{cup:'Uso: +40 aguante y −20 daño físico recibido durante 2 min, pero −10 fuerza/agilidad y +80 daño mágico recibido (10 min de reutilización).',flurry:'Probabilidad al golpear: 1 ataque extra en tu siguiente golpe.',icebl:'Equipar: los ataques con esta arma hacen 41 de daño de Escarcha. Probabilidad al golpear: 74 a 137 de daño de Escarcha y ralentiza un 50% durante 5 s.',dcall:'Probabilidad al golpear: invoca un Emerald Dragon Whelp que lucha contigo 10 s.',fel:'Probabilidad al golpear: todos tus ataques aciertan y son críticos durante 3 s.',iron:'Equipar: tus ataques pueden darte 2 ataques extra en el siguiente golpe.',wyrm:'Equipar: tus ataques pueden infligir 112-168 de daño de Fuego.',bash:'Probabilidad al golpear: reduce la armadura del objetivo en 100 (hasta 3 veces).',bhb:'Uso: marca al objetivo, +5% de crítico contra él durante 20 s (5 min).',cal:'Uso: desarma al siguiente atacante cuerpo a cuerpo (activable).',beh:'Uso: te cura a ti y al aliado más cercano 480-530 (5 min).',nag:'Equipar: Inflige 3 de daño Arcano al atacante cuando te golpean.',vig:'Uso: Aumenta tu probabilidad de esquivar un 20% durante 20 s o hasta esquivar 3 ataques.',hoj:'Equipar: 1% de probabilidad al golpear cuerpo a cuerpo de obtener un ataque extra.',dgs:'Uso: Aumenta tu probabilidad de bloqueo un 8% durante 15 s. Efecto doble en Fortalezas y Ciudades. (6 min de reutilización)',aca:'Uso: Absorbe 450 de daño durante 15 s. Si expira antes, inflige 90–110 de daño de Naturaleza a los enemigos en cuerpo a cuerpo. (5 min)',fin:'Equipar: Aumenta la Fuerza en 38 mientras sufres un Sangrado.',frd:'Equipar: Al bloquear, libera una descarga eléctrica que daña a los enemigos cercanos. Puede dañar el escudo.',jag:'Equipar: Al recibir un hechizo dañino, 5% de silenciar al lanzador durante 3 s.'},
   set:'Conjunto',src:'Fuente',open:'Tooltip oficial: botón Wowhead ↗ en la pestaña Equipo'},
  en:{bop:'Binds when picked up',boe:'Binds when equipped',uniq:'Unique',uniq2:'Unique-Equipped: Undermine Trinket (1)',ilvl:'Item Level',req:'Requires Level',reqp:'Requires',
   slot:{head:'Head',neck:'Neck',shoulder:'Shoulder',back:'Back',chest:'Chest',wrist:'Wrist',hands:'Hands',waist:'Waist',legs:'Legs',feet:'Feet',finger1:'Finger',finger2:'Finger',trinket1:'Trinket',trinket2:'Trinket',mainhand:'One-Hand',offhand:'Off Hand',ranged:'Ranged'},
-  ty:{plate:'Plate',leather:'Leather',mail:'Mail',dagger:'Dagger',neck:'',back:'Cloth',finger:'',trinket:'',sword1:'Sword',axe1:'Axe',mace1:'Mace',shield:'Shield',bow:'Bow',gun:'Gun',xbow:'Crossbow',staff:'Staff',wand:'Wand',held:'Held In Off-hand',cloth:'Cloth'},
+  ty:{plate:'Plate',leather:'Leather',mail:'Mail',dagger:'Dagger',neck:'',back:'Cloth',finger:'',trinket:'',sword1:'Sword',axe1:'Axe',mace1:'Mace',shield:'Shield',bow:'Bow',gun:'Gun',xbow:'Crossbow',staff:'Staff',wand:'Wand',held:'Held In Off-hand',cloth:'Cloth',armor:'',weapon:'',two:'',relic:'Libram'},
   armor:'Armor',block:'Block',fireR:'Fire Resistance',natR:'Nature Resistance',dodge:n=>`Increases your chance to dodge an attack by ${n}%.`,parry:n=>`Increases your chance to parry an attack by ${n}%.`,stamina:'Stamina',strength:'Strength',agility:'Agility',intellect:'Intellect',spirit:'Spirit',dmg:'Damage',speed:'Speed',dps:'damage per second',
-  eq:'Equip:',use:'Use:',def:n=>`Increased Defense +${n}.`,hit:n=>`Improves your chance to hit by ${n}%.`,crit:n=>`Improves your chance to get a critical strike by ${n}%.`,bv:n=>`Increases the block value of your shield by ${n}.`,ap:n=>`+${n} Attack Power.`,exp:n=>`Increases your expertise by ${n}%.`,blk:n=>`Increases your chance to block attacks with a shield by ${n}%.`,hp5:n=>`Restores ${n} health per 5 sec.`,sp:n=>`Increases damage and healing done by magical spells and effects by up to ${n}.`,shp:n=>`Increases damage done by Shadow spells and effects by up to ${n}.`,arp:n=>`Increases damage done by Arcane spells and effects by up to ${n}.`,frp:n=>`Increases damage done by Frost spells and effects by up to ${n}.`,fip:n=>`Increases damage done by Fire spells and effects by up to ${n}.`,shit:n=>`Improves your chance to hit with spells by ${n}%.`,scrit:n=>`Improves your chance to get a critical strike with spells by ${n}%.`,mp5:n=>`Restores ${n} mana per 5 sec.`,pen:n=>`Decreases the magical resistances of your spell targets by ${n}.`,haste:n=>`Increases your casting speed by ${n}%.`,
+  eq:'Equip:',use:'Use:',def:n=>`Increased Defense +${n}.`,hit:n=>`Improves your chance to hit by ${n}%.`,crit:n=>`Improves your chance to get a critical strike by ${n}%.`,bv:n=>`Increases the block value of your shield by ${n}.`,ap:n=>`+${n} Attack Power.`,exp:n=>`Increases your expertise by ${n}%.`,blk:n=>`Increases your chance to block attacks with a shield by ${n}%.`,hp5:n=>`Restores ${n} health per 5 sec.`,sp:n=>`Increases damage and healing done by magical spells and effects by up to ${n}.`,heal:n=>`Increases healing done by spells and effects by up to ${n}.`,hop:n=>`Increases damage done by Holy spells and effects by up to ${n}.`,shp:n=>`Increases damage done by Shadow spells and effects by up to ${n}.`,arp:n=>`Increases damage done by Arcane spells and effects by up to ${n}.`,frp:n=>`Increases damage done by Frost spells and effects by up to ${n}.`,fip:n=>`Increases damage done by Fire spells and effects by up to ${n}.`,shit:n=>`Improves your chance to hit with spells by ${n}%.`,scrit:n=>`Improves your chance to get a critical strike with spells by ${n}%.`,mp5:n=>`Restores ${n} mana per 5 sec.`,pen:n=>`Decreases the magical resistances of your spell targets by ${n}.`,haste:n=>`Increases your casting speed by ${n}%.`,
   fx:{cup:'Use: +40 Stamina and 20 less physical damage taken for 2.1 min, but −10 Strength/Agility and up to 80 more magical damage taken (10 min cooldown).',flurry:'Chance on hit: grants 1 extra attack on your next swing.',icebl:'Equip: Melee attacks with this weapon deal 41 Frost damage. Chance on hit: deals 74 to 137 Frost damage and slows movement by 50% for 5 sec.',dcall:'Chance on hit: calls forth an Emerald Dragon Whelp to protect you in battle for 10 sec.',fel:'Chance on hit: all attacks are guaranteed to land and will be critical strikes for the next 3 sec.',iron:'Equip: attacks have a chance to grant 2 extra attacks on your next swing.',wyrm:'Equip: melee and ranged attacks have a chance to deal 112 to 168 Fire damage.',bash:'Chance on hit: punctures the target\'s armor, lowering it by 100 (stacks 3).',bhb:'Use: marks your target, +5% crit chance against it for 20 sec (5 min).',cal:'Use: disarms the next melee attacker that strikes you.',beh:'Use: heals you and your nearest ally for 480 to 530 (5 min).',nag:'Equip: When struck in combat inflicts 3 Arcane damage to the attacker.',vig:'Use: Increases your chance to Dodge by 20% for 20 sec or until you Dodge 3 attacks.',hoj:'Equip: 1% chance on melee hit to gain 1 extra attack.',dgs:'Use: Increases your Block chance by 8% for 15 sec. Doubled in Strongholds and Cities. (6 Min Cooldown)',aca:'Use: Absorbs 450 damage for 15 sec. If it expires early, deals 90 to 110 Nature damage to enemies in melee range. (5 Min Cooldown)',fin:'Equip: Increases Strength by 38 while affected by a Bleed.',frd:'Equip: When the shield blocks, it releases an electrical charge that damages all nearby enemies. This also has a chance of damaging the shield.',jag:'Equip: When struck by a harmful spell, the caster has a 5% chance to be silenced for 3 sec.'},
   set:'Set',src:'Source',open:'Official tooltip: Wowhead ↗ button in the Gear tab'}
 };
@@ -1571,10 +1934,13 @@ let S = DEF();
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(DEF(),JSON.parse(raw)); }catch(e){}
 const SK=()=>S.spec==='prot'?S.faction:S.spec+S.faction;
 const SEL=()=>S.sel[SK()]||(S.sel[SK()]={});
-const IS_FURY=()=>S.spec==='fury';
+// melee DPS specs (Fury Warrior, Retribution Paladin) share the melee model
+const IS_FURY=()=>S.spec==='fury'||S.spec==='ret';
+const IS_PAL=()=>['holy','pprot','ret'].includes(S.spec);
+const IS_HEAL=()=>S.spec==='holy';
 // IS_WL = any caster spec (Warlock or Mage): they share the spell model
-const IS_WL=()=>['aff','demo','destro','arcane','fire','frost'].includes(S.spec);
-const CLS=()=>['arcane','fire','frost'].includes(S.spec)?'mage':IS_WL()?'warlock':'warrior';
+const IS_WL=()=>['aff','demo','destro','arcane','fire','frost','holy'].includes(S.spec);
+const CLS=()=>IS_PAL()?'paladin':['arcane','fire','frost'].includes(S.spec)?'mage':IS_WL()?'warlock':'warrior';
 const NODE_ORIG={};
 const WL_SWAP=[['Battlegear of Valor (T0)','Dreadmist Raiment (T0)'],['Battlegear of Valor','Dreadmist Raiment'],
  ['Pauldrons + Sabatons of Heroism','Deathmist Leggings'],['Faceguard + Chestguard of Heroism','Deathmist Mask'],
@@ -1596,11 +1962,20 @@ const MG_SWAP=[['Battlegear of Valor (T0)','Magister\'s Regalia (T0)'],['Battleg
  [' Si usas Boots of Valor como pies, las pierdes aquí.',''],[' If you wear Boots of Valor, you lose them here.','']];
 const MG_T0={es:'Cada paso T0.5 consume la pieza T0 (Magister\'s Regalia) del mismo slot. Las piezas caen en LBRS, UBRS, Scholomance y Stratholme: confirma en Wowhead dónde cae cada una.',
  en:'Each T0.5 step uses up the T0 piece (Magister\'s Regalia) of the same slot. The pieces drop in LBRS, UBRS, Scholomance and Stratholme: check each one on Wowhead.'};
+const PAL_SWAP=[['Battlegear of Valor (T0)','Lightforge Armor (T0)'],['Battlegear of Valor','Lightforge Armor'],
+ ['Pauldrons + Sabatons of Heroism','Soulforge shoulders + boots + legs'],['Faceguard + Chestguard of Heroism','Soulforge helm + chest'],
+ ['Wristguards of Heroism','Soulforge bracers'],['Waistguard of Heroism','Soulforge belt + gloves'],
+ ['Boots, Legplates y Spaulders of Valor','Lightforge Boots, Legplates y Spaulders'],['Boots, Legplates and Spaulders of Valor','Lightforge Boots, Legplates and Spaulders'],
+ ['Belt y Gauntlets of Valor','Lightforge Belt y Lightforge Gauntlets'],['Belt and Gauntlets of Valor','Lightforge Belt and Lightforge Gauntlets'],
+ ['Helm + Breastplate of Valor','Lightforge Helm + Lightforge Breastplate'],['Bracers of Valor','Lightforge Bracers'],
+ [' Si usas Boots of Valor como pies, las pierdes aquí.',''],[' If you wear Boots of Valor, you lose them here.','']];
+const PAL_T0={es:'Cada paso T0.5 consume la pieza T0 (Lightforge Armor) del mismo slot. Soulforge tiene tres versiones (Radiant = Retri, Merciful = Holy, Divine Will = Prot): elige la caja de tu spec. Las piezas T0 caen en LBRS, UBRS, Scholomance y Stratholme.',
+ en:'Each T0.5 step uses up the T0 piece (Lightforge Armor) of the same slot. Soulforge comes in three versions (Radiant = Ret, Merciful = Holy, Divine Will = Prot): pick the box for your spec. T0 pieces drop in LBRS, UBRS, Scholomance and Stratholme.'};
 function swapWith(list,v){ if(v==null) return v; if(typeof v==='string'){ let t=v; list.forEach(([a,b])=>{ t=t.split(a).join(b); }); return t; }
   const o={}; for(const k in v) o[k]=swapWith(list,v[k]); return o; }
 function applySpec(){ SLOTS=SPEC_SLOTS[S.spec]||SLOTS_PROT; indexItems();
   NODES.forEach(n=>{ if(!/^t\d+$/.test(n.id)) return; if(!NODE_ORIG[n.id]) NODE_ORIG[n.id]={title:n.title,desc:n.desc};
-    const o=NODE_ORIG[n.id], c=CLS(), L=c==='mage'?MG_SWAP:WL_SWAP, t0=c==='mage'?MG_T0:WL_T0;
+    const o=NODE_ORIG[n.id], c=CLS(), L=c==='mage'?MG_SWAP:c==='paladin'?PAL_SWAP:WL_SWAP, t0=c==='mage'?MG_T0:c==='paladin'?PAL_T0:WL_T0;
     NODE[n.id].title=c!=='warrior'?swapWith(L,o.title):o.title;
     NODE[n.id].desc=c!=='warrior'?(n.id==='t0'?t0:swapWith(L,o.desc)):o.desc; }); }
 applySpec();
@@ -1623,7 +1998,7 @@ function renderSupport(){ const el=$('supLinks'); if(!el) return;
   el.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); toast(U('copied')); }
     catch(e){ const r=document.createRange(); r.selectNodeContents(b.previousElementSibling); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); } }); }
 const save=()=>{ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} };
-const U=k=>UI[S.lang][k];
+const U=k=>{ const d=UI[S.lang], o=d[k+'@'+S.spec]; return o!==undefined?o:d[k]; };
 const tx = v => { if(v==null) return ''; if(typeof v==='string') return v; if(v.A) v=v[S.faction]||v.A; return v[S.lang]??v.es; };
 const optsFor = sl => { const a=sl.opts.filter(o=>!o.fac||o.fac===S.faction), reg=a.filter(o=>!o.xo).slice(0,5), id=SEL()[sl.k];
   const x=reg.some(o=>o.id===id)?null:a.find(o=>o.id===id); return x?reg.concat([x]):reg; };
@@ -1675,54 +2050,82 @@ const EPW={sta:1,str:0.539,agi:0.574,armor:0.052,ap:0.235,crit:5.235,dodge:3.026
 // trinket effects (po) measured in WoWSims as TPS gained vs an empty slot (1 AP = 0.57 TPS).
 const OFFW={str:2.29,agi:2.44,ap:1,crit:22.3,exp:82.1};
 function offP(o,k){ if(o.po!=null) return o.po; let e=0; const s=o.st||{}; for(const w in OFFW) e+=(s[w]||0)*OFFW[w]; if(o.dmg&&o.dmg.dps&&k==='mainhand') e+=o.dmg.dps*5.26; return e; }
-function epOf(o,k){ let e=0; const s=o.st||{}; for(const w in EPW) e+=(s[w]||0)*EPW[w]; if(o.dmg&&o.dmg.dps) e+=o.dmg.dps*(k==='ranged'?1:1.235); return e+(o.pe||0); }
+// Protection Paladin: level 60 vs boss 63. Build (WoW Forever BiS List): Anticipation 3 (+12 Def), Deflection 5 (+5% parry),
+// Toughness 2 (+4% armor from items), Precision 3 (+3% hit, so gear needs 5%), Divine Strength 5 (+10% Strength). Human base stats.
+const PMODEL={baseAgi:65,baseSta:100,baseHP:1381,bossSkill:315,bossLvl:63,defCap:440,hitCap:8,expCap:6.5,crushCap:102.4};
+// WoW Forever BiS List Protection Paladin weights (EP); Defense and hit are constraints (440 / 8%).
+// def 1.22 = the avoidance one Defense point gives above the cap (0.04% miss, dodge, parry and block at WFB's values)
+const EPW_PP={sta:1,str:0.025,armor:0.045,bv:0.484,sp:0.031,hop:0.031,int:0.2,agi:0.568,crit:0.296,haste:2.25,blk:5.167,dodge:8.537,parry:8.302,def:1.22};
+// set bonuses with stats: Deathbone Guardian 2 = +3 Defense, Krol'dok 2 = +100 armor / 3 = +5 Defense, Soulforge 3 = +8 MP5 / 6 = +23 spell power
+const PPROT_SETS={'Deathbone Guardian':[{need:2,st:{def:3}}],'Krol\'dok Battlegear':[{need:2,st:{armor:100}},{need:3,st:{def:5}}],'Soulforge Armor':[{need:3,st:{mp5:8}},{need:6,st:{sp:23,heal:23}}]};
+// per-spec tank data: model, weights, build talents (a = Anticipation ranks at +4 Def, d = parry %, s = block %, t = armor % / 2), hit from talents,
+// tracked set (the optimizer counts its pieces, including Defense from its bonus) and weapon DPS weight
+const TANKS={prot:{M:MODEL,W:EPW,tal:{a:5,d:5,s:5,t:0},hitTal:0,sets:PROT_SETS,track:'Battlegear of Heroism',wdps:1.235,strMult:1},
+ pprot:{M:PMODEL,W:EPW_PP,tal:{a:3,d:5,s:0,t:2},hitTal:3,sets:PPROT_SETS,track:'Deathbone Guardian',wdps:0,strMult:1.1}};
+const TK=()=>TANKS[S.spec]||TANKS.prot;
+function epOf(o,k){ const W=TK().W; let e=0; const s=o.st||{}; for(const w in W) e+=(s[w]||0)*W[w]; if(o.dmg&&o.dmg.dps) e+=o.dmg.dps*(k==='ranged'?(TK().wdps?1:0):TK().wdps); return e+(o.pe||0); }
 // Fury (dual wield) model: level 60 vs boss 63. Hit 8% (special attacks; white DW swings need 27%),
 // expertise 6.5%. Crit = agility/20 + gear + Cruelty. AP = 160 + 2×strength + gear AP. Human base stats.
 const FMODEL={baseStr:120,baseAgi:80,baseSta:110,baseHP:1689,hitCap:8,whiteCap:27,expCap:6.5};
 // WoW Forever BiS List Fury weights (WoWSims preset "Pre-BiS - Fury"): hit 16.9 EP/% to 8%, then 4.21 to 27%; expertise 23.5/% to 6.5%.
 const EPW_F={str:2.2,agi:1.7,ap:1,crit:31.64,sta:0.1,exp:23.5,hit:4.21};
-function epFury(o,k){ let e=0; const s=o.st||{}; for(const w in EPW_F) e+=(s[w]||0)*EPW_F[w];
-  if(o.dmg&&o.dmg.dps) e+= k==='mainhand'?o.dmg.dps*12.59+(o.dmg.spd||0)*23.9 : k==='offhand'?o.dmg.dps*2.66 : o.dmg.dps*1;
+// Retribution Paladin (two-hander): level 60 vs boss 63. Build (WoW Forever BiS List "Unsealed Wrath"): Precision 3 (+3% hit, gear needs 5%),
+// Conviction 3 (+6% crit), Divine Strength 5 (+10% Strength), Divine Intellect 5 (+10% Intellect). Human base stats.
+const RMODEL={baseStr:105,baseAgi:65,baseSta:100,baseHP:1381,hitCap:8,whiteCap:8,expCap:6.5};
+// WoW Forever BiS List Retribution weights. Hit (68.3 EP per 1% up to the cap) and expertise (51 per 1%) are the values WFB's own item EP
+// implies (they are not in its weight table). Two-hander: 13.85 EP per weapon DPS + 158.5 per 1.0 speed (over 3.3).
+const EPW_R={str:2.4,agi:2.23,ap:1,crit:43.12,int:2.06,sta:0.1,sp:2.36,hop:2.36,mp5:0.23,haste:18.1,pen:0.01,exp:51};
+// per-spec melee data: weapon weights (main hand per DPS and per speed, off hand), hit EP up to the cap, hit / crit from talents, tracked set
+const MELS={fury:{M:FMODEL,W:EPW_F,mh:12.59,spd:23.9,oh:2.66,hitEP:16.9,hitTal:0,critTal:5,strMult:1,intMult:1,track:null,sets:{}},
+ ret:{M:RMODEL,W:EPW_R,mh:13.85,spd:158.5,spd0:3.3,oh:0,hitEP:68.3,hitTal:3,critTal:6,strMult:1.1,intMult:1.1,track:'Soulforge Armor',sets:{'Soulforge Armor':[{need:3,st:{mp5:8}},{need:4,pe:23.5},{need:6,st:{sp:23,heal:23}}]}}};
+const MEL=()=>MELS[S.spec]||MELS.fury;
+const melSetEP=c=>{ const L=MEL().sets[MEL().track]||[]; let e=0; for(const b of L) if(c>=b.need){ e+=b.pe||0; for(const k in b.st||{}) e+=b.st[k]*(MEL().W[k]||0); } return e; };
+function epFury(o,k){ const W=MEL().W, ML=MEL(); let e=0; const s=o.st||{}; for(const w in W) e+=(s[w]||0)*W[w];
+  if(o.dmg&&o.dmg.dps) e+= k==='mainhand'?o.dmg.dps*ML.mh+((o.dmg.spd||0)-(ML.spd0||0))*ML.spd : k==='offhand'?o.dmg.dps*ML.oh : o.dmg.dps*1;
   return e+(o.pe||0); }
 function setBonus(picks){ const cnt={}, out={}; picks.forEach(o=>{ if(o&&o.set&&SET_BONUS[o.set]) cnt[o.set]=(cnt[o.set]||0)+1; });
   for(const k in cnt) if(cnt[k]>=SET_BONUS[k].need) for(const st in SET_BONUS[k].st) out[st]=(out[st]||0)+SET_BONUS[k].st[st]; return out; }
 function calcFury(over){
-  const g={hit:0,sta:0,str:0,agi:0,armor:0,exp:0,ap:0,crit:0}; let ep=0; const picks=[]; let mh=0, oh=0;
+  const g={hit:0,sta:0,str:0,agi:0,armor:0,exp:0,ap:0,crit:0,int:0,sp:0,mp5:0}; let ep=0; const picks=[]; let mh=0, oh=0; const ML=MEL(), FMODEL=ML.M, EPW_F=ML.W;
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return; const o=(over&&over[sl.k])||selected(sl); picks.push(o);
     for(const k in g){ g[k]+=(o.st[k]||0); if(S.ench&&sl.ench) g[k]+=(sl.ench.st[k]||0); } ep+=epFury(o,sl.k);
     if(sl.k==='mainhand'&&o.dmg) mh=o.dmg.dps; if(sl.k==='offhand'&&o.dmg) oh=o.dmg.dps; });
   const sb=setBonus(picks); for(const k in sb){ g[k]=(g[k]||0)+sb[k]; ep+=(sb[k]||0)*(EPW_F[k]||0); }
+  if(ML.track){ const c=picks.filter(o=>o&&o.set===ML.track).length; for(const b of (ML.sets[ML.track]||[])) if(c>=b.need){ ep+=b.pe||0; for(const k in b.st||{}){ g[k]=(g[k]||0)+b.st[k]; ep+=b.st[k]*(EPW_F[k]||0); } } }
   if(S.ench) ep+=SLOTS.reduce((a,sl)=>a+(!S.offSlot[sl.k]&&sl.ench?Object.entries(sl.ench.st).reduce((x,[k,v])=>x+v*(EPW_F[k]||0),0):0),0);
-  ep+=Math.min(g.hit,FMODEL.hitCap)*(16.9-4.21) - Math.max(0,g.hit-FMODEL.whiteCap)*4.21 - Math.max(0,g.exp-FMODEL.expCap)*23.5;
-  const T=BUILD_TAL;
-  const str=FMODEL.baseStr+g.str, agi=FMODEL.baseAgi+g.agi, sta=FMODEL.baseSta+g.sta;
-  return {fury:true,hit:g.hit,exp:g.exp,str,agi,sta,ap:160+str*2+g.ap,crit:agi/20+g.crit+T.c,gcrit:g.crit,hp:FMODEL.baseHP+20+(sta-20)*10,armor:g.armor+agi*2,mh,oh,ep,set:sb};
+  const gcap=FMODEL.hitCap-ML.hitTal, wHit=EPW_F.hit||0, wExp=EPW_F.exp||0;
+  ep+=Math.min(g.hit,gcap)*(ML.hitEP-wHit) - Math.max(0,g.hit-(FMODEL.whiteCap-ML.hitTal))*wHit - Math.max(0,g.exp-FMODEL.expCap)*wExp;
+  const str=(FMODEL.baseStr+g.str)*ML.strMult, agi=FMODEL.baseAgi+g.agi, sta=FMODEL.baseSta+g.sta;
+  return {fury:true,hit:g.hit+ML.hitTal,ghit:g.hit,exp:g.exp,str,agi,sta,ap:160+str*2+g.ap,crit:agi/20+g.crit+ML.critTal,gcrit:g.crit,hp:FMODEL.baseHP+20+(sta-20)*10,armor:g.armor+agi*2,mh,oh,ep,set:sb,sp:g.sp,int:g.int};
 }
 
 // Caster model (Warlock, Mage): level 60 vs level 63 boss. Spell hit cap 17% (Method / Icy Veins / WoW Forever BiS List).
 // Talent hit: Warlock Suppression +1%/rank (5), Mage Precision +2%/rank (3). Spell crit = base + Intellect/k + gear + talents.
 // EP = WoW Forever BiS List weights of each spec; 1% hit up to the cap uses WFB's own hit value.
 const WLMODEL={hitCap:17,demonicKnowledge:60};
-const CLASS_MODEL={warlock:{baseInt:125,baseSta:80,baseCrit:1.7,intPerCrit:60.6},mage:{baseInt:125,baseSta:75,baseCrit:0.2,intPerCrit:59.5}};
+const CLASS_MODEL={warlock:{baseInt:125,baseSta:80,baseCrit:1.7,intPerCrit:60.6},mage:{baseInt:125,baseSta:75,baseCrit:0.2,intPerCrit:59.5},paladin:{baseInt:75,baseSta:100,baseCrit:3.3,intPerCrit:54}};
 const CASTER={
  aff:{cls:'warlock',school:'shp',sk:'shadowL'}, demo:{cls:'warlock',school:'fip',sk:'fireSpL'}, destro:{cls:'warlock',school:'fip',sk:'fireSpL'},
  arcane:{cls:'mage',school:'arp',sk:'arcaneL',critTal:9,critNote:'Arcane Instability 3 + Arcane Impact 3',intMult:1.1},
  fire:{cls:'mage',school:'fip',sk:'fireSpL',critTal:6,critNote:'Critical Mass 3'},
- frost:{cls:'mage',school:'frp',sk:'frostL',critTal:0}};
+ frost:{cls:'mage',school:'frp',sk:'frostL',critTal:0},
+ // Holy Paladin: a healer, so no hit cap; healing power is its own stat (items list damage and healing apart)
+ holy:{cls:'paladin',school:'heal',sk:'healL',critTal:0,healer:true,set:'Soulforge Armor'}};
 const EPW_WL={
  aff:{sp:1,shp:1,fip:0,int:0.36,spi:0.06,crit:10.109,mp5:0.31,pen:0.28,haste:3.16},
  demo:{sp:1,shp:0.26,fip:0.74,int:0.33,spi:0.17,crit:7.79,mp5:0.31,pen:1.37,haste:5.39},
  destro:{sp:1,shp:0.35,fip:0.65,int:0.4,spi:0.23,crit:9.68,mp5:0.33,pen:1,haste:3.15},
  arcane:{sp:1,arp:0.89,fip:0.11,int:0.88,spi:0.14,sta:0.1,crit:10.79,mp5:0.18,pen:1.85,haste:27.8},
  fire:{sp:1,fip:0.88,arp:0.12,int:0.33,sta:0.1,crit:11.43,pen:2.27,haste:6.81},
- frost:{sp:1,frp:1,int:0.19,sta:0.1,spi:0.01,mp5:0.01,crit:9.38,haste:11.11}};
+ frost:{sp:1,frp:1,int:0.19,sta:0.1,spi:0.01,mp5:0.01,crit:9.38,haste:11.11},
+ holy:{heal:1,int:0.45,spi:0.15,mp5:0.7,crit:7,sta:0.1,haste:5}};
 // WFB hit value (EP per 1% up to 17%), read from each spec's page
-const HIT_EP={aff:6.94,demo:10.81,destro:11.59,arcane:16.39,fire:14.49,frost:16.69};
+const HIT_EP={aff:6.94,demo:10.81,destro:11.59,arcane:16.39,fire:14.49,frost:16.69,holy:0};
 const HITW_WL=()=>HIT_EP[S.spec]||10;
 // set bonuses that count for casters: Sorcerer's Regalia (Mage T0.5) 3 = +8 MP5, 6 = +23 spell power
-const CASTER_SETS={'Sorcerer\'s Regalia':[{need:3,st:{mp5:8}},{need:6,st:{sp:23}}]};
+const CASTER_SETS={'Sorcerer\'s Regalia':[{need:3,st:{mp5:8}},{need:6,st:{sp:23}}],'Soulforge Armor':[{need:3,st:{mp5:8}},{need:6,st:{sp:23,heal:23}}]};
 function casterSetBonus(cnt){ const st={}; for(const n in CASTER_SETS) for(const b of CASTER_SETS[n]) if((cnt[n]||0)>=b.need) for(const k in b.st) st[k]=(st[k]||0)+b.st[k]; return st; }
-const casterSetEP=c=>{ const st=casterSetBonus({'Sorcerer\'s Regalia':c}), W=EPW_WL[S.spec]||{}; let e=0; for(const k in st) e+=st[k]*(W[k]||0); return e; };
+const casterSetEP=c=>{ const st=casterSetBonus({[(CASTER[S.spec]||{}).set||'Sorcerer\'s Regalia']:c}), W=EPW_WL[S.spec]||{}; let e=0; for(const k in st) e+=st[k]*(W[k]||0); return e; };
 const IS_MAGE=()=>!!(CASTER[S.spec]&&CASTER[S.spec].cls==='mage');
 const HIT_TAL=()=>IS_MAGE()?{key:'prec',name:'Precision',per:2,max:3}:{key:S.spec==='demo'?'supD':'sup',name:'Suppression',per:1,max:5};
 const talSrc=k=>((S.talSrc||{})[k==='sup'&&S.spec==='demo'?'supD':k])||'assumed';
@@ -1730,17 +2133,17 @@ const talTag=k=>{ const v=talSrc(k); return `<b class="tsrc ${v}">${U(v==='addon
 // T.sup = spell hit % from talents (whatever the class), T.rank = that talent's rank
 // the plan (presets, stats, caps) always assumes the build's talents; WL_TAL_USER = the talents you have (shown in red when missing)
 const BUILD_TAL={a:5,d:5,s:5,t:0,c:5};
-const WL_TAL=()=>{ const T={dev:5}; if(IS_MAGE()){ T.rank=3; T.sup=6; } else { T.rank=S.spec==='demo'?1:5; T.sup=T.rank; } return T; };
-const TAL_REQ=k=>k==='prec'?3:k==='supD'?1:5;
+const WL_TAL=()=>{ const T={dev:5}; if(IS_HEAL()){ T.rank=0; T.sup=0; return T; } if(IS_MAGE()){ T.rank=3; T.sup=6; } else { T.rank=S.spec==='demo'?1:5; T.sup=T.rank; } return T; };
+const TAL_REQ=k=>({prec:3,supD:1,pa:3,pt:2,pp:3,cv:3})[k]??5;
 const talMiss=(k,v)=>v<TAL_REQ(k)?' class="miss"':'';
-const WL_TAL_USER=()=>{ const t=S.talents||{}, T={dev:t.dev!=null?t.dev:5};
+const WL_TAL_USER=()=>{ const t=S.talents||{}, T={dev:t.dev!=null?t.dev:5}; if(IS_HEAL()){ T.rank=0; T.sup=0; return T; }
   if(IS_MAGE()){ T.rank=t.prec!=null?t.prec:3; T.sup=T.rank*2; }
   else { T.rank=S.spec==='demo'?Math.min(t.sup!=null?t.sup:5,t.supD!=null?t.supD:1):(t.sup!=null?t.sup:5); T.sup=T.rank; }
   return T; };
 function epWL(o,k){ let e=0; const s=o.st||{}, W=EPW_WL[S.spec]||EPW_WL.destro; for(const w in W) e+=(s[w]||0)*W[w]; return e+(o.pe||0); }
 function wlGearHitCap(){ return Math.max(0,WLMODEL.hitCap-WL_TAL().sup); }
 function calcWL(over){
-  const g={sp:0,shp:0,fip:0,frp:0,arp:0,int:0,sta:0,spi:0,hit:0,crit:0,mp5:0,haste:0,pen:0,armor:0}; let ep=0; const cnt={};
+  const g={sp:0,shp:0,fip:0,frp:0,arp:0,heal:0,int:0,sta:0,spi:0,hit:0,crit:0,mp5:0,haste:0,pen:0,armor:0}; let ep=0; const cnt={};
   const mhSl=SLOTS.find(s=>s.k==='mainhand'), mh=(over&&over.mainhand)||selected(mhSl);
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return; if(sl.k==='offhand'&&mh.two) return;
     const o=(over&&over[sl.k])||selected(sl); if(o.set) cnt[o.set]=(cnt[o.set]||0)+1;
@@ -1752,12 +2155,12 @@ function calcWL(over){
   ep+=Math.min(g.hit,cap)*HITW_WL();
   const int=Math.round((M.baseInt+g.int)*(C.intMult||1)), sp=g.sp+(S.spec==='demo'?WLMODEL.demonicKnowledge:0);
   const crit=M.baseCrit+int/M.intPerCrit+g.crit+(S.spec==='destro'?T.dev:0)+(C.critTal||0);
-  return {wl:true,hit:g.hit+T.sup,ghit:g.hit,sp,shadow:sp+g.shp,fire:sp+g.fip,frost:sp+g.frp,arcane:sp+g.arp,school:sp+(g[C.school]||0),int,sta:M.baseSta+g.sta,spi:g.spi,crit,gcrit:g.crit,mp5:g.mp5,haste:g.haste,pen:g.pen,armor:g.armor,ep};
+  return {wl:true,hit:g.hit+T.sup,ghit:g.hit,sp,heal:g.heal,shadow:sp+g.shp,fire:sp+g.fip,frost:sp+g.frp,arcane:sp+g.arp,school:C.healer?g.heal:sp+(g[C.school]||0),int,sta:M.baseSta+g.sta,spi:g.spi,crit,gcrit:g.crit,mp5:g.mp5,haste:g.haste,pen:g.pen,armor:g.armor,ep};
 }
 // DP over hit (tenths, capped at what gear still needs) and Sorcerer's Regalia pieces (Mage). Weapons are one choice:
 // a staff, or a one-hand + an off-hand. mode 'ep' = EP with hit valued up to the cap · 'hit' = closest to the cap first, then EP.
 function runOptWL(mode,noCraft){
-  const HC=Math.round(wlGearHitCap()*10), HW=HITW_WL(), SETN='Sorcerer\'s Regalia', setsOn=IS_MAGE();
+  const HC=Math.round(wlGearHitCap()*10), HW=HITW_WL(), SETN=(CASTER[S.spec]||{}).set||'Sorcerer\'s Regalia', setsOn=IS_MAGE()||!!(CASTER[S.spec]||{}).set;
   const pool=k=>{ const sl=SLOTS.find(s=>s.k===k); if(!sl) return []; let o=optsFor(sl).filter(x=>!x.xo&&!x.verify&&!x.noopt); if(noCraft){ const f=o.filter(x=>!isCraftOrAH(x)); if(f.length) o=f; } return o; };
   const groups=[];
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]||sl.k==='offhand') return;
@@ -1785,14 +2188,15 @@ function calc(over){
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return; const o=(over&&over[sl.k])||selected(sl);
     for(const k in g){ g[k]+=(o.st[k]||0); if(S.ench&&sl.ench) g[k]+=(sl.ench.st[k]||0); } ep+=epOf(o,sl.k);
     if(o.set) cnt[o.set]=(cnt[o.set]||0)+1; });
-  const sb=protSetBonus(cnt); for(const k in sb.st){ g[k]+=sb.st[k]; ep+=sb.st[k]*(EPW[k]||0); } ep+=sb.pe;
-  const T=BUILD_TAL;
+  const sb=protSetBonus(cnt); for(const k in sb.st){ g[k]=(g[k]||0)+sb.st[k]; ep+=sb.st[k]*(TK().W[k]||0); } ep+=sb.pe;
+  const T=TK().tal, MODEL=TK().M;
   const D=300+T.a*4+g.def, d=(D-MODEL.bossSkill)*0.04;
   const agi=MODEL.baseAgi+g.agi, sta=MODEL.baseSta+g.sta;
   const miss=5+d, dodge=agi/20+d+g.dodge, parry=5+T.d+d+g.parry, block=5+T.s+d+g.blk;
   const crit=Math.max(0,5-d), armor=g.armor*(1+T.t*0.02)+agi*2, dr=Math.min(75,armor/(armor+400+85*MODEL.bossLvl)*100);
-  return {D,hit:g.hit,exp:g.exp,miss,dodge,parry,block,crit,avoid:miss+dodge+parry,full:miss+dodge+parry+block,armor,dr,hp:MODEL.baseHP+20+(sta-20)*10,sta,bv:g.bv,
-    def:g.def,str:g.str,ap:g.ap+g.str*2,critP:g.crit,ep,nr:g.nr,fr:g.fr};
+  const str=g.str*TK().strMult;
+  return {D,hit:g.hit+TK().hitTal,ghit:g.hit,exp:g.exp,miss,dodge,parry,block,crit,avoid:miss+dodge+parry,full:miss+dodge+parry+block,armor,dr,hp:MODEL.baseHP+20+(sta-20)*10,sta,bv:g.bv,
+    def:g.def,str,ap:g.ap+str*2,critP:g.crit,ep,nr:g.nr,fr:g.fr};
 }
 const totals=()=>calc();
 // Best hit while keeping the 440 defense cap: DP over slots on item defense (capped at what is needed).
@@ -1813,13 +2217,15 @@ function optimizeHit(useUnverified,mode,noCraft){
 }
 function runOpt(useUnverified,mode,noCraft,variant){
   const fury=IS_FURY();
-  const T=BUILD_TAL;
+  const T=TK().tal, MODEL=TK().M, ML=MEL();
   const enchDef=S.ench?SLOTS.reduce((a,sl)=>a+(!S.offSlot[sl.k]&&sl.ench&&sl.ench.st.def||0),0):0;
-  const need=fury?0:Math.max(0,MODEL.defCap-300-T.a*4-enchDef), HC=Math.round((fury?FMODEL.hitCap:MODEL.hitCap)*10);
+  // hit cap for gear = cap - hit from talents (Precision)
+  const need=fury?0:Math.max(0,MODEL.defCap-300-T.a*4-enchDef), HC=Math.round((fury?ML.M.hitCap-ML.hitTal:MODEL.hitCap-TK().hitTal)*10);
   // state: defense (capped at need) x hit in tenths (capped at the cap) -> best score (EP or survivability)
   const h0=variant&&variant.st.hit||0;
-  const setsOn=!fury&&mode!=='tank'; // Protection EP counts the Heroism set bonuses
-  let dp=new Map([['0|'+Math.min(HC,Math.round(h0*10))+'|0',{d:0,h:Math.min(HC,Math.round(h0*10)),c:0,score:h0*(fury?EPW_F.hit:0),hit:h0,pick:{}}]]);
+  // tracked set: Protection counts Heroism (Warrior) / Deathbone (Paladin, its Defense counts for the cap), Retribution counts Soulforge
+  const TRK=fury?ML.track:TK().track, TSETS=fury?ML.sets:TK().sets, setsOn=fury?!!TRK:mode!=='tank'||trackStat(TSETS,TRK,9,'def')>0;
+  let dp=new Map([['0|'+Math.min(HC,Math.round(h0*10))+'|0',{d:0,h:Math.min(HC,Math.round(h0*10)),c:0,score:h0*(fury?(ML.W.hit||0):0),hit:h0,pick:{}}]]);
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return;
     let opts=optsFor(sl).filter(o=>!o.xo&&!o.noopt); const f=opts.filter(o=>useUnverified||!o.verify); if(f.length) opts=f;
     if(noCraft){ opts=opts.filter(o=>!isCraftOrAH(o)); if(!opts.length) return; }
@@ -1827,13 +2233,13 @@ function runOpt(useUnverified,mode,noCraft,variant){
     const nx=new Map();
     for(const v of dp.values()) for(const o of opts){
       if((sl.k==='finger2'&&v.pick.finger1===o.id)||(sl.k==='trinket2'&&v.pick.trinket1===o.id)) continue; // unique
-      const nd=Math.min(need,v.d+(o.st.def||0)), hit=v.hit+(o.st.hit||0), nh=Math.min(HC,Math.round(hit*10));
-      const c=setsOn?Math.min(6,v.c+(o.set==='Battlegear of Heroism'?1:0)):0;
+      const c=setsOn?Math.min(6,v.c+(o.set===TRK?1:0)):0;
+      const nd=Math.min(need,v.d+(o.st.def||0)+trackStat(TSETS,TRK,c,'def')-trackStat(TSETS,TRK,v.c,'def')), hit=v.hit+(o.st.hit||0)+trackStat(TSETS,TRK,c,'hit')-trackStat(TSETS,TRK,v.c,'hit'), nh=Math.min(HC,Math.round(hit*10));
       const score=v.score+(fury?epFury(o,sl.k):mode==='tank'?(o.st.sta||0)+(o.st.armor||0)/20:mode==='dmg'?offP(o,sl.k)+0.01*epOf(o,sl.k):epOf(o,sl.k)), key=nd+'|'+nh+'|'+c, cur=nx.get(key);
       if(!cur||score>cur.score) nx.set(key,{d:nd,h:nh,c,score,hit,pick:Object.assign({},v.pick,{[sl.k]:o.id})}); }
     dp=nx; });
   let best=null;
-  if(setsOn) dp.forEach(v=>{ v.score+=mode==='dmg'?(v.c>=6?20*OFFW.str:0)+0.01*protSetEP(v.c):protSetEP(v.c); });
+  if(setsOn) dp.forEach(v=>{ v.score+=fury?melSetEP(v.c):mode==='tank'?0:mode==='dmg'?(v.c>=6?20*OFFW.str:0)+0.01*protSetEP(v.c):protSetEP(v.c); });
   for(const v of dp.values()){ if(v.d<need) continue; if(!best||v.h>best.h||(v.h===best.h&&v.score>best.score)) best=v; }
   if(!best) best=[...dp.values()].sort((x,y)=>y.d-x.d||y.h-x.h)[0];
   return best;
@@ -1845,13 +2251,13 @@ function pbVar(o,n){while(n>127){o.push((n&127)|128);n=Math.floor(n/128)}o.push(
 function pbInt(o,f,n){if(n){pbVar(o,f*8);pbVar(o,n)}}
 function pbMsg(o,f,b){pbVar(o,f*8+2);pbVar(o,b.length);for(const x of b)o.push(x)}
 async function simURL(){
-  const base=CLS()==='mage'?'https://www.wowsims.com/forever/mage/dps/':IS_WL()?'https://www.wowsims.com/forever/warlock/dps/':IS_FURY()?'https://www.wowsims.com/forever/warrior/dps/':'https://www.wowsims.com/forever/warrior/protection/';
+  const base=IS_PAL()?'https://www.wowsims.com/forever/paladin/'+({holy:'holy',pprot:'protection',ret:'retribution'}[S.spec])+'/':CLS()==='mage'?'https://www.wowsims.com/forever/mage/dps/':IS_WL()?'https://www.wowsims.com/forever/warlock/dps/':IS_FURY()?'https://www.wowsims.com/forever/warrior/dps/':'https://www.wowsims.com/forever/warrior/protection/';
   if(typeof CompressionStream==='undefined') return base;
   const eq=[];
   WS_ORDER.forEach(k=>{ const sl=SLOTS.find(s=>s.k===k), it=[];
-    if(sl && !slotOff(k)){ const o=selected(sl); pbInt(it,1,o.id); if(S.ench&&sl.ench&&!(IS_WL()&&k==='mainhand'&&!o.two)) pbInt(it,3,sl.ench.ws); }
+    if(sl && !slotOff(k)){ const o=selected(sl); pbInt(it,1,o.id); if(S.ench&&sl.ench&&!(IS_WL()&&!IS_HEAL()&&k==='mainhand'&&!o.two)) pbInt(it,3,sl.ench.ws); }
     pbMsg(eq,1,it); });
-  const pl=[]; pbInt(pl,54,2); if(CLS()==='mage') pbInt(pl,1,4); pbMsg(pl,3,eq); // the Mage sim needs a race (4, as WoW Forever BiS List sends)
+  const pl=[]; pbInt(pl,54,2); if(CLS()==='mage'||CLS()==='paladin') pbInt(pl,1,4); pbMsg(pl,3,eq); // the Mage sim needs a race (4, as WoW Forever BiS List sends)
   const set=[]; pbInt(set,15,2); pbMsg(set,3,pl);
   try{
     const stream=new Blob([new Uint8Array(set)]).stream().pipeThrough(new CompressionStream('deflate'));
@@ -1866,6 +2272,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 // Item icons (Wowhead Forever icon names, served from Wowhead's image CDN). If an image can't load,
 // the quality-coloured frame with the item's initial stays as a fallback.
 const ICONS={"2100":"inv_weapon_rifle_06","2244":"inv_sword_18","2246":"inv_jewelry_ring_05","11626":"inv_misc_cape_18","11669":"inv_jewelry_ring_05","11684":"spell_frost_frostbrand","11726":"inv_chest_chain_15","11815":"inv_jewelry_talisman_01","11927":"inv_pants_04","12548":"inv_jewelry_ring_05","12555":"inv_boots_plate_06","12587":"inv_helmet_46","12590":"inv_weapon_shortblade_25","12618":"inv_chest_plate10","12620":"inv_helmet_02","12640":"inv_helmet_36","12653":"inv_weapon_bow_08","12783":"inv_sword_17","12798":"inv_axe_12","12927":"inv_shoulder_10","12936":"inv_bracer_17","12940":"inv_sword_43","12952":"inv_helmet_23","13091":"inv_jewelry_talisman_08","13098":"inv_jewelry_ring_18","13162":"inv_gauntlets_29","13204":"inv_mace_15","13340":"inv_misc_cape_20","13380":"inv_weapon_rifle_07","13397":"inv_misc_cape_19","13400":"inv_bracer_17","13404":"inv_misc_bandana_01","13498":"inv_pants_04","13944":"inv_chest_chain_17","13959":"inv_belt_13","13965":"inv_misc_armorkit_09","13967":"inv_boots_plate_04","14503":"inv_shoulder_25","14525":"inv_gauntlets_29","14552":"inv_shoulder_20","14620":"inv_belt_12","14624":"inv_chest_chain_15","15062":"inv_pants_wolf","15063":"inv_gauntlets_26","15065":"inv_pants_wolf","15411":"inv_jewelry_talisman_07","15413":"inv_chest_plate09","16734":"inv_boots_plate_03","16996":"inv_weapon_bow_04","17713":"inv_jewelry_ring_17","18168":"spell_arcane_portaldarnassus","18315":"inv_jewelry_ring_28","18323":"inv_weapon_bow_03","18370":"inv_misc_stonetablet_04","18375":"inv_bracer_07","18376":"inv_mace_07","18381":"inv_misc_eye_01","18466":"inv_jewelry_talisman_10","18495":"inv_misc_cape_21","18537":"inv_stone_02","18696":"inv_shield_02","18738":"inv_weapon_crossbow_04","19044":"inv_belt_09","19049":"inv_gauntlets_26","19058":"inv_shoulder_26","19107":"inv_weapon_crossbow_07","19120":"inv_misc_rune_07","19321":"spell_frost_chillingarmor","19325":"inv_jewelry_ring_35","19491":"inv_jewelry_necklace_14","20521":"inv_helmet_01","22150":"inv_jewelry_amulet_05","22198":"inv_shield_22","22232":"inv_belt_18","22241":"inv_shoulder_07","22321":"inv_misc_gem_bloodstone_01","22328":"inv_pants_04","22331":"inv_jewelry_ring_33","22337":"inv_misc_cape_19","22340":"inv_jewelry_necklace_04","22384":"inv_hammer_08","22385":"inv_pants_04","226857":"inv_boots_plate_03","226861":"inv_gauntlets_26","226862":"inv_chest_plate03","226865":"inv_bracer_18","226866":"inv_belt_34","226867":"inv_shoulder_30","226869":"inv_helmet_02","226871":"inv_boots_plate_03","226872":"inv_chest_plate03","227814":"inv_belt_11","237825":"inv_pants_plate_20","250552":"inv_gauntlets_22","250562":"inv_boots_plate_20v1","250572":"inv_belt_37a","250577":"inv_shoulder_12","250582":"inv_bracer_23a","252483":"inv_chest_leather_08","252484":"inv_chest_fur","260219":"inv_jewelcrafting_70_lvlupring_purple","270275":"inv_misc_coin_09","271948":"inv_gauntlets_27","271956":"inv_shoulder_12","272403":"inv_belt_33","272408":"inv_jewelry_ring_01","272409":"inv_jewelry_ring_01","272414":"inv_misc_cape_10","272415":"inv_misc_cape_16","272437":"inv_engineering_90_lightningbox","272440":"ui_profession_engineering","275618":"inv_boots_chain_11","275736":"inv_misc_horn_03","276743":"inv_misc_armorkit_02","277202":"trade_archaeology_pendant-of-the-aqir","279259":"inv_sword_07","279264":"inv_gauntlets_28","279265":"inv_pants_plate_15","280010":"inv_bracer_14","280015":"inv_jewelry_ring_41","280020":"inv_weapon_rifle_04","280021":"spell_shadow_vampiricaura","280022":"inv_sword_33","280061":"inv_bracer_08","280065":"inv_misc_bone_01","281587":"inv_sword_36","284086":"inv_helmet_41","287023":"inv_bracer_16","287033":"inv_boots_chain_08","226868":"inv_pants_04","12602":"inv_shield_20","15873":"inv_drink_03","13142":"inv_belt_33","226870":"inv_gauntlets_26","871":"inv_axe_17","13952":"inv_axe_03","10847":"inv_sword_38","16309":"inv_jewelry_talisman_11","13533":"inv_shoulder_18","18677":"inv_misc_cape_13","12905":"inv_chest_cloth_16","20476":"inv_bracer_12","13532":"inv_gauntlets_31","13963":"inv_gauntlets_15","17750":"inv_belt_25","13526":"inv_belt_09","13527":"inv_boots_plate_09","275984":"inv_jewelry_ring_10","18399":"inv_jewelry_ring_28","274759":"inv_misc_enggizmos_16","18638":"inv_misc_enggizmos_04","274658":"inv_axe_13","22266":"inv_spear_01","14002":"inv_shield_05","12651":"inv_weapon_crossbow_04","16992":"inv_weapon_rifle_08","13530":"inv_boots_05","12464":"inv_gauntlets_19"};
+Object.assign(ICONS,{"252561": "inv_helmet_32", "14140": "inv_misc_bandana_01", "226981": "inv_helmet_08", "260212": "inv_helmet_50", "13102": "inv_jewelry_ring_03", "18723": "inv_jewelry_necklace_01", "1443": "inv_jewelry_amulet_01", "13960": "inv_misc_orb_03", "19426": "inv_jewelry_necklace_16", "10769": "inv_misc_orb_03", "12625": "inv_shoulder_20", "14139": "inv_shoulder_02", "250579": "inv_shoulder_20", "22234": "inv_shoulder_09", "15061": "inv_shoulder_18", "18510": "inv_misc_cape_01", "272413": "inv_misc_cape_06", "18389": "inv_misc_cape_01", "275711": "inv_misc_cape_10", "276072": "inv_misc_cape_20", "15047": "inv_chest_chain_06", "250601": "inv_chest_plate09", "280027": "inv_chest_plate09", "226984": "inv_chest_plate03", "13346": "inv_chest_cloth_08", "13969": "inv_bracer_16", "18525": "inv_bracer_12", "250584": "inv_bracer_21b", "18459": "inv_bracer_19", "254061": "inv_bracer_23b", "18409": "inv_gauntlets_17", "250554": "inv_gauntlets_26", "20296": "inv_gauntlets_12", "18527": "inv_gauntlets_10", "12554": "inv_gauntlets_32", "14553": "inv_belt_09", "18702": "inv_belt_28", "18391": "inv_belt_26", "19047": "inv_belt_09", "18327": "inv_belt_17", "250600": "inv_pants_plate_21", "12945": "inv_pants_03", "252486": "inv_pants_leather_26", "18682": "inv_pants_02", "18386": "inv_pants_06", "275621": "inv_boots_chain_12", "275609": "inv_boots_cloth_01", "13954": "inv_boots_08", "254107": "inv_boots_cloth_06", "18507": "inv_boots_05", "16058": "inv_jewelry_ring_19", "272407": "inv_jewelry_ring_60", "13178": "inv_jewelry_ring_22", "18022": "inv_jewelry_ring_30", "286428": "inv_jewelry_ring_33", "18395": "inv_jewelry_ring_11", "22334": "inv_jewelry_ring_05", "18472": "inv_jewelry_talisman_10", "20512": "inv_misc_gem_pearl_04", "11302": "inv_jewelry_talisman_06", "11819": "inv_jewelry_talisman_06", "12930": "inv_misc_root_02", "270225": "inv_qiraj_jewelglyphed", "272439": "inv_misc_enggizmos_36", "272438": "inv_misc_blizzcon09_graphicscard", "18717": "inv_hammer_06", "22333": "inv_hammer_04", "276069": "inv_mace_14", "274430": "inv_axe_04", "276397": "inv_mace_14", "272436": "inv_misc_book_11", "228175": "inv_relics_libramofhope", "22400": "inv_relics_libramoftruth", "23203": "inv_relics_libramoftruth", "272434": "inv_misc_book_12", "226989": "inv_helmet_08", "12620": "inv_helmet_02", "276071": "inv_helmet_25", "250597": "inv_helmet_10", "12952": "inv_helmet_23", "13177": "inv_jewelry_amulet_04", "13091": "inv_jewelry_talisman_08", "18381": "inv_misc_eye_01", "287024": "inv_jewelry_talisman_05", "275736": "inv_misc_horn_03", "14552": "inv_shoulder_20", "250578": "inv_shoulder_03", "250577": "inv_shoulder_12", "18384": "inv_shoulder_17", "18493": "inv_shoulder_26", "18495": "inv_misc_cape_21", "18413": "inv_misc_cape_06", "284197": "inv_misc_cape_03", "12967": "inv_misc_cape_05", "281746": "inv_misc_pelt_bear_02", "14624": "inv_chest_chain_15", "275005": "inv_chest_plate01", "15413": "inv_chest_plate09", "18503": "inv_chest_chain_14", "12618": "inv_chest_plate10", "250583": "inv_bracer_14", "250582": "inv_bracer_23a", "287023": "inv_bracer_16", "18351": "inv_bracer_18", "12550": "inv_bracer_17", "250553": "inv_gauntlets_50", "250552": "inv_gauntlets_22", "14622": "inv_gauntlets_28", "13072": "inv_gauntlets_03", "18383": "inv_gauntlets_09", "14620": "inv_belt_12", "250573": "inv_belt_29", "250572": "inv_belt_37a", "16736": "inv_belt_34", "12115": "inv_belt_34", "226988": "inv_pants_04", "22328": "inv_pants_04", "14623": "inv_pants_04", "250596": "inv_pants_plate_10", "11927": "inv_pants_04", "226991": "inv_boots_plate_03", "14621": "inv_boots_01", "250563": "inv_boots_plate_19v1", "250562": "inv_boots_plate_20v1", "250548": "inv_boots_plate_19v1", "22331": "inv_jewelry_ring_33", "18315": "inv_jewelry_ring_28", "11669": "inv_jewelry_ring_05", "284041": "inv_jewelry_ring_17", "276396": "inv_jewelry_ring_21", "272409": "inv_jewelry_ring_01", "15873": "inv_drink_03", "18370": "inv_misc_stonetablet_04", "19024": "inv_misc_armorkit_04", "17774": "inv_jewelry_talisman_08", "13966": "inv_jewelry_talisman_09", "272440": "ui_profession_engineering", "14557": "inv_misc_horn_03", "276743": "inv_misc_armorkit_02", "11810": "inv_jewelry_amulet_01", "10779": "spell_shadow_lifedrain", "22383": "inv_sword_51", "18347": "inv_axe_11", "281587": "inv_sword_36", "18044": "inv_drink_04", "13014": "inv_axe_21", "280022": "inv_sword_33", "12602": "inv_shield_20", "281637": "inv_shield_02", "14002": "inv_shield_05", "10835": "inv_shield_04", "275864": "inv_shield_13", "272435": "inv_misc_book_04", "22401": "inv_relics_libramofhope", "12640": "inv_helmet_36", "250599": "inv_helmet_22", "13404": "inv_misc_bandana_01", "252605": "inv_helmet_09", "252604": "inv_helmet_09", "15411": "inv_jewelry_talisman_07", "19491": "inv_jewelry_necklace_14", "14558": "inv_jewelry_necklace_08", "18317": "inv_jewelry_necklace_03", "12929": "inv_jewelry_necklace_05", "226969": "inv_shoulder_10", "19050": "inv_shoulder_19", "226987": "inv_shoulder_10", "226979": "inv_shoulder_10", "18720": "inv_shoulder_23", "272411": "inv_misc_cape_05", "272414": "inv_misc_cape_10", "272415": "inv_misc_cape_16", "18496": "inv_misc_cape_02", "284866": "inv_misc_cape_17", "226973": "inv_chest_plate03", "226992": "inv_chest_plate03", "252484": "inv_chest_fur", "11726": "inv_chest_chain_15", "252483": "inv_chest_leather_08", "226970": "inv_bracer_14", "226977": "inv_bracer_14", "226985": "inv_bracer_14", "13400": "inv_bracer_17", "20481": "inv_bracer_05", "226975": "inv_gauntlets_19", "280028": "inv_gauntlets_30", "226990": "inv_gauntlets_19", "226982": "inv_gauntlets_19", "14615": "inv_gauntlets_26", "226971": "inv_belt_11", "18405": "inv_belt_31", "11662": "inv_belt_29", "226978": "inv_belt_11", "22232": "inv_belt_18", "252606": "inv_pants_mail_36", "252603": "inv_pants_mail_09", "13498": "inv_pants_04", "14554": "inv_pants_04", "226974": "inv_boots_plate_03", "226983": "inv_boots_plate_03", "287033": "inv_boots_chain_08", "18692": "inv_boots_plate_08", "22433": "inv_jewelry_ring_16", "12548": "inv_jewelry_ring_05", "275738": "inv_jewelry_ring_16", "276073": "inv_jewelry_ring_17", "12543": "inv_jewelry_ring_05", "12545": "inv_jewelry_ring_05", "13001": "inv_jewelry_ring_12", "272406": "inv_jewelry_ring_24", "272408": "inv_jewelry_ring_01", "22339": "inv_jewelry_ring_35", "18500": "inv_jewelry_ring_13", "18314": "inv_jewelry_ring_31", "13965": "inv_misc_armorkit_09", "11815": "inv_jewelry_talisman_01", "270276": "inv_misc_coin_08", "280065": "inv_misc_bone_01", "272437": "inv_engineering_90_lightningbox", "647": "inv_sword_19", "250617": "inv_axe_04", "280059": "inv_spear_08", "12784": "inv_axe_09", "13505": "inv_sword_17"});
 Object.assign(ICONS,{"226935":"inv_crown_02","22267":"inv_helmet_62","12604":"inv_crown_02","18727":"inv_helmet_51","13390":"inv_misc_bandage_15","22403":"inv_jewelry_necklace_10","12103":"inv_jewelry_talisman_08","22149":"inv_jewelry_amulet_05","19426":"inv_jewelry_necklace_16","1443":"inv_jewelry_amulet_01","227808":"inv_shoulder_19","19050":"inv_shoulder_19","13374":"inv_shoulder_02","18681":"inv_shoulder_05","18720":"inv_shoulder_23","272411":"inv_misc_cape_05","18510":"inv_misc_cape_01","15421":"inv_misc_cape_07","11623":"inv_misc_cape_20","19121":"inv_misc_cape_17","18389":"inv_misc_cape_01","226932":"inv_chest_cloth_25","14152":"inv_chest_cloth_38","280057":"inv_chest_cloth_25","13314":"inv_chest_cloth_12","18385":"inv_chest_cloth_51","226929":"inv_jewelry_ring_23","18497":"inv_bracer_13","11962":"inv_bracer_13","254123":"inv_bracer_13","254069":"inv_bracer_21b","226930":"inv_gauntlets_17","14146":"inv_gauntlets_06","13253":"inv_gauntlets_14","287018":"inv_gauntlets_17","254103":"inv_gauntlets_21","228190":"inv_belt_09","18405":"inv_belt_31","272393":"inv_belt_43a","11662":"inv_belt_29","13956":"inv_belt_12","226933":"inv_pants_06","13170":"inv_pants_13","16687":"inv_pants_06","12965":"inv_pants_06","13389":"inv_pants_06","226931":"inv_boots_02","22231":"inv_boots_cloth_02","18102":"inv_boots_05","11822":"inv_boots_05","22311":"inv_boots_cloth_05","22339":"inv_jewelry_ring_35","12543":"inv_jewelry_ring_05","12545":"inv_jewelry_ring_05","18314":"inv_jewelry_ring_31","275738":"inv_jewelry_ring_16","13001":"inv_jewelry_ring_12","272406":"inv_jewelry_ring_24","18468":"inv_jewelry_talisman_10","13968":"inv_jewelry_talisman_08","13213":"inv_misc_gem_pearl_01","12930":"inv_misc_root_02","249469":"inv_misc_gem_sapphire_01","272438":"inv_misc_blizzcon09_graphicscard","13937":"inv_jewelry_talisman_12","280082":"inv_staff_29","873":"inv_staff_13","18534":"inv_staff_32","18353":"inv_staff_08","13938":"inv_misc_bone_taurenskull_01","18761":"inv_wand_12","249385":"inv_wand_07","18338":"inv_wand_02","280031":"inv_wand_04","3075":"inv_helmet_44","280072":"inv_helmet_52","23125":"inv_belt_18","12929":"inv_jewelry_necklace_05","19059":"inv_shoulder_13","226936":"inv_shoulder_23","13007":"inv_misc_cape_18","254065":"inv_bracer_23a","18408":"inv_gauntlets_19","226934":"inv_belt_08","9484":"inv_pants_08","14045":"inv_pants_06","14144":"inv_pants_01","13369":"inv_boots_05","22433":"inv_jewelry_ring_16","12926":"spell_holy_innerfire","270276":"inv_misc_coin_08","270225":"inv_qiraj_jewelglyphed","20036":"inv_misc_gem_bloodstone_02","944":"inv_staff_07","280023":"inv_jewelry_talisman_17","22408":"inv_wand_07","11748":"inv_staff_13","10041":"inv_crown_01","275736":"inv_misc_horn_03","11782":"inv_shoulder_02","272415":"inv_misc_cape_16","272414":"inv_misc_cape_10","14136":"inv_chest_cloth_49","13535":"inv_chest_cloth_47","14340":"inv_chest_cloth_46","254063":"inv_bracer_22a","275390":"inv_bracer_07","287028":"inv_bracer_13","13870":"inv_gauntlets_05","254083":"inv_belt_39a","13871":"inv_pants_08","18307":"inv_boots_05","254109":"inv_boots_07","275606":"inv_boots_cloth_04","280015":"inv_jewelry_ring_41","219345":"spell_nature_slow","270275":"inv_misc_coin_09","19120":"inv_misc_rune_07","276744":"inv_misc_bag_06","13161":"inv_staff_29","10572":"inv_wand_01","7514":"inv_wand_05"});
 Object.assign(ICONS,{"944":"inv_staff_07","3075":"inv_helmet_44","9484":"inv_pants_08","10041":"inv_crown_01","11623":"inv_misc_cape_20","11662":"inv_belt_29","11748":"inv_staff_13","11822":"inv_boots_05","11924":"inv_chest_cloth_16","11962":"inv_bracer_13","12103":"inv_jewelry_talisman_08","12543":"inv_jewelry_ring_05","12545":"inv_jewelry_ring_05","12589":"inv_belt_11","12930":"inv_misc_root_02","12965":"inv_pants_06","13001":"inv_jewelry_ring_12","13170":"inv_pants_13","13253":"inv_gauntlets_14","13314":"inv_chest_cloth_12","13369":"inv_boots_05","13388":"inv_chest_leather_10","13396":"inv_misc_bone_elfskull_01","13937":"inv_jewelry_talisman_12","13938":"inv_misc_bone_taurenskull_01","13968":"inv_jewelry_talisman_08","14106":"inv_chest_cloth_09","14107":"inv_pants_06","14111":"inv_helmet_34","14112":"inv_shoulder_23","14136":"inv_chest_cloth_49","14144":"inv_pants_01","14146":"inv_gauntlets_06","14153":"inv_chest_cloth_51","15421":"inv_misc_cape_07","15999":"inv_helmet_47","16687":"inv_pants_06","18102":"inv_boots_05","18350":"inv_misc_cape_18","18353":"inv_staff_08","18385":"inv_chest_cloth_51","18405":"inv_belt_31","18407":"inv_gauntlets_19","18408":"inv_gauntlets_19","18467":"inv_jewelry_talisman_10","18497":"inv_bracer_13","18510":"inv_misc_cape_01","18534":"inv_staff_32","18681":"inv_shoulder_05","18691":"inv_jewelry_necklace_06","18720":"inv_shoulder_23","18727":"inv_helmet_51","18735":"inv_boots_03","18740":"inv_belt_13","18761":"inv_wand_12","19050":"inv_shoulder_19","19059":"inv_shoulder_13","19426":"inv_jewelry_necklace_16","20534":"inv_misc_gem_02","20536":"inv_sword_48","21318":"inv_gauntlets_24","22149":"inv_jewelry_amulet_05","22231":"inv_boots_cloth_02","22256":"inv_gauntlets_17","22267":"inv_helmet_62","22339":"inv_jewelry_ring_35","22342":"inv_pants_09","22403":"inv_jewelry_necklace_10","22408":"inv_wand_07","22433":"inv_jewelry_ring_16","23125":"inv_belt_18","219345":"spell_nature_slow","226905":"inv_belt_12","226907":"inv_bracer_13","226909":"inv_helmet_29","226910":"inv_pants_08","226911":"inv_gauntlets_32","227808":"inv_shoulder_19","228190":"inv_belt_09","249385":"inv_wand_07","254065":"inv_bracer_23a","254067":"inv_bracer_13","254087":"inv_belt_04","254101":"inv_gauntlets_32","254113":"inv_boots_05","254123":"inv_bracer_13","270225":"inv_qiraj_jewelglyphed","270276":"inv_misc_coin_08","272406":"inv_jewelry_ring_24","272411":"inv_misc_cape_05","272438":"inv_misc_blizzcon09_graphicscard","275606":"inv_boots_cloth_04","275738":"inv_jewelry_ring_16","276877":"inv_helmet_50","280023":"inv_jewelry_talisman_17","280057":"inv_chest_cloth_25","280082":"inv_staff_29","22383":"inv_sword_51","19309":"inv_misc_book_06","19315":"inv_misc_branch_01"});
 const ICON_URL=(name,size)=>`https://wow.zamimg.com/images/wow/icons/${size}/${name}.jpg`;
@@ -1881,7 +2288,7 @@ function ttHTML(id){
   L.push(`<div class="tth">${ico(id,'tt')}<div class="n q${o.q}">${esc(o.n)}</div></div>`);
   L.push(`<div>${o.bind==='boe'?T.boe:T.bop}</div>`);
   if(o.uniq===1) L.push(`<div>${T.uniq}</div>`); if(o.uniq===2) L.push(`<div>${T.uniq2}</div>`);
-  L.push(`<div class="row"><span>${o.two?(S.lang==='es'?'Dos manos':'Two-Hand'):o.ty==='held'?T.ty.held:T.slot[o.slot]}</span><span>${o.ty==='held'?'':T.ty[o.ty]||''}</span></div>`);
+  L.push(`<div class="row"><span>${o.two?(S.lang==='es'?'Dos manos':'Two-Hand'):o.ty==='held'?T.ty.held:o.ty==='relic'?(S.lang==='es'?'Reliquia':'Relic'):T.slot[o.slot]}</span><span>${o.ty==='held'?'':T.ty[o.ty]||''}</span></div>`);
   if(o.dmg){ const d=o.dmg; L.push(`<div class="row"><span>${d.min?`${d.min} - ${d.max} ${T.dmg}`:''}</span><span>${T.speed} ${d.spd.toFixed(2)}</span></div><div>(${d.dps.toFixed(1)} ${T.dps})</div>`); }
   if(s.armor) L.push(`<div>${s.armor} ${T.armor}</div>`);
   if(s.bv&&o.ty==='shield') L.push(`<div>${s.bv} ${T.block}</div>`);
@@ -1892,7 +2299,7 @@ function ttHTML(id){
   const eq=[];
   const caster=o.spell||(s.sp||s.shp||s.fip||s.arp||s.frp)&&!s.ap&&!s.str&&!s.agi;
   if(s.def) eq.push(T.def(s.def)); if(s.hit) eq.push(caster?T.shit(s.hit):T.hit(s.hit)); if(s.crit) eq.push(caster?T.scrit(s.crit):T.crit(s.crit)); if(s.exp) eq.push(T.exp(s.exp)); if(s.blk) eq.push(T.blk(s.blk));
-  if(s.dodge) eq.push(T.dodge(s.dodge)); if(s.parry) eq.push(T.parry(s.parry)); if(s.bv&&o.ty!=='shield') eq.push(T.bv(s.bv)); if(s.ap) eq.push(T.ap(s.ap)); if(s.hp5) eq.push(T.hp5(s.hp5)); if(s.sp) eq.push(T.sp(s.sp)); if(s.shp) eq.push(T.shp(s.shp)); if(s.arp) eq.push(T.arp(s.arp)); if(s.frp) eq.push(T.frp(s.frp)); if(s.fip) eq.push(T.fip(s.fip)); if(s.mp5) eq.push(T.mp5(s.mp5)); if(s.pen) eq.push(T.pen(s.pen)); if(s.haste) eq.push(T.haste(s.haste));
+  if(s.dodge) eq.push(T.dodge(s.dodge)); if(s.parry) eq.push(T.parry(s.parry)); if(s.bv&&o.ty!=='shield') eq.push(T.bv(s.bv)); if(s.ap) eq.push(T.ap(s.ap)); if(s.hp5) eq.push(T.hp5(s.hp5)); if(s.sp) eq.push(T.sp(s.sp)); if(s.heal) eq.push(T.heal(s.heal)); if(s.hop) eq.push(T.hop(s.hop)); if(s.shp) eq.push(T.shp(s.shp)); if(s.arp) eq.push(T.arp(s.arp)); if(s.frp) eq.push(T.frp(s.frp)); if(s.fip) eq.push(T.fip(s.fip)); if(s.mp5) eq.push(T.mp5(s.mp5)); if(s.pen) eq.push(T.pen(s.pen)); if(s.haste) eq.push(T.haste(s.haste));
   eq.forEach(x=>L.push(`<div class="eq">${T.eq} ${x}</div>`));
   (o.fx||[]).forEach(f=>L.push(`<div class="eq">${T.fx[f]}</div>`));
   if(o.set) L.push(`<div class="set">${T.set}: ${esc(o.set)}</div>`);
@@ -1929,7 +2336,7 @@ function dl(a,b,fmt,lowerBetter){ const d=b-a; if(Math.abs(d)<0.005) return ''; 
 function deltaChips(sl,o,cur){
   if(o.id===cur.id) return `<span class="cur">${U('cur')}</span>`;
   const a=calc(), b=calc({[sl.k]:o});
-  const parts=IS_WL()?[['hit','Hit',x=>f1(x)+'%'],['sp','SP',x=>Math.round(x)],['crit','Crit',x=>f2(x)+'%'],['int','Int',x=>Math.round(x)],['ep','EP',f1]]:IS_FURY()?[['hit','Hit',x=>f1(x)+'%'],['crit','Crit',x=>f2(x)+'%'],['ap','AP',x=>Math.round(x)],['exp','Exp',x=>f1(x)+'%'],['ep','EP',f1]]:[['D','Def',x=>Math.round(x)],['hit','Hit',x=>f1(x)+'%'],['avoid',U('avoidL').split(' ')[0],x=>f2(x)+'%'],['block',U('blockL').split(' ')[0],x=>f2(x)+'%'],['armor','Arm',x=>Math.round(x)],['sta','Sta',x=>Math.round(x)],['ep','EP',f1]];
+  const parts=IS_HEAL()?[['heal',S.lang==='es'?'Sanación':'Healing',x=>Math.round(x)],['crit','Crit',x=>f2(x)+'%'],['int','Int',x=>Math.round(x)],['mp5','MP5',x=>Math.round(x)],['ep','EP',f1]]:IS_WL()?[['hit','Hit',x=>f1(x)+'%'],['sp','SP',x=>Math.round(x)],['crit','Crit',x=>f2(x)+'%'],['int','Int',x=>Math.round(x)],['ep','EP',f1]]:IS_FURY()?[['hit','Hit',x=>f1(x)+'%'],['crit','Crit',x=>f2(x)+'%'],['ap','AP',x=>Math.round(x)],['exp','Exp',x=>f1(x)+'%'],['ep','EP',f1]]:[['D','Def',x=>Math.round(x)],['hit','Hit',x=>f1(x)+'%'],['avoid',U('avoidL').split(' ')[0],x=>f2(x)+'%'],['block',U('blockL').split(' ')[0],x=>f2(x)+'%'],['armor','Arm',x=>Math.round(x)],['sta','Sta',x=>Math.round(x)],['ep','EP',f1]];
   const out=parts.map(([k,lb,fmt])=>{ const d=b[k]-a[k]; if(Math.abs(d)<0.005) return ''; return `<span class="${d>0?'up':'dn'}">${d>0?'+':''}${fmt(d)} ${lb}</span>`; }).join('');
   return out||'<span class="cur">=</span>';
 }
@@ -1943,17 +2350,17 @@ function renderStatsFury(){
   const T=Object.assign({c:5},S.talents||{});
   $('stats').innerHTML=`<h3>${U('capsF')}</h3><p class="model">${U('modelF')}</p>
     ${p?`<div class="note" style="font-size:12px;color:var(--gold);text-align:center">${U('prevL')} ${itemRef(PREVIEW.id)}</div>`:''}
-    ${bar(U('hitL'),'hit',FMODEL.hitCap,pc1,U('hitNoteF')(optimizeHit(false).hit.toFixed(1)),true)}
-    ${bar(U('expL'),'exp',FMODEL.expCap,pc1,U('expNoteF'),true)}
+    ${bar(U('hitL'),'hit',MEL().M.hitCap,pc1,U('hitNoteF')((optimizeHit(false).hit+MEL().hitTal).toFixed(1)),true)}
+    ${S.spec==='fury'?bar(U('expL'),'exp',MEL().M.expCap,pc1,U('expNoteF'),true):''}
     <div class="av">
       ${line(U('critTot'),'crit',pc1)}${line(U('apTot'),'ap',n0)}${line(U('strT'),'str',n0)}${line(U('agiT'),'agi',n0)}
-      ${line(U('mhL'),'mh',f1)}${line(U('ohL'),'oh',f1)}
+      ${line(U('mhL'),'mh',f1)}${S.spec==='fury'?line(U('ohL'),'oh',f1):line(U('spL'),'sp',n0)+line(U('intT'),'int',n0)}
       ${line(U('hpL'),'hp',n0)}${line(U('armorL'),'armor',n0)}${line('EP (WFB)','ep',f1)}
     </div>
     ${v.set&&v.set.hit?`<div class="note" style="text-align:center">${U('setOn')('Devilsaur Armor','+2% hit')}</div>`:''}
     <p class="model">${U('epNoteF')}</p>
     <div class="tal"><div class="row"><b>${U('talT')}</b><span>${U('talNote')}</span></div>
-      <label><span>Cruelty<small>+1% crit/rank</small></span><select id="tal-c" data-tal="c"${talMiss('c',T.c)}>${[0,1,2,3,4,5].map(r=>`<option ${T.c===r?'selected':''}>${r}</option>`).join('')}</select></label>
+      ${IS_PAL()?palTalRows():`<label><span>Cruelty<small>+1% crit/rank</small></span><select id="tal-c" data-tal="c"${talMiss('c',T.c)}>${[0,1,2,3,4,5].map(r=>`<option ${T.c===r?'selected':''}>${r}</option>`).join('')}</select></label>`}
     </div>`;
 }
 function renderStatsWL(){
@@ -1963,24 +2370,29 @@ function renderStatsWL(){
       <div class="track">${p?`<span class="ghost" style="width:${bpct}%"></span>`:''}<i class="${val>=cap?'ok':(soft?'soft':'')}" style="width:${pct}%;${p?'opacity:.85':''}"></i></div>${note?`<div class="note">${note}</div>`:''}</div>`; };
   const n0=x=>String(Math.round(x)), pc=x=>f2(x)+'%';
   const line=(lbl,key,fmt)=>`<span>${lbl}</span><span></span><b>${fmt(v[key])}${p?dl(a[key],v[key],fmt):''}</b>`;
-  const T=WL_TAL(), TU=WL_TAL_USER(), best=runOptWL('hit').hit+T.sup, HT=HIT_TAL(), C=CASTER[S.spec], mage=IS_MAGE();
+  const T=WL_TAL(), TU=WL_TAL_USER(), heal=IS_HEAL(), best=heal?0:runOptWL('hit').hit+T.sup, HT=HIT_TAL(), C=CASTER[S.spec], mage=IS_MAGE();
   $('stats').innerHTML=`<h3>${U('capsWL')}</h3><p class="model">${U('modelWL')}</p>
     ${p?`<div class="note" style="font-size:12px;color:var(--gold);text-align:center">${U('prevL')} ${itemRef(PREVIEW.id)}</div>`:''}
-    ${bar(U('hitWL'),'hit',WLMODEL.hitCap,x=>f1(x)+'%',U('hitNoteWL')(HT.name,T.rank,HT.max,T.sup,f1(wlGearHitCap()),f1(best),U(talSrc(HT.key==='supD'?'sup':HT.key)==='addon'?'talAddon':talSrc(HT.key==='supD'?'sup':HT.key)==='manual'?'talManual':'talAssumed')),true)}
+    ${heal?'':bar(U('hitWL'),'hit',WLMODEL.hitCap,x=>f1(x)+'%',U('hitNoteWL')(HT.name,T.rank,HT.max,T.sup,f1(wlGearHitCap()),f1(best),U(talSrc(HT.key==='supD'?'sup':HT.key)==='addon'?'talAddon':talSrc(HT.key==='supD'?'sup':HT.key)==='manual'?'talManual':'talAssumed')),true)}
     <div class="av">
-      ${line(U('spL'),'sp',n0)}${mage?line(U(C.sk),'school',n0):line(U('shadowL'),'shadow',n0)+line(U('fireSpL'),'fire',n0)}
+      ${heal?line(U('healL'),'heal',n0):line(U('spL'),'sp',n0)}${heal?'':mage?line(U(C.sk),'school',n0):line(U('shadowL'),'shadow',n0)+line(U('fireSpL'),'fire',n0)}
       ${line(U('critWL'),'crit',pc)}${line(U('intT'),'int',n0)}${line(U('staT'),'sta',n0)}
       ${line(U('spiT'),'spi',n0)}${line('MP5','mp5',n0)}${line(U('penL'),'pen',n0)}${line('EP (WFB)','ep',f1)}
     </div>
-    <p class="model">${U('epNoteWL')(f1(HITW_WL()))}</p>
-    <div class="tal"><div class="row"><b>${U('talT')}</b><span>${U('talNote')}</span></div>
+    <p class="model">${heal?U('epNoteH'):U('epNoteWL')(f1(HITW_WL()))}</p>
+    ${heal?`<div class="tal"><div class="row"><b>${U('talT')}</b><span>${U('talNoteH')}</span></div></div>`:`<div class="tal"><div class="row"><b>${U('talT')}</b><span>${U('talNote')}</span></div>
       <label><span>${HT.name}<small>+${HT.per}% hit/rank · ${talTag(HT.key==='supD'?'sup':HT.key)}</small></span><select id="tal-${HT.key}" data-tal="${HT.key}"${talMiss(HT.key,TU.rank)}>${Array.from({length:HT.max+1},(_,r)=>`<option ${TU.rank===r?'selected':''}>${r}</option>`).join('')}</select></label>
       ${mage&&C.critTal?`<div class="row"><span>${U('mageCritNote')(C.critNote,C.critTal)}</span></div>`:''}
       ${S.spec==='arcane'?`<div class="row"><span>${U('arcMindNote')}</span></div>`:''}
       ${S.spec==='destro'?`<label><span>Devastation<small>+1% crit/rank · ${talTag('dev')}</small></span><select id="tal-dev" data-tal="dev"${talMiss('dev',TU.dev)}>${[0,1,2,3,4,5].map(r=>`<option ${TU.dev===r?'selected':''}>${r}</option>`).join('')}</select></label>`:''}
       ${S.spec==='demo'?`<div class="row"><span>${U('dkNote')}</span></div>`:''}
-    </div>`;
+    </div>`}`;
 }
+// Paladin talent rows: the plan assumes the build's ranks; a rank below it is shown in red
+const PAL_TAL={pprot:[['pa','Anticipation','+4 Def/rank',3,5],['pd','Deflection','+1% parry/rank',5,5],['pt','Toughness','+2% armor/rank',2,5],['pp','Precision','+1% hit/rank',3,3]],
+ ret:[['pp','Precision','+1% hit/rank',3,3],['cv','Conviction','+2% crit/rank',3,3]]};
+function palTalRows(){ return (PAL_TAL[S.spec]||[]).map(([k,n,h,req,max])=>{ const v=(S.talents||{})[k]??req;
+  return `<label><span>${n}<small>${h} · ${U('talBuildN')(req)}</small></span><select id="tal-${k}" data-tal="${k}"${v<req?' class="miss"':''}>${Array.from({length:max+1},(_,r)=>`<option ${v===r?'selected':''}>${r}</option>`).join('')}</select></label>`; }).join(''); }
 function renderStats(){
   if(IS_WL()) return renderStatsWL();
   if(IS_FURY()) return renderStatsFury();
@@ -1992,10 +2404,10 @@ function renderStats(){
   const line=(lbl,key,fmt,lowerBetter)=>`<span>${lbl}</span><span></span><b>${fmt(v[key])}${p?dl(a[key],v[key],fmt,lowerBetter):''}</b>`;
   $('stats').innerHTML=`<h3>${U('capsT')}</h3><p class="model">${U('model')}</p>
     ${p?`<div class="note" style="font-size:12px;color:var(--gold);text-align:center">${U('prevL')} ${itemRef(PREVIEW.id)}</div>`:''}
-    ${bar(U('defL'),'D',MODEL.defCap,n0, v.crit<=0?U('critImm'):U('critN')(f2(v.crit)))}
-    ${bar(U('hitL'),'hit',MODEL.hitCap,x=>f1(x)+'%',U('hitNote')(optimizeHit(false).hit.toFixed(1)),'soft')}
-    ${bar(U('expL'),'exp',MODEL.expCap,x=>f1(x)+'%')}
-    ${bar(U('crushL'),'full',MODEL.crushCap,pc,U('sbN')(f2(v.full+75)))}
+    ${bar(U('defL'),'D',TK().M.defCap,n0, v.crit<=0?U('critImm'):U('critN')(f2(v.crit)))}
+    ${bar(U('hitL'),'hit',TK().M.hitCap,x=>f1(x)+'%',U('hitNote')((optimizeHit(false).hit+TK().hitTal).toFixed(1)),'soft')}
+    ${S.spec==='prot'?bar(U('expL'),'exp',TK().M.expCap,x=>f1(x)+'%'):''}
+    ${bar(U('crushL'),'full',TK().M.crushCap,pc,U('sbN')(f2(v.full+75)))}
     <div class="av">
       ${line(U('missL'),'miss',pc)}${line(U('dodgeL'),'dodge',pc)}${line(U('parryL'),'parry',pc)}${line(U('blockL'),'block',pc)}
       ${line(U('avoidL'),'avoid',pc)}
@@ -2008,7 +2420,7 @@ function renderStats(){
     </div>
     <p class="model">${U('epNote')}</p>
     <div class="tal"><div class="row"><b>${U('talT')}</b><span>${U('talNote')}</span></div>
-      ${[['a','Anticipation','+4 Def/rank (Forever)'],['d','Deflection','+1% parry/rank'],['s','Shield Specialization','+1% block/rank']].map(([k,n,h])=>
+      ${IS_PAL()?palTalRows():[['a','Anticipation','+4 Def/rank (Forever)'],['d','Deflection','+1% parry/rank'],['s','Shield Specialization','+1% block/rank']].map(([k,n,h])=>
         `<label><span>${n}<small>${h}</small></span><select id="tal-${k}" data-tal="${k}"${talMiss(k,(S.talents||{})[k]??5)}>${[0,1,2,3,4,5].map(r=>`<option ${((S.talents||{})[k]??(k==='t'?0:5))===r?'selected':''}>${r}</option>`).join('')}</select></label>`).join('')}
     </div>`;
 }
@@ -2031,23 +2443,24 @@ function render(){
   $('fa').textContent=U('A'); $('fh').textContent=U('H'); $('simlink').textContent=U('sim');
   $('fa').setAttribute('aria-pressed',S.faction==='A'); $('fh').setAttribute('aria-pressed',S.faction==='H');
   $('les').setAttribute('aria-pressed',S.lang==='es'); $('len').setAttribute('aria-pressed',S.lang==='en');
-  renderSupport(); $('howPanel').innerHTML=U('how'); $('srcPanel').innerHTML=U(CLS()==='mage'?'srcMG':IS_WL()?'srcWL':IS_FURY()?'srcF':'src'); $('io').placeholder=U('ioPh');
+  renderSupport(); $('howPanel').innerHTML=U('how'); $('srcPanel').innerHTML=U(CLS()==='paladin'?'srcPAL':CLS()==='mage'?'srcMG':IS_WL()?'srcWL':IS_FURY()?'srcF':'src'); $('io').placeholder=U('ioPh');
   hideTT();
 
   const t=calc();
   const m=(lbl,val,cap,unit,soft)=>{const pct=Math.min(100,val/cap*100);return `<div class="meter"><div class="lbl">${lbl}<b>${unit==='%'?val.toFixed(1):Math.round(val)}${unit} / ${cap}${unit}</b></div><div class="track"><i class="${val>=cap?'ok':(soft?'soft':'')}" style="width:${pct}%"></i></div></div>`};
-  $('meters').innerHTML = IS_WL()? m(U('hit'),t.hit,WLMODEL.hitCap,'%',true)+`<div class="meter"><div class="lbl">${U('spL')}<b>${Math.round(t.school)}</b></div></div><div class="meter"><div class="lbl">${U('critWL')}<b>${t.crit.toFixed(1)}%</b></div></div>`
-    : IS_FURY()? m(U('hit'),t.hit,FMODEL.hitCap,'%',true)+m(U('expL'),t.exp,FMODEL.expCap,'%',true)+`<div class="meter"><div class="lbl">${U('critTot')}<b>${t.crit.toFixed(1)}% · AP ${Math.round(t.ap)}</b></div></div>`
-    : m(U('defGear'),t.D,MODEL.defCap,'')+m(U('hit'),t.hit,MODEL.hitCap,'%',true)+m(U('crushL').split(' (')[0],t.full,MODEL.crushCap,'%');
+  $('meters').innerHTML = IS_HEAL()? `<div class="meter"><div class="lbl">${U('healL')}<b>${Math.round(t.school)}</b></div></div><div class="meter"><div class="lbl">MP5<b>${Math.round(t.mp5)}</b></div></div><div class="meter"><div class="lbl">${U('critWL')}<b>${t.crit.toFixed(1)}%</b></div></div>`
+    : IS_WL()? m(U('hit'),t.hit,WLMODEL.hitCap,'%',true)+`<div class="meter"><div class="lbl">${U('spL')}<b>${Math.round(t.school)}</b></div></div><div class="meter"><div class="lbl">${U('critWL')}<b>${t.crit.toFixed(1)}%</b></div></div>`
+    : IS_FURY()? m(U('hit'),t.hit,MEL().M.hitCap,'%',true)+(S.spec==='fury'?m(U('expL'),t.exp,FMODEL.expCap,'%',true):'')+`<div class="meter"><div class="lbl">${U('critTot')}<b>${t.crit.toFixed(1)}% · AP ${Math.round(t.ap)}</b></div></div>`
+    : m(U('defGear'),t.D,TK().M.defCap,'')+m(U('hit'),t.hit,TK().M.hitCap,'%',true)+m(U('crushL').split(' (')[0],t.full,TK().M.crushCap,'%');
   simURL().then(u=>$('simlink').href=u);
 
   const al=[];
   const f1=selected(SLOTS.find(s=>s.k==='finger1')), f2=selected(SLOTS.find(s=>s.k==='finger2'));
   if(!S.offSlot.finger1&&!S.offSlot.finger2&&f1.id===f2.id) al.push(U('dupRing')(itemRef(f1.id)));
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return; const o=selected(sl); if(o.flag) al.push(`${itemRef(o.id)}: ${esc(tx(o.flag))}.`); });
-  if(IS_WL()&&t.hit<WLMODEL.hitCap) al.push(esc(U('hitShortWL')((WLMODEL.hitCap-t.hit).toFixed(1))));
-  if(!IS_FURY()&&!IS_WL()&&t.D<MODEL.defCap) al.push(esc(U('defShort')(MODEL.defCap-Math.round(t.D))));
-  if(IS_FURY()&&t.hit<FMODEL.hitCap) al.push(esc(U('hitShortF')((FMODEL.hitCap-t.hit).toFixed(1))));
+  if(IS_WL()&&!IS_HEAL()&&t.hit<WLMODEL.hitCap) al.push(esc(U('hitShortWL')((WLMODEL.hitCap-t.hit).toFixed(1))));
+  if(!IS_FURY()&&!IS_WL()&&t.D<TK().M.defCap) al.push(esc(U('defShort')(TK().M.defCap-Math.round(t.D))));
+  if(IS_FURY()&&t.hit<MEL().M.hitCap) al.push(esc(U('hitShortF')((MEL().M.hitCap-t.hit).toFixed(1))));
   $('alerts').innerHTML=al.map(a=>`<div class="alert">${a}</div>`).join('');
 
   const {order,need}=computeRoute();
@@ -2181,9 +2594,9 @@ function renderPresets(){
   const curMine=/^\d+$/.test(cur)&&mineOk(S.presets[+cur]);
   $('presetBar').innerHTML=`<select id="preSel" class="presel" aria-label="${U('presetL')}">
       <option value="" ${cur?'':'selected'} disabled>${U('presetPick')}</option>
-      <optgroup label="${U('pgLists')}">${o('wfb','WoW Forever BiS List')}${CLS()==='mage'?'':o('wtbc','wowtbc.gg')}${IS_WL()?'':IS_FURY()?o('su','sixtyupgrades'):o('bal',U('balP'),U('balTip'))}</optgroup>
-      <optgroup label="${U(IS_WL()?'pgOptWL':IS_FURY()?'pgOptF':'pgOpt')}">${IS_WL()?o('opt',U('optWL'),U('optTipWL'))+o('nocraft',U('nocraftWL'),U('nocraftTip')):IS_FURY()?o('hit',U('maxHitF'),U('maxHitTipF'))+o('nocraft',U('nocraftPF'),U('nocraftTip')):o('hit',U('maxHit'),U('maxHitTip'))+o('dmg',U('dmgP'),U('dmgTip'))+o('tank',U('tankP'),U('tankTip'))+o('nocraft',U('nocraftP'),U('nocraftTip'))}</optgroup>
-      ${IS_FURY()||IS_WL()?'':`<optgroup label="${U('pgRes')}">${o('nr',U('resNR'),U('resTip'))}${o('fr',U('resFR'),U('resTip'))}</optgroup>`}
+      <optgroup label="${U('pgLists')}">${o('wfb','WoW Forever BiS List')}${CLS()==='mage'||IS_PAL()?'':o('wtbc','wowtbc.gg')}${IS_WL()||IS_PAL()?'':IS_FURY()?o('su','sixtyupgrades'):o('bal',U('balP'),U('balTip'))}</optgroup>
+      <optgroup label="${U(IS_WL()?'pgOptWL':IS_FURY()?'pgOptF':'pgOpt')}">${IS_WL()?o('opt',U('optWL'),U('optTipWL'))+o('nocraft',U('nocraftWL'),U('nocraftTip')):IS_FURY()?o('hit',U('maxHitF'),U('maxHitTipF'))+o('nocraft',U('nocraftPF'),U('nocraftTip')):o('hit',U('maxHit'),U('maxHitTip'))+(S.spec==='prot'?o('dmg',U('dmgP'),U('dmgTip')):'')+o('tank',U('tankP'),U('tankTip'))+o('nocraft',U('nocraftP'),U('nocraftTip'))}</optgroup>
+      ${S.spec!=='prot'?'':`<optgroup label="${U('pgRes')}">${o('nr',U('resNR'),U('resTip'))}${o('fr',U('resFR'),U('resTip'))}</optgroup>`}
       ${mine.length?`<optgroup label="${U('pgMine')}">${mine.map(({p,i})=>o(String(i),p.name)).join('')}</optgroup>`:''}
     </select>`+
     (curMine?`<button class="btn" data-pdel="${cur}" aria-label="${U('delPreset')}: ${esc(S.presets[+cur].name)}">× ${U('delPreset')}</button>`:'')+
@@ -2192,12 +2605,12 @@ function renderPresets(){
 }
 function applyPreset(k){
   if(k==='wfb'){preset('wfb'+S.faction);toast(U('tPresetW'))} else if(k==='wtbc'){preset('wtbc');toast(U('tPresetT'))} else if(k==='su'){preset('su');toast(U('tPresetSU'))}
-  else if(IS_WL()&&(k==='opt'||k==='nocraft')){ const b=runOptWL('ep',k==='nocraft'); Object.assign(SEL(),b.pick); if(!b.pick.offhand){} const c=calc(); toast(U('tWL')(c.hit.toFixed(1),Math.round(c.school),c.crit.toFixed(1),Math.round(c.ep))); }
-  else if(k==='dmg'&&!IS_FURY()){ const b=optimizeHit(false,'dmg',false); Object.assign(SEL(),b.pick); const c=calc(); toast(U('tDmg')(b.hit.toFixed(1),Math.round(c.D))); }
+  else if(IS_WL()&&(k==='opt'||k==='nocraft')){ const b=runOptWL('ep',k==='nocraft'); Object.assign(SEL(),b.pick); if(!b.pick.offhand){} const c=calc(); toast(IS_HEAL()?U('tHeal')(Math.round(c.school),c.crit.toFixed(1),Math.round(c.mp5),Math.round(c.ep)):U('tWL')(c.hit.toFixed(1),Math.round(c.school),c.crit.toFixed(1),Math.round(c.ep))); }
+  else if(k==='dmg'&&S.spec==='prot'){ const b=optimizeHit(false,'dmg',false); Object.assign(SEL(),b.pick); const c=calc(); toast(U('tDmg')(b.hit.toFixed(1),Math.round(c.D))); }
   else if(k==='hit'||k==='tank'||k==='nocraft'){ const b=optimizeHit(false,k==='tank'?'tank':'ep',k==='nocraft'); Object.assign(SEL(),b.pick);
-    const c=calc(); toast(IS_FURY()?U('tFury')(b.hit.toFixed(1),c.crit.toFixed(1),Math.round(c.ep)):U(k==='tank'?'tTank':k==='nocraft'?'tNoCraft':'tMaxHit')(b.hit.toFixed(1),Math.round(c.D))); }
-  else if(k==='bal'&&!IS_FURY()){ Object.assign(SEL(),RES_SETS.bal); const c=calc(); toast(U('tBal')(Math.round(c.D),c.hit.toFixed(1),Math.round(c.ep))); }
-  else if(RES_SETS[k]&&!IS_FURY()){ Object.assign(SEL(),RES_SETS[k][S.faction]||RES_SETS[k]); const c=calc(); toast(U('tRes')(k==='nr'?U('natL'):U('fireL'),Math.round(k==='nr'?c.nr:c.fr),c.hit.toFixed(1),Math.round(c.D))); }
+    const c=calc(); toast(IS_FURY()?U('tFury')(c.hit.toFixed(1),c.crit.toFixed(1),Math.round(c.ep)):U(k==='tank'?'tTank':k==='nocraft'?'tNoCraft':'tMaxHit')(c.hit.toFixed(1),Math.round(c.D))); }
+  else if(k==='bal'&&S.spec==='prot'){ Object.assign(SEL(),RES_SETS.bal); const c=calc(); toast(U('tBal')(Math.round(c.D),c.hit.toFixed(1),Math.round(c.ep))); }
+  else if(RES_SETS[k]&&S.spec==='prot'){ Object.assign(SEL(),RES_SETS[k][S.faction]||RES_SETS[k]); const c=calc(); toast(U('tRes')(k==='nr'?U('natL'):U('fireL'),Math.round(k==='nr'?c.nr:c.fr),c.hit.toFixed(1),Math.round(c.D))); }
   else { const p=S.presets[+k]; if(p){ Object.assign(SEL(),p.sel); toast(U('tPresetApplied')(p.name)); } }
   S.lastPre=k; render();
 }
@@ -2234,7 +2647,7 @@ function fromGame(str){
   list(p.s).forEach(e=>{const [k,id]=e.split(':'); if(SLOTS.some(s=>s.k===k)) SEL()[k]=+id;});
   S.have={}; list(p.h).forEach(id=>S.have[id]=true);
   S.steps={}; list(p.d).forEach(id=>{if(NODE[id]) S.steps[id]='done'}); list(p.k).forEach(id=>{if(NODE[id]) S.steps[id]='skipped'}); list(p.l).forEach(id=>{if(NODE[id]) S.steps[id]='later'});
-  if(p.t){ const t={}; list(p.t).forEach(x=>{ const m=x.match(/^(supD|sup|dev|prec|[adstc])(\d)$/); if(m) t[m[1]]=+m[2]; }); S.talents=Object.assign({a:5,d:5,s:5,t:0,c:5,sup:5,dev:5,prec:3},t);
+  if(p.t){ const t={}; list(p.t).forEach(x=>{ const m=x.match(/^(supD|sup|dev|prec|pa|pd|pt|pp|cv|[adstc])(\d)$/); if(m) t[m[1]]=+m[2]; }); S.talents=Object.assign({a:5,d:5,s:5,t:0,c:5,sup:5,dev:5,prec:3},t);
     S.talSrc={}; Object.keys(t).forEach(k=>S.talSrc[k]='addon'); }
   S.offSlot={}; list(p.x).forEach(k=>S.offSlot[k]=true);
   return list(p.d).length;

@@ -47,6 +47,24 @@ local SECTIONS_FURY = {
     { "mh", "mhL", fmtPct1Plain }, { "oh", "ohL", fmtPct1Plain }, { "hp", "maxHp", fmtInt, true }, { "armor", "armorL", fmtInt } } },
 }
 
+-- Paladin sheets: Protection without the expertise bar, Retribution (two-hander), Holy (healer, no hit cap)
+local SECTIONS_PPROT = {
+  { title = "secCaps", bars = {
+    { "D", "defL", "defCap", fmtInt }, { "hit", "hitL", "hitCap", fmtPct1 }, { "full", "crushL", "crushCap", fmtPct2 } } },
+  SECTIONS_PROT[2], SECTIONS_PROT[3], SECTIONS_PROT[4],
+}
+local SECTIONS_RET = {
+  { title = "secCapsF", bars = { { "hit", "hitL", "hitCap", fmtPct1 } } },
+  SECTIONS_FURY[2],
+  { title = "secMiscF", lines = {
+    { "mh", "mhL", fmtPct1Plain }, { "sp", "spL", fmtInt }, { "int", "intT", fmtInt }, { "hp", "maxHp", fmtInt, true }, { "armor", "armorL", fmtInt } } },
+}
+local SECTIONS_HEAL = {
+  { title = "secHealH", lines = {
+    { "heal", "healL", fmtInt, true }, { "crit", "critWL", fmtPct2, true }, { "mp5", "mp5L", fmtInt }, { "ep", "epL", fmtPct1Plain, true } } },
+  { title = "secMiscWL", lines = {
+    { "int", "intT", fmtInt }, { "spi", "spiT", fmtInt }, { "sta", "staL", fmtInt }, { "armor", "armorL", fmtInt } } },
+}
 local SECTIONS_WL = {
   { title = "secCapsWL", bars = { { "hit", "hitWL", "hitCap", fmtPct1 } } },
   { title = "secSpellWL", lines = {
@@ -124,13 +142,14 @@ function UI.UpdateStats()
   local st = UI.stats
   if not st or not PR.char then return end
   local fury, wl = PR.IsFury(), PR.IsWL()
-  local M = wl and PR.WMODEL or fury and PR.FMODEL or PR.MODEL
+  local M = wl and PR.WMODEL or fury and PR.MEL().M or PR.TK().M
+  local heal = PR.IsHeal()
   local SECTIONS = st.sections
   local a = PR.Calc()
   local p = UI.preview and PR.Calc(UI.preview.slot, UI.preview.opt) or nil
   local v = p or a
-  st.title:SetText(PR.T(wl and "capsWL" or fury and "capsF" or "capsT"))
-  st.model:SetText(PR.T(wl and "modelWL" or fury and "modelF" or "model"))
+  st.title:SetText(PR.T(heal and "capsH" or wl and "capsWL" or fury and "capsF" or "capsT"))
+  st.model:SetText(PR.T(heal and "modelH" or wl and "modelWL" or fury and "modelF" or "model"))
   -- the plan always assumes the build's talents; each one is green when you have it, red when it is missing
   local R, live = PR.LiveRanks()
   local parts, miss = {}, false
@@ -147,7 +166,8 @@ function UI.UpdateStats()
     local C = PR.CASTER[PR.spec]
     if C and (C.critTal or 0) > 0 then txt = txt .. "  |cff9d9d9d(" .. string.format(PR.T("mageCritNote"), C.critNote, C.critTal) .. ")|r" end
   end
-  if not live then st.talents:SetText("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r")
+  if #parts == 0 then st.talents:SetText("") -- Holy: no talent changes a cap
+  elseif not live then st.talents:SetText("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r")
   else st.talents:SetText(string.format(PR.T("talentsReq"), txt)) end
   local L = PR.Live()
   st.preview:SetText(p and (PR.T("ifPick") .. " " .. H().qualityHex(UI.preview.opt.q) .. PR.ItemName(UI.preview.opt.id) .. "|r")
@@ -176,7 +196,7 @@ function UI.UpdateStats()
           local sup, _, _, rank = PR.WLRanks()
           local _, tn, _, mx = PR.HitTalent()
           row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T("talBuild"), sup, v.ghit or 0))
-        elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit))
+        elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit + (v.hit - (v.ghit or v.hit))))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end
       else
@@ -435,7 +455,14 @@ function UI.BuildDoll(content)
   stF:SetPoint("TOP", d, "TOP", 0, 0); stF:Hide()
   local stW = buildStats(d, statsW, SECTIONS_WL)
   stW:SetPoint("TOP", d, "TOP", 0, 0); stW:Hide()
-  UI.statsBySpec = { prot = st, fury = stF, aff = stW, demo = stW, destro = stW }
+  local stPP = buildStats(d, statsW, SECTIONS_PPROT)
+  stPP:SetPoint("TOP", d, "TOP", 0, 0); stPP:Hide()
+  local stR = buildStats(d, statsW, SECTIONS_RET)
+  stR:SetPoint("TOP", d, "TOP", 0, 0); stR:Hide()
+  local stH = buildStats(d, statsW, SECTIONS_HEAL)
+  stH:SetPoint("TOP", d, "TOP", 0, 0); stH:Hide()
+  UI.statsBySpec = { prot = st, fury = stF, aff = stW, demo = stW, destro = stW, arcane = stW, fire = stW, frost = stW,
+    pprot = stPP, ret = stR, holy = stH }
   UI.stats = st
   d.statsW = statsW
   d.colH = colH
@@ -458,7 +485,7 @@ function UI.UpdateDoll()
     refreshSlot(b)
     b.label:SetShown((roomy or b.side == "bottom") and slotByKey(b.key) ~= nil)
   end
-  for _, sheet in pairs(UI.statsBySpec) do sheet:Hide() end
+  for _, sheet in pairs(UI.statsBySpec) do sheet:Hide() end -- (a sheet shared by several specs is hidden more than once)
   if UI.statsBySpec[PR.spec] then UI.statsBySpec[PR.spec]:Show() end
   UI.stats = UI.statsBySpec[PR.spec] or UI.stats
   UI.UpdateStats()

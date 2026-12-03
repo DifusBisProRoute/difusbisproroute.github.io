@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.23
+- **New class: Paladin (Holy, Protection, Retribution)**, on the web guide and in the addon. Gear lists come from WoW Forever BiS List (top pick + 4 alternatives per slot, Alliance and Horde) with their routes: Soulforge Armor (T0.5) through the Lightforge chain, the Paladin Royal Seal quest (The Light and How To Swing It), world rare elites and the new Forever quests.
+  - Protection: 440 Defense + 8% hit (5% from gear + Precision 3), then the most EP with WFB Paladin tank weights. Build talents: Anticipation 3, Deflection 5, Toughness 2, Precision 3. Deathbone Guardian's +3 Defense counts for the cap.
+  - Retribution: 8% hit (5% from gear + Precision 3), then the most EP. It counts the 6-piece Soulforge bonus and reproduces the WFB list exactly.
+  - Holy: no hit cap; the most healing EP (healing, Intellect, MP5, crit).
+  - The WoWSims button opens the Paladin simulators (Holy is a gear planner there, without a simulation).
+- Addon: the stats sheet now also shows for Mage specs (it was missing).
+
 ## 1.0.22
 - Presets no longer change with your current talents. The plan (presets, Plan column, caps and EP) always assumes the build talents: Anticipation 5/5, Deflection 5/5 and Shield Specialization 5/5 (Protection), Cruelty 5/5 (Fury), Suppression / Devastation (Warlock) and Precision 3/3 (Mage). The Optimize tab still uses the talents you have, because it works with your current gear.
 - The talents line on the stats sheet shows each build talent with your rank: green when you have it, red when it is missing, plus a note that the Plan assumes you have it. On the web guide, the talent selectors you are short on turn red.

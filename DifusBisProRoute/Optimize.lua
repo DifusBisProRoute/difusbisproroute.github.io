@@ -28,8 +28,11 @@ local function slotsFor(equipLoc, classID, subClassID)
   elseif equipLoc == "INVTYPE_FEET" then return { "feet" }
   elseif equipLoc == "INVTYPE_FINGER" then return { "finger1", "finger2" }
   elseif equipLoc == "INVTYPE_TRINKET" then return { "trinket1", "trinket2" }
-  elseif equipLoc == "INVTYPE_RELIC" then return PR.IsPal() and { "ranged" } or {} -- Paladin libram
+  elseif equipLoc == "INVTYPE_RELIC" then -- Paladin libram, Druid idol, Shaman totem
+    local c = PR.SpecClass(PR.spec)
+    return (c == "PALADIN" or c == "DRUID" or c == "SHAMAN") and { "ranged" } or {}
   elseif PR.IsPal() and equipLoc == "INVTYPE_2HWEAPON" then return PR.spec ~= "pprot" and { "mainhand" } or {} -- Holy / Retribution two-hander
+  elseif PR.XS() and equipLoc == "INVTYPE_2HWEAPON" then return PR.XS().dw and {} or { "mainhand" } -- staves, two-handers (not Rogues)
   elseif PR.IsWL() then -- Warlock: staff or one-hand + held in off-hand, wand
     if equipLoc == "INVTYPE_2HWEAPON" or equipLoc == "INVTYPE_WEAPON" or equipLoc == "INVTYPE_WEAPONMAINHAND" then return { "mainhand" }
     elseif equipLoc == "INVTYPE_HOLDABLE" or equipLoc == "INVTYPE_WEAPONOFFHAND" then return { "offhand" }

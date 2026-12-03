@@ -2,7 +2,7 @@
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1816912?label=CurseForge&color=f16436)](https://www.curseforge.com/wow/addons/difusbisproroute) [![Latest release](https://img.shields.io/github/v/release/DifusBisProRoute/difusbisproroute.github.io?label=release)](https://github.com/DifusBisProRoute/difusbisproroute.github.io/releases/latest)
 
-Pre-raid route for **Warrior (Protection, Fury)**, **Warlock (Affliction, Demonology, Destruction)** **Mage (Arcane, Fire, Frost)** and **Paladin (Holy, Protection, Retribution)** on **WoW Forever**: a free in-game addon plus a web guide.
+Pre-raid route for **Warrior (Protection, Fury)**, **Warlock (Affliction, Demonology, Destruction)** **Mage (Arcane, Fire, Frost)**, **Paladin (Holy, Protection, Retribution)**, **Druid (Balance, Feral DPS, Feral Tank, Restoration)**, **Hunter (Beast Mastery, Marksmanship, Survival)**, **Priest (Discipline, Holy, Shadow)**, **Rogue (Assassination, Combat, Subtlety)** and **Shaman (Elemental, Enhancement, Restoration)** on **WoW Forever**: a free in-game addon plus a web guide.
 
 **Web guide:** https://difusbisproroute.github.io/
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/difusbisproroute) · [GitHub releases](https://github.com/DifusBisProRoute/difusbisproroute.github.io/releases/latest)

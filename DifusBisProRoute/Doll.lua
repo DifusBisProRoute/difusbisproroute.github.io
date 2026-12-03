@@ -166,7 +166,10 @@ function UI.UpdateStats()
     local C = PR.CASTER[PR.spec]
     if C and (C.critTal or 0) > 0 then txt = txt .. "  |cff9d9d9d(" .. string.format(PR.T("mageCritNote"), C.critNote, C.critTal) .. ")|r" end
   end
-  if #parts == 0 then st.talents:SetText("") -- Holy: no talent changes a cap
+  if PR.XS() then -- generated specs: the WFB build notes (the plan assumes them)
+    local n = PR.XS().notes or {}
+    st.talents:SetText(#n > 0 and ("|cff9d9d9d" .. string.format(PR.T("talBuildX"), table.concat(n, " · ")) .. "|r") or "")
+  elseif #parts == 0 then st.talents:SetText("") -- Holy: no talent changes a cap
   elseif not live then st.talents:SetText("|cffe5604f" .. string.format(PR.T("talentsDefWL"), txt) .. "|r")
   else st.talents:SetText(string.format(PR.T("talentsReq"), txt)) end
   local L = PR.Live()
@@ -463,6 +466,9 @@ function UI.BuildDoll(content)
   stH:SetPoint("TOP", d, "TOP", 0, 0); stH:Hide()
   UI.statsBySpec = { prot = st, fury = stF, aff = stW, demo = stW, destro = stW, arcane = stW, fire = stW, frost = stW,
     pprot = stPP, ret = stR, holy = stH }
+  for k, x in pairs(PR.XSPEC or {}) do
+    UI.statsBySpec[k] = x.kind == "melee" and stF or x.kind == "tank" and stPP or x.kind == "healer" and stH or stW
+  end
   UI.stats = st
   d.statsW = statsW
   d.colH = colH

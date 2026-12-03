@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.25
+- **Every class is now covered: Druid, Hunter, Priest, Rogue and Shaman** join Warrior, Warlock, Mage and Paladin, on the web guide and in the addon (16 new specs):
+  - Druid: Balance, Feral DPS, Feral Tank, Restoration · Hunter: Beast Mastery, Marksmanship, Survival · Priest: Discipline, Holy, Shadow · Rogue: Assassination, Combat, Subtlety · Shaman: Elemental, Enhancement, Restoration.
+  - Gear lists come from WoW Forever BiS List (top pick + 4 alternatives per slot, Alliance and Horde) with their routes, including each class's T0 / T0.5 chain (Wildheart / Feralheart, Beaststalker / Beastmaster, Devout / Virtuous, Shadowcraft / Darkmantle, The Elements / The Five Thunders).
+  - Each spec uses the WFB stat weights. The value of hit up to the cap, of each weapon and of the T0.5 set bonuses comes from the WFB per-item EP, so the Optimal preset reproduces the WFB lists or beats them in EP while reaching the caps first.
+  - Caps: 8% physical hit (Rogues keep gaining white hit up to 27% with two weapons), 17% spell hit, 440 Defense for Feral Tank (the pre-raid pool reaches 437). Healers have no hit cap.
+  - The plan assumes the WFB build talents; they are listed on the stats panel.
+  - The WoWSims button opens each spec's simulator. Restoration Druid and Restoration Shaman have no WoWSims page, so it opens the WoWSims home.
+- T0.5 legs come in the "Boots, Legs, and Shoulders" box, so they are no longer marked as unconfirmed.
+
+## 1.0.24
+- Addon: the class button is now a dropdown, like on the web guide. It shows the class you are planning (icon + name) and opens a list of every supported class (Warrior, Warlock, Mage, Paladin) in its class color, marking your own class and the current one. Picking a class opens its last used spec.
+
 ## 1.0.23
 - **New class: Paladin (Holy, Protection, Retribution)**, on the web guide and in the addon. Gear lists come from WoW Forever BiS List (top pick + 4 alternatives per slot, Alliance and Horde) with their routes: Soulforge Armor (T0.5) through the Lightforge chain, the Paladin Royal Seal quest (The Light and How To Swing It), world rare elites and the new Forever quests.
   - Protection: 440 Defense + 8% hit (5% from gear + Precision 3), then the most EP with WFB Paladin tank weights. Build talents: Anticipation 3, Deflection 5, Toughness 2, Precision 3. Deathbone Guardian's +3 Defense counts for the cap.

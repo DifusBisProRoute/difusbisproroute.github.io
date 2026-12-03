@@ -82,6 +82,22 @@ local SPEC_INFO = {
   holy = { tab = 1, name = "Holy", icon = "Interface\\Icons\\Spell_Holy_HolyBolt", bg = "PaladinHoly" },
   pprot = { tab = 2, name = "Protection", icon = "Interface\\Icons\\Spell_Holy_DevotionAura", bg = "PaladinProtection" },
   ret = { tab = 3, name = "Retribution", icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", bg = "PaladinCombat" },
+  bal = { tab = 1, name = "Balance", icon = "Interface\\Icons\\Spell_Nature_StarFall", bg = "DruidBalance" },
+  fdps = { tab = 2, name = "Feral Combat", icon = "Interface\\Icons\\Ability_Druid_CatForm", bg = "DruidFeralCombat" },
+  bear = { tab = 2, name = "Feral Combat", icon = "Interface\\Icons\\Ability_Racial_BearForm", bg = "DruidFeralCombat" },
+  drst = { tab = 3, name = "Restoration", icon = "Interface\\Icons\\Spell_Nature_HealingTouch", bg = "DruidRestoration" },
+  bm = { tab = 1, name = "Beast Mastery", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", bg = "HunterBeastMastery" },
+  mm = { tab = 2, name = "Marksmanship", icon = "Interface\\Icons\\Ability_Marksmanship", bg = "HunterMarksmanship" },
+  sv = { tab = 3, name = "Survival", icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike", bg = "HunterSurvival" },
+  disc = { tab = 1, name = "Discipline", icon = "Interface\\Icons\\Spell_Holy_WordFortitude", bg = "PriestDiscipline" },
+  hpri = { tab = 2, name = "Holy", icon = "Interface\\Icons\\Spell_Holy_HolyBolt", bg = "PriestHoly" },
+  shad = { tab = 3, name = "Shadow", icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain", bg = "PriestShadow" },
+  assa = { tab = 1, name = "Assassination", icon = "Interface\\Icons\\Ability_Rogue_Eviscerate", bg = "RogueAssassination" },
+  comb = { tab = 2, name = "Combat", icon = "Interface\\Icons\\Ability_BackStab", bg = "RogueCombat" },
+  subt = { tab = 3, name = "Subtlety", icon = "Interface\\Icons\\Ability_Stealth", bg = "RogueSubtlety" },
+  ele = { tab = 1, name = "Elemental", icon = "Interface\\Icons\\Spell_Nature_Lightning", bg = "ShamanElementalCombat" },
+  enh = { tab = 2, name = "Enhancement", icon = "Interface\\Icons\\Spell_Nature_LightningShield", bg = "ShamanEnhancement" },
+  rsham = { tab = 3, name = "Restoration", icon = "Interface\\Icons\\Spell_Nature_MagicImmunity", bg = "ShamanRestoration" },
 }
 local function specInfo(spec)
   -- GetTalentTabInfo returns different shapes per client; read it defensively
@@ -95,7 +111,8 @@ local function specInfo(spec)
     local v = vals[k]
     if type(v) == "string" then
       if v:find("Interface") or v:find("\\") then info.icon = v
-      elseif v:find("^Warrior") or v:find("^Warlock") or v:find("^Mage") or v:find("^Paladin") then info.bg = v
+      elseif v:find("^Warrior") or v:find("^Warlock") or v:find("^Mage") or v:find("^Paladin") or v:find("^Druid") or v:find("^Hunter")
+        or v:find("^Priest") or v:find("^Rogue") or v:find("^Shaman") then info.bg = v
       elseif #v < 32 then names[#names + 1] = v end
     elseif type(v) == "number" then
       if v > 1000 then info.iconId = info.iconId or v
@@ -121,7 +138,7 @@ local function applyArt(f, area)
   local low = bg:lower()
   -- 1) atlases used by newer talent UIs
   if C_Texture and C_Texture.GetAtlasInfo then
-    local cl = PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
+    local cl = PR.XS() and PR.XS().cls or PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
     for _, a in ipairs({ "talents-background-" .. low, "talents-background-" .. cl,
       "talentframe-background-" .. cl, "spec-background-" .. cl }) do
       if C_Texture.GetAtlasInfo(a) then
@@ -133,7 +150,7 @@ local function applyArt(f, area)
     end
   end
   -- 2) single-file backgrounds
-  local cl2 = PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
+  local cl2 = PR.XS() and PR.XS().cls or PR.IsPal() and "paladin-protection" or PR.IsMage() and "mage-fire" or PR.IsWL() and "warlock-destruction" or "warrior-protection"
   for _, path in ipairs({ "Interface\\TalentFrame\\" .. bg, "Interface\\TalentFrame\\bg-" .. cl2,
     "Interface\\TalentFrame\\talentbg-" .. cl2 }) do
     if fileExists(path) then
@@ -301,12 +318,9 @@ function UI.Build()
   for _, cls in ipairs(PR.CLASS_ORDER) do
     for _, key in ipairs(PR.CLASS_SPECS[cls]) do f.specBtns[key] = specBtn(key, PR.T("spec_" .. key)) end
   end
-  -- class switch: plan the other class (shows its name), like the web's class dropdown
-  f.clsBtn = tabButton(band, 70)
-  f.clsBtn:SetScript("OnClick", function()
-    PR.ToggleClass(); UI.preview = nil; if UI.fly then UI.fly:Hide() end
-    UI.Relabel(); PR.Refresh(false)
-  end)
+  -- class dropdown (like the web's): shows the planned class; the list offers every supported class
+  f.clsBtn = tabButton(band, 104)
+  f.clsBtn:SetScript("OnClick", function(self) UI.OpenClassMenu(self) end)
   f.clsBtn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM"); GameTooltip:SetText(PR.T("clsTip")); GameTooltip:Show()
   end)
@@ -551,9 +565,7 @@ function UI.Relabel()
     end
     if f.clsBtn then
       f.clsBtn:ClearAllPoints(); f.clsBtn:SetPoint("RIGHT", -x, 2)
-      local nxt = "WARRIOR"
-      for i, c in ipairs(PR.CLASS_ORDER) do if c == cls then nxt = PR.CLASS_ORDER[i % #PR.CLASS_ORDER + 1] end end
-      f.clsBtn:SetText(PR.T("cls_" .. nxt) .. " >")
+      f.clsBtn:SetText(UI.ClassIcon(cls) .. " " .. PR.T("cls_" .. cls) .. "  v")
     end
   end
   f.tabs.gear:SetText("|TInterface\\Icons\\INV_Chest_Plate03:18:18:0:0|t  " .. PR.T("gear"))
@@ -783,6 +795,69 @@ local function presetItems()
     for _, m in ipairs(mine) do L[#L + 1] = m end
   end
   return L
+end
+
+-- class icon as an inline texture (character-creation class sheet)
+function UI.ClassIcon(cls, size)
+  local c = CLASS_ICON_TCOORDS and CLASS_ICON_TCOORDS[cls]
+  if not c then return "" end
+  return string.format("|TInterface\\Glues\\CharacterCreate\\UI-CharacterCreate-Classes:%d:%d:0:0:256:256:%d:%d:%d:%d|t", size or 16, size or 16,
+    math.floor(c[1] * 256), math.floor(c[2] * 256), math.floor(c[3] * 256), math.floor(c[4] * 256))
+end
+-- class dropdown: one row per supported class; picking one switches the planner to that class (its last used spec)
+function UI.OpenClassMenu(anchor)
+  local m = UI.clsMenu
+  if not m then
+    local catcher = CreateFrame("Button", nil, UIParent)
+    catcher:SetAllPoints(UIParent); catcher:SetFrameStrata("DIALOG"); catcher:SetFrameLevel(1); catcher:Hide()
+    catcher:RegisterForClicks("AnyUp")
+    m = CreateFrame("Frame", nil, UIParent, "BackdropTemplate")
+    m:SetFrameStrata("DIALOG"); m:SetFrameLevel(20); m:SetWidth(190); m:EnableMouse(true); m:Hide()
+    backdrop(m)
+    m:SetBackdropColor(0.07, 0.055, 0.045, 0.98); m:SetBackdropBorderColor(0.78, 0.61, 0.43, 1)
+    m.rows = {}
+    catcher:SetScript("OnClick", function() m:Hide() end)
+    m:SetScript("OnShow", function() catcher:Show() end)
+    m:SetScript("OnHide", function() catcher:Hide() end)
+    tinsert(UISpecialFrames, "DifusBisProRouteClassMenu"); _G.DifusBisProRouteClassMenu = m
+    UI.clsMenu = m
+  end
+  if m:IsShown() then m:Hide(); return end
+  local cur = PR.SpecClass(PR.spec)
+  local _, mine = UnitClass("player")
+  local y = -8
+  for i, cls in ipairs(PR.CLASS_ORDER) do
+    local r = m.rows[i]
+    if not r then
+      r = CreateFrame("Button", nil, m)
+      r:SetHeight(24)
+      r.hl = r:CreateTexture(nil, "HIGHLIGHT"); r.hl:SetAllPoints(); r.hl:SetColorTexture(1, 0.82, 0.3, 0.16)
+      r.text = r:CreateFontString(nil, "OVERLAY", "GameFontHighlight"); r.text:SetPoint("LEFT", 8, 0); r.text:SetPoint("RIGHT", -24, 0)
+      r.text:SetJustifyH("LEFT")
+      r.check = r:CreateFontString(nil, "OVERLAY", "GameFontNormal"); r.check:SetPoint("RIGHT", -6, 0)
+      m.rows[i] = r
+    end
+    r:ClearAllPoints(); r:SetPoint("TOPLEFT", 6, y); r:SetPoint("RIGHT", m, "RIGHT", -6, 0)
+    local col = RAID_CLASS_COLORS and RAID_CLASS_COLORS[cls]
+    local name = PR.T("cls_" .. cls)
+    if col then name = string.format("|cff%02x%02x%02x%s|r", col.r * 255, col.g * 255, col.b * 255, name) end
+    r.text:SetText(UI.ClassIcon(cls, 18) .. "  " .. name .. (cls == mine and ("  |cff888888(" .. PR.T("clsYours") .. ")|r") or ""))
+    r.check:SetText(cls == cur and "|TInterface\\RAIDFRAME\\ReadyCheck-Ready:14|t" or "")
+    r:SetScript("OnClick", function()
+      m:Hide()
+      if PR.SetClass(cls) then
+        UI.preview = nil; if UI.fly then UI.fly:Hide() end
+        UI.Relabel(); PR.Refresh(false)
+      end
+    end)
+    r:Show()
+    y = y - 24
+  end
+  for i = #PR.CLASS_ORDER + 1, #m.rows do m.rows[i]:Hide() end
+  m:SetHeight(-y + 8)
+  m:SetScale(UI.frame:GetEffectiveScale() / UIParent:GetEffectiveScale())
+  m:ClearAllPoints(); m:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -2)
+  m:Show()
 end
 
 local function presetMenu()

@@ -748,13 +748,7 @@ StaticPopupDialogs["DIFUSBISPROROUTE_PRESET"] = {
 
 -- Preset picker: one dropdown grouped like the web (BiS lists / optimized / my presets)
 local function presetItems()
-  local L = {
-    { header = PR.T("pgLists") },
-    { key = "wfb", label = "WoW Forever BiS List", run = function() PR.ApplyTag("wfb" .. PR.faction) end },
-  }
-  if not PR.IsMage() and not PR.IsPal() then -- wowtbc.gg has no Mage / Paladin list here
-    L[#L + 1] = { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end }
-  end
+  local L = { { header = PR.T("pgLists") } }
   local function say(fmt, v) print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T(fmt), v)) end
   local function sayWL()
     local c = PR.Calc()
@@ -764,43 +758,47 @@ local function presetItems()
     end
     print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("doneWL"), c.hit, math.floor((c.school or c.sp) + 0.5), c.crit, math.floor(c.ep + 0.5)))
   end
-  if PR.IsWL() then
-    L[#L + 1] = { header = PR.T("pgOptWL") }
-    L[#L + 1] = { key = "opt", label = PR.T("optWL"), run = function() PR.ApplyMaxHit(); sayWL() end }
-    L[#L + 1] = { key = "nocraft", label = PR.T("nocraftWL"), run = function() PR.ApplyMaxHit(nil, true); sayWL() end }
-  elseif PR.spec == "prot" then
-    L[#L + 1] = { key = "bal", label = PR.T("balP"), run = function()
-      if PR.ApplyRes("bal") then
-        local c = PR.Calc()
-        print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("balDone"), c.D, c.hit))
-      end
-    end }
-  end
-  if PR.IsWL() then -- done above
-  elseif PR.IsFury() then
-    if PR.spec == "fury" then L[#L + 1] = { key = "su", label = "sixtyupgrades", run = function() PR.ApplyTag("su") end } end
-    L[#L + 1] = { header = PR.T("pgOptF") }
-    L[#L + 1] = { key = "hit", label = PR.T("maxHitF"), run = function() say("maxHitDoneF", PR.ApplyMaxHit()) end }
-    L[#L + 1] = { key = "nocraft", label = PR.T("nocraftPF"), run = function() say("nocraftDoneF", PR.ApplyMaxHit(nil, true)) end }
-  else
-    L[#L + 1] = { header = PR.T("pgOpt") }
-    L[#L + 1] = { key = "hit", label = PR.T("maxHit"), run = function() say("maxHitDone", PR.ApplyMaxHit()) end }
-    if PR.spec == "prot" then L[#L + 1] = { key = "dmg", label = PR.T("dmgP"), run = function() say("dmgDone", PR.ApplyMaxHit("dmg")) end } end
-    L[#L + 1] = { key = "tank", label = PR.T("tankP"), run = function() say("tankDone", PR.ApplyMaxHit("tank")) end }
-    L[#L + 1] = { key = "nocraft", label = PR.T("nocraftP"), run = function() say("nocraftDone", PR.ApplyMaxHit(nil, true)) end }
-    local function res(kind)
-      local v, h, d = PR.ApplyRes(kind)
-      if v then print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("resDone"), v, h, d)) end
+  local tank = not PR.IsWL() and not PR.IsFury()
+  if PR.BIS() then
+    -- BiS (Raid P1): WoW Forever BiS List's list + BiS (DPS / healers) or BiS Offensive / Balanced (tanks)
+    L[#L + 1] = { key = "wfbR", label = "WoW Forever BiS List · Raid P1", run = function() PR.ApplyTag("wfbR" .. PR.faction) end }
+    L[#L + 1] = { header = PR.T("pgBis") }
+    if tank then
+      L[#L + 1] = { key = "bisoff", label = PR.T("bisOff"), run = function() say("bisOffDone", PR.ApplyBis("bisoff")) end }
+      L[#L + 1] = { key = "bisbal", label = PR.T("bisBal"), run = function() say("bisBalDone", PR.ApplyBis("bisbal")) end }
+    else
+      L[#L + 1] = { key = "bis", label = PR.T("bisP"), run = function() PR.ApplyBis("bis"); print(GOLD .. "Difu'sBisProRoute|r: " .. PR.T("bisDone")) end }
     end
-    if PR.spec == "prot" then -- resistance sets: Warrior only
-      L[#L + 1] = { header = PR.T("pgRes") }
-      L[#L + 1] = { key = "nr", label = PR.T("resNR"), run = function() res("nr") end }
-      L[#L + 1] = { key = "fr", label = PR.T("resFR"), run = function() res("fr") end }
+  else
+    -- Pre-BiS: reference lists + Optimal + Budget (no crafts / AH)
+    L[#L + 1] = { key = "wfb", label = "WoW Forever BiS List", run = function() PR.ApplyTag("wfb" .. PR.faction) end }
+    if not PR.IsMage() and not PR.IsPal() and not PR.XS() then -- wowtbc.gg lists: Warrior / Warlock only
+      L[#L + 1] = { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end }
+    end
+    if PR.spec == "fury" then L[#L + 1] = { key = "su", label = "sixtyupgrades", run = function() PR.ApplyTag("su") end } end
+    if PR.spec == "prot" then
+      L[#L + 1] = { key = "bal", label = PR.T("balP"), run = function()
+        if PR.ApplyRes("bal") then
+          local c = PR.Calc()
+          print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("balDone"), c.D, c.hit))
+        end
+      end }
+    end
+    L[#L + 1] = { header = PR.T("pgPre") }
+    if PR.IsWL() then
+      L[#L + 1] = { key = "opt", label = PR.T("preOpt"), run = function() PR.ApplyMaxHit(); sayWL() end }
+      L[#L + 1] = { key = "nocraft", label = PR.T("preBud"), run = function() PR.ApplyMaxHit(nil, true); sayWL() end }
+    elseif PR.IsFury() then
+      L[#L + 1] = { key = "hit", label = PR.T("preOpt"), run = function() say("maxHitDoneF", PR.ApplyMaxHit()) end }
+      L[#L + 1] = { key = "nocraft", label = PR.T("preBud"), run = function() say("nocraftDoneF", PR.ApplyMaxHit(nil, true)) end }
+    else
+      L[#L + 1] = { key = "hit", label = PR.T("preOpt"), run = function() say("maxHitDone", PR.ApplyMaxHit()) end }
+      L[#L + 1] = { key = "nocraft", label = PR.T("preBud"), run = function() say("nocraftDone", PR.ApplyMaxHit(nil, true)) end }
     end
   end
   local mine = {}
   for i, p in ipairs(PR.char.presets) do
-    if p.faction == PR.faction and (p.spec or "prot") == PR.spec then
+    if p.faction == PR.faction and (p.spec or "prot") == PR.spec and (p.phase or "pre") == (PR.char.phase or "pre") then
       mine[#mine + 1] = { key = "c" .. i, label = p.name, custom = i, run = function()
         PR.ApplyPreset(i); print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("presetApplied"), p.name)) end }
     end
@@ -950,7 +948,11 @@ function UI.UpdatePresets()
   if not bar then
     bar = CreateFrame("Frame", nil, UI.frame.content)
     bar:SetPoint("TOPLEFT", 0, 0); bar:SetWidth(ROW_W); bar:SetHeight(26)
-    bar.label = bar:CreateFontString(nil, "OVERLAY", "GameFontNormal"); bar.label:SetPoint("LEFT", 0, 0)
+    bar.phPre = button(bar, 70); bar.phPre:SetHeight(24); bar.phPre:SetPoint("LEFT", 0, 0)
+    bar.phBis = button(bar, 84); bar.phBis:SetHeight(24); bar.phBis:SetPoint("LEFT", bar.phPre, "RIGHT", 2, 0)
+    bar.phPre:SetScript("OnClick", function() PR.SetPhase("pre"); UI.open = {}; UI.preview = nil; PR.Refresh(false) end)
+    bar.phBis:SetScript("OnClick", function() PR.SetPhase("bis"); UI.open = {}; UI.preview = nil; PR.Refresh(false) end)
+    bar.label = bar:CreateFontString(nil, "OVERLAY", "GameFontNormal"); bar.label:SetPoint("LEFT", bar.phBis, "RIGHT", 12, 0)
     bar.drop = button(bar, 330); bar.drop:SetHeight(24); bar.drop:SetPoint("LEFT", bar.label, "RIGHT", 8, 0)
     bar.drop.text:ClearAllPoints(); bar.drop.text:SetPoint("LEFT", 10, 0); bar.drop.text:SetPoint("RIGHT", -24, 0); bar.drop.text:SetJustifyH("LEFT")
     bar.drop.arrow = bar.drop:CreateFontString(nil, "OVERLAY", "GameFontNormal"); bar.drop.arrow:SetPoint("RIGHT", -10, 0); bar.drop.arrow:SetText("v")
@@ -963,6 +965,9 @@ function UI.UpdatePresets()
   end
   bar:Show()
   bar.label:SetText("Preset:")
+  local bis = PR.BIS()
+  bar.phPre:SetText((bis and "|cff9d9d9d" or "|cffffd100") .. PR.T("phPre") .. "|r")
+  bar.phBis:SetText((bis and "|cffffd100" or "|cff9d9d9d") .. PR.T("phBis") .. "|r")
   local cur
   for _, it in ipairs(presetItems()) do if it.key and it.key == PR.char.lastPre then cur = it.label end end
   bar.drop:SetText(cur or ("|cffaaaaaa" .. PR.T("presetPick") .. "|r"))

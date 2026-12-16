@@ -32,6 +32,7 @@ end
 -- ---------------------------------------------------------------------------
 PR.L = {
   es = {
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
     title = "Difu'sBisProRoute", route = "Ruta", gear = "Equipo", sync = "Sincronizar", sim = "WoWSims", webTitle = "Web y actualizaciones (guía completa, novedades y descargas). Copia el enlace con Ctrl+C:", simTitle = "Copia este enlace (Ctrl+C) y pégalo en tu navegador: abre WoWSims (spec actual) con el set elegido (y los enchants si están activados).",
     next = "Siguiente paso", unlocks = "Desbloquea", complete = "Completar", skip = "Omitir", restore = "Restaurar",
     progress = "%d / %d pasos", auto = "auto", done = "Ruta completa", empty = "No hay pasos pendientes",
@@ -57,6 +58,7 @@ PR.L = {
     presetDel = "Preset borrado: %s", presetHint = "Clic: aplicar. Clic derecho: borrar.", blockedLater = "Lo que sigue depende de pasos que dejaste para después.",
   },
   en = {
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
     title = "Difu'sBisProRoute", route = "Route", gear = "Gear", sync = "Sync", sim = "WoWSims", webTitle = "Website and updates (full guide, news and downloads). Copy the link with Ctrl+C:", simTitle = "Copy this link (Ctrl+C) and paste it in your browser: it opens WoWSims (current spec) with the chosen set (and enchants when enabled).",
     next = "Next step", unlocks = "Unlocks", complete = "Complete", skip = "Skip", restore = "Restore",
     progress = "%d / %d steps", auto = "auto", done = "Route complete", empty = "No pending steps",
@@ -267,6 +269,17 @@ for spec, list in pairs(PR.SPEC_SLOTS) do
     for _, o in ipairs(sl.opts) do o.spec = spec; o.slot = sl.k end
   end
 end
+-- Raid P1 lists: each slot takes the pre-raid slot's enchant when it has none
+for spec, list in pairs(PR.SPEC_SLOTS_R or {}) do
+  local pre = {}
+  for _, sl in ipairs(PR.SPEC_SLOTS[spec] or {}) do pre[sl.k] = sl end
+  for _, sl in ipairs(list) do
+    if not sl.ench and pre[sl.k] then sl.ench = pre[sl.k].ench end
+    for _, o in ipairs(sl.opts) do o.spec = spec; o.slot = sl.k end
+  end
+end
+-- gear phase: "pre" = pre-raid route, "bis" = Raid P1 (each phase keeps its own picks)
+function PR.BIS() return PR.char ~= nil and PR.char.phase == "bis" end
 PR.spec = "prot"
 -- melee DPS specs (Fury Warrior, Retribution Paladin) share the melee model
 PR.MELEE_SPECS = { fury = true, ret = true }
@@ -319,6 +332,11 @@ function PR.IndexItems()
       for _, o in ipairs(sl.opts) do if not PR.ITEM[o.id] then PR.ITEM[o.id] = o end end
     end
   end
+  for _, list in pairs(PR.SPEC_SLOTS_R or {}) do
+    for _, sl in ipairs(list) do
+      for _, o in ipairs(sl.opts) do if not PR.ITEM[o.id] then PR.ITEM[o.id] = o end end
+    end
+  end
 end
 -- Resistance presets (Protection) swap in resistance enchants; any other preset restores the normal ones
 function PR.SetEnchMode(m)
@@ -334,7 +352,7 @@ end
 function PR.ApplySpec(spec)
   if not PR.SPEC_SLOTS[spec] then spec = PR.ClassSpecs(PR.MyClass())[1] end
   PR.spec = spec
-  PR.SLOTS = PR.SPEC_SLOTS[spec]
+  PR.SLOTS = (PR.BIS() and PR.SPEC_SLOTS_R and PR.SPEC_SLOTS_R[spec]) or PR.SPEC_SLOTS[spec]
   PR.IndexItems()
   if PR.char then
     if PR.char.spec ~= spec then PR.char.lastPre = nil end
@@ -342,10 +360,11 @@ function PR.ApplySpec(spec)
     PR.char.lastSpec = PR.char.lastSpec or {}
     PR.char.lastSpec[PR.SpecClass(spec)] = spec
     PR.char.selBySpec = PR.char.selBySpec or {}
-    PR.char.selBySpec[spec] = PR.char.selBySpec[spec] or {}
-    PR.char.sel = PR.char.selBySpec[spec]
+    local sk = PR.BIS() and ("R:" .. spec) or spec
+    PR.char.selBySpec[sk] = PR.char.selBySpec[sk] or {}
+    PR.char.sel = PR.char.selBySpec[sk]
   end
-  PR.SetEnchMode(PR.char and PR.char.encho)
+  PR.SetEnchMode(nil)
   if PR.InvalidateOpt then PR.InvalidateOpt() end
   if PR.SwapNodes then PR.SwapNodes() end
 end
@@ -517,6 +536,11 @@ end
 -- ---------------------------------------------------------------------------
 -- Selection, ownership, route
 -- ---------------------------------------------------------------------------
+function PR.SetPhase(ph)
+  if not PR.char or (PR.char.phase or "pre") == ph then return end
+  PR.char.phase = ph; PR.char.lastPre = nil
+  PR.ApplySpec(PR.spec)
+end
 -- Up to 5 regular options per slot. Resistance-only items (xo) stay hidden unless a resist preset
 -- selected them; the selected item is always listed so the slot can show it.
 function PR.OptsFor(sl)
@@ -555,7 +579,8 @@ PR.hasTag = hasTag
 function PR.Selected(sl)
   local opts, id = PR.OptsFor(sl), PR.char.sel[sl.k]
   for _, o in ipairs(opts) do if o.id == id then return o end end
-  for _, o in ipairs(opts) do if hasTag(o, "wfb" .. PR.faction) then return o end end
+  local tag = (PR.BIS() and "wfbR" or "wfb") .. PR.faction
+  for _, o in ipairs(opts) do if hasTag(o, tag) then return o end end
   return opts[1]
 end
 
@@ -573,7 +598,7 @@ PR.optCache = {}
 function PR.InvalidateOpt() PR.optCache = {} end
 local function optKey(u, mode, noCraft)
   local R = PR.Ranks()
-  local t = { PR.spec, PR.faction or "?", u and 1 or 0, mode or "ep", noCraft and "nc" or "all", R.anticip, PR.useEnchants and 1 or 0, (PR.WLRanks()) }
+  local t = { PR.spec, PR.BIS() and "R" or "P", PR.faction or "?", u and 1 or 0, mode or "ep", noCraft and "nc" or "all", R.anticip, PR.useEnchants and 1 or 0, (PR.WLRanks()) }
   for _, sl in ipairs(PR.SLOTS) do if PR.char.off[sl.k] then t[#t + 1] = sl.k end end
   return table.concat(t, "|")
 end
@@ -631,6 +656,24 @@ end
 -- Protection "Damage" preset: after 440 Def + 8% hit, maximize threat/damage. WFB offensive tank weights in AP units;
 -- trinket effects (po) measured in WoWSims as TPS gained vs an empty slot (1 AP = 0.57 TPS).
 PR.OFFW = { str = 2.29, agi = 2.44, ap = 1, crit = 22.3, exp = 82.1 }
+-- BiS Offensive: Protection Warrior = its threat weights; Protection Paladin = Retribution weights; Bear = Feral (DPS) weights
+function PR.OffEP(o, k)
+  if PR.spec == "prot" then return PR.OffP(o, k) end
+  local W
+  if PR.spec == "pprot" then W = PR.EPW_R
+  elseif PR.XSPEC and PR.XSPEC.fdps then
+    W = {}; for a, b in pairs(PR.XSPEC.fdps.W) do W[a] = b end; W.exp = PR.XSPEC.fdps.expW or 0
+  else return PR.EP(o, k) end
+  local e, st = 0, o.st or {}
+  for a, b in pairs(W) do e = e + (st[a] or 0) * b end
+  return e
+end
+-- DPS / healer BiS = the set that sims best in WoWSims: WFB's Raid P1 list, except the specs in PR.BIS_OPT (Fury)
+function PR.ApplyBis(kind)
+  if kind == "bis" and not PR.InList(PR.BIS_OPT, PR.spec) then PR.ApplyTag("wfbR" .. PR.faction); return end
+  return PR.ApplyMaxHit(kind == "bisoff" and "off" or nil)
+end
+function PR.InList(t, v) for _, x in ipairs(t or {}) do if x == v then return true end end return false end
 function PR.OffP(o, k)
   if o.po then return o.po end
   local e, st = 0, o.st or {}
@@ -661,7 +704,7 @@ end
 runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local fury, wl = PR.IsFury(), PR.IsWL()
   local TK, ML = PR.TK(), PR.MEL()
-  local casterSet = wl and ((PR.CASTER[PR.spec] or {}).set or (PR.IsMage() and "Sorcerer's Regalia")) or nil
+  local casterSet = wl and PR.CaSet() or nil
   local mageSets = casterSet ~= nil -- Mage (Sorcerer's Regalia) and Holy (Soulforge) EP count their set bonuses
   -- tracked set: Protection counts Heroism (Warrior) / Deathbone (Paladin: its Defense counts for the cap), Retribution counts Soulforge
   local TRK = fury and ML.track or (not wl and TK.track) or nil
@@ -679,7 +722,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
       if not PR.char.off[sl.k] and sl.ench and sl.ench.st and sl.ench.st.def then enchDef = enchDef + sl.ench.st.def end
     end
   end
-  local need = (fury or wl) and 0 or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
+  local need = (fury or wl or mode == "off") and 0 or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
   -- hit cap for gear = cap - hit from talents (Precision)
   local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and (ML.M.hitCap - ML.hitTal(R)) or (TK.M.hitCap - tal.h)) * 10 + 0.5)
   -- state key: defense (capped at need) * 1000 + hit tenths (capped). Nodes keep a parent pointer
@@ -716,7 +759,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
             local nd = math.min(need, v.d + (st.def or 0) + (setsOn and (trackStat(TSETS, TRK, c, "def") - trackStat(TSETS, TRK, vc, "def")) or 0))
             local hit = v.hit + (st.hit or 0) + (setsOn and (trackStat(TSETS, TRK, c, "hit") - trackStat(TSETS, TRK, vc, "hit")) or 0)
             local nh = math.min(HC, math.floor(hit * 10 + 0.5))
-            local score = v.score + (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
+            local score = v.score + (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or mode == "off" and (PR.OffEP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
             if wl and k == "mainhand" and o.two and not cands and PR.useEnchants and sl.ench and sl.ench.st then
               score = score + PR.EPWL({ st = sl.ench.st }, PR.spec) -- only a staff takes the 2H enchant
             end
@@ -739,6 +782,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
       if fury then v.score = v.score + melSetEP(v.c or 0)
       elseif mode == "tank" then -- Deathbone only tracked for its Defense
       elseif mode == "dmg" then v.score = v.score + ((v.c or 0) >= 6 and 20 * PR.OFFW.str or 0) + 0.01 * protSetEP(v.c or 0)
+      elseif mode == "off" then v.score = v.score + 0.01 * protSetEP(v.c or 0)
       else v.score = v.score + protSetEP(v.c or 0) end
     end
   end
@@ -781,7 +825,7 @@ function PR.SavePreset(name)
   local sel = {}
   for _, sl in ipairs(PR.SLOTS) do sel[sl.k] = PR.Selected(sl).id end
   if not name or name == "" then name = "Preset " .. (#PR.char.presets + 1) end
-  table.insert(PR.char.presets, { name = name, faction = PR.faction, spec = PR.spec, sel = sel })
+  table.insert(PR.char.presets, { name = name, faction = PR.faction, spec = PR.spec, phase = PR.char.phase or "pre", sel = sel })
   return name
 end
 function PR.ApplyPreset(i)
@@ -811,8 +855,27 @@ PR.XBASE = { DRUID = { baseStr = 65, baseAgi = 65, baseSta = 70, baseHP = 1483, 
   PRIEST = { baseStr = 40, baseAgi = 45, baseSta = 55, baseHP = 1397, agiCrit = 20, baseInt = 130, baseCrit = 0.8, intPerCrit = 59.5 },
   ROGUE = { baseStr = 85, baseAgi = 130, baseSta = 75, baseHP = 1523, agiCrit = 29, baseInt = 35, baseCrit = 0, intPerCrit = 60 },
   SHAMAN = { baseStr = 85, baseAgi = 50, baseSta = 95, baseHP = 1423, agiCrit = 20, baseInt = 105, baseCrit = 2.2, intPerCrit = 59.5 } }
+-- in BiS the tracked set is the spec's Raid P1 tier set (bonus stats + WFB's proc EP), cached per spec
+local phaseCache = {}
+function PR.PhaseSets(kind, spec, t)
+  if not PR.BIS() or not t then return t end
+  local key = kind .. spec
+  local c = phaseCache[key]
+  if c and c.base == t then return c.t end
+  local r = PR.RAID_SETS and PR.RAID_SETS[spec]
+  local n = {}
+  for a, b in pairs(t) do n[a] = b end
+  n.track = r and r.n or nil; n.sets = r and { [r.n] = r.b } or {}
+  phaseCache[key] = { base = t, t = n }
+  return n
+end
 local xTK, xMEL = {}, {}
+local baseTK
 function PR.TK(spec)
+  spec = spec or PR.spec
+  return PR.PhaseSets("T", spec, baseTK(spec))
+end
+baseTK = function(spec)
   spec = spec or PR.spec
   local x = PR.XSPEC and PR.XSPEC[spec]
   if x and x.kind == "tank" then -- Feral bear: no parry, no block
@@ -1309,8 +1372,12 @@ PR.RMODEL = { baseStr = 105, baseAgi = 65, baseSta = 100, baseHP = 1381, hitCap 
 -- Two-hander: 13.85 EP per weapon DPS + 158.5 per 1.0 speed over 3.3.
 PR.EPW_R = { str = 2.4, agi = 2.23, ap = 1, crit = 43.12, int = 2.06, sta = 0.1, sp = 2.36, hop = 2.36, mp5 = 0.23, haste = 18.1, pen = 0.01, exp = 51 }
 -- per-spec melee data: weapon weights, hit EP up to the cap, hit / crit from talents, tracked set
+local baseMEL
 function PR.MEL(spec)
   spec = spec or PR.spec
+  return PR.PhaseSets("M", spec, baseMEL(spec))
+end
+baseMEL = function(spec)
   local x = PR.XSPEC and PR.XSPEC[spec]
   if x and x.kind == "melee" then
     if not xMEL[spec] then
@@ -1368,7 +1435,13 @@ PR.HIT_EP = { aff = 6.94, demo = 10.81, destro = 11.59, arcane = 16.39, fire = 1
 PR.CASTER_SETS = { ["Sorcerer's Regalia"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23 } } },
   ["Soulforge Armor"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23, heal = 23 } } } }
 -- generated specs use their own set table (classes share a T0.5 set but each spec values it differently)
-local function casterSets() local x = PR.XS(); if x then return { [x.track] = x.sets } end return PR.CASTER_SETS end
+local function casterSets()
+  if PR.BIS() then local r = PR.RAID_SETS and PR.RAID_SETS[PR.spec]; return r and { [r.n] = r.b } or {} end
+  local x = PR.XS(); if x then return { [x.track] = x.sets } end return PR.CASTER_SETS end
+function PR.CaSet()
+  if PR.BIS() then local r = PR.RAID_SETS and PR.RAID_SETS[PR.spec]; return r and r.n or nil end
+  return (PR.CASTER[PR.spec] or {}).set or (PR.IsMage() and "Sorcerer's Regalia") or nil
+end
 function PR.CasterSetBonus(cnt)
   local st = {}
   for name, list in pairs(casterSets()) do
@@ -1715,6 +1788,37 @@ local function base64(bytes)
   return table.concat(out)
 end
 PR._b64, PR._zlib = base64, zlibStored -- exposed for /difu debug
+-- WoW Forever BiS List's WoWSims settings (talents, rotation, buffs): decode, splice our gear into its player message
+local B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local B64MAP
+local function b64dec(s)
+  if not B64MAP then B64MAP = {}; for i = 1, 64 do B64MAP[B64:sub(i, i)] = i - 1 end end
+  local out, bits, n = {}, 0, 0
+  for i = 1, #s do
+    local v = B64MAP[s:sub(i, i)]
+    if v then
+      bits = bits * 64 + v; n = n + 6
+      if n >= 8 then n = n - 8; local p = 2 ^ n; local b = math.floor(bits / p); out[#out + 1] = b; bits = bits - b * p end
+    end
+  end
+  return out
+end
+local function wsWithGear(b64, eq)
+  local b, out, i = b64dec(b64), {}, 1
+  local function rd() local x, m, c = 0, 1, 0; repeat c = b[i]; i = i + 1; x = x + (c % 128) * m; m = m * 128 until c < 128; return x end
+  while i <= #b do
+    local st = i
+    local key = rd()
+    local w, f, done = key % 8, math.floor(key / 8), false
+    if w == 2 then
+      local l = rd(); local d = i; i = i + l
+      if f == 3 then local pl = {}; for j = d, d + l - 1 do pl[#pl + 1] = b[j] end; pbMsg(pl, 3, eq); pbMsg(out, 3, pl); done = true end
+    elseif w == 0 then rd() elseif w == 1 then i = i + 8 elseif w == 5 then i = i + 4 end
+    if not done then for j = st, i - 1 do out[#out + 1] = b[j] end end
+  end
+  return out
+end
+PR._wsWithGear = wsWithGear
 
 function PR.SimURL()
   local bySlot = {}
@@ -1729,6 +1833,8 @@ function PR.SimURL()
     end
     pbMsg(eq, 1, it)
   end
+  local wb = PR.WSBASE and PR.WSBASE[PR.spec]
+  if wb then return "https://www.wowsims.com/forever/" .. wb[1] .. "/?i=gtrm#" .. base64(zlibStored(wsWithGear(wb[2], eq))) end
   local x = PR.XS()
   local pl = {}; pbInt(pl, 54, x and x.f54 or 2)
   if x and x.race then pbInt(pl, 1, x.race) elseif PR.IsMage() or PR.IsPal() then pbInt(pl, 1, 4) end
@@ -1761,7 +1867,7 @@ function PR.Export()
     if s == "done" then done[#done + 1] = n.id elseif s == "skipped" then skip[#skip + 1] = n.id
     elseif s == "later" then later[#later + 1] = n.id end
   end
-  return table.concat({ "PR1", "p=" .. PR.spec, "f=" .. PR.faction, "s=" .. table.concat(sel, ","), "h=" .. table.concat(have, ","),
+  return table.concat({ "PR1", "p=" .. PR.spec, "f=" .. PR.faction, "b=" .. (PR.BIS() and 1 or 0), "s=" .. table.concat(sel, ","), "h=" .. table.concat(have, ","),
     "d=" .. table.concat(done, ","), "k=" .. table.concat(skip, ","), "l=" .. table.concat(later, ","), "x=" .. table.concat(off, ","),
     PR.IsPal() and PR.ExportTalPal() or PR.IsWL() and PR.ExportTalWL() or
     "t=" .. string.format("a%d,d%d,s%d,t%d,c%d", PR.LiveRanks().anticip, PR.LiveRanks().deflect, PR.LiveRanks().shieldSpec, PR.LiveRanks().tough, PR.LiveRanks().cruelty or 0) }, ";")
@@ -1793,7 +1899,8 @@ function PR.Import(str)
     for x in (v or ""):gmatch("[^,]+") do out[#out + 1] = x end
     return out
   end
-  if PR.SPEC_SLOTS[p.p] then PR.ApplySpec(p.p) end
+  if p.b == "1" or p.b == "0" then PR.char.phase = p.b == "1" and "bis" or "pre" end
+  PR.ApplySpec(PR.SPEC_SLOTS[p.p] and p.p or PR.spec)
   local c = PR.char
   for _, e in ipairs(split(p.s)) do
     local k, id = e:match("^(%w+):(%d+)$")

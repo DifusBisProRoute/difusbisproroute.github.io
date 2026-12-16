@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.30
+- Raid P1 is here (Barrow Deeps, Hyjal Summit, Onyxia's Lair). The Gear tab (web and addon) has a Pre-BiS / BiS (raid) switch; each phase keeps its own picks.
+  - BiS slots offer the top 4 items per slot from WoW Forever BiS List's Raid P1 lists (Alliance and Horde).
+  - The route adds the raid steps: Onyxia attunement (Drakefire Amulet), The Barrow Deeps, Hyjal Summit, Onyxia's Lair, The Watchers reputation, and items whose boss is not confirmed yet.
+  - The tracked set in BiS is each spec's Tier 1 set (bonus stats count, e.g. Battleplate of Glory 2 pieces = +7 Defense).
+- Presets reduced to the reference lists plus:
+  - Pre-BiS: Optimal and Budget (no crafts or AH).
+  - BiS, DPS and healers: one BiS preset, the set that sims best in WoWSims with the current items. For most specs that is WoW Forever BiS List's Raid P1 list; for Fury it is our caps + EP set (+1.1% DPS).
+  - BiS, tanks: BiS Offensive (hit cap, then threat; 440 Defense not required) and BiS Balanced (440 Defense + hit, then tank EP).
+  - Removed: Tank stamina, Damage, Max Nature and Max Fire.
+- WoWSims link: now sends WoW Forever BiS List's full settings for the spec (talents, rotation, buffs) with your gear, so the sim matches the spec.
+- Rogues: hit past the 8% special-attack cap now keeps its value up to the white-hit cap (WoWSims: Combat's Raid P1 list at 16.6% hit sims 2.9% higher than an 8% set).
+
+## 1.0.29
+- Fix: Enchant Necklace - Deflection gives +2 Defense on WoW Forever, not the +5 its tooltip shows (confirmed in game: removing an enchanted Horn of Ve'han drops Defense by 7). Tank sets were 3 Defense short of what the plan showed.
+- Protection Warrior, Protection Paladin and Feral Tank presets are recalculated with the real value. Optimal, Tank stamina and No crafts/AH still reach 440 Defense; some pieces changed (e.g. Alliance Optimal now uses Sentinel's Waistguard).
+- Resistance presets recalculated so they really reach 440 Defense: Max Fire 141, Max Nature 98 (Alliance) / 95 (Horde).
+- Feral Tank: the highest pre-raid Defense is now 434.
+
 ## 1.0.28
 - Protection Warrior: the head and legs enchant is now Arcanum of Protection (+1% dodge), the same as Protection Paladin. It was Lesser Arcanum of Voracity (+8 Stamina).
 - Resistance presets (web and addon) now use resistance enchants and count them in the totals and in the WoWSims link:

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.32
+- BiS now uses WoWSims Forever's data (Fury, Rogues, Retribution):
+  - its BiS stat weights (EP) for the raid phase;
+  - its own simmed raid BiS sets, as a new reference preset "WoWSims · BiS";
+  - the BiS preset keeps WoWSims' set and changes only the slots needed for the caps (8% hit, 5% expertise). Retribution and Combat already reach both caps, so their BiS is WoWSims' set as is.
+  - Fury: Deathbringer and Heart of Wyrmthalak are valued from WoWSims sims (their procs were undervalued). Fury BiS with the caps sims 1070 DPS against 1082 for WoWSims' set, which sits at 4.3% expertise.
+- Expertise counts only up to the 5% cap: an item goes over the cap only when its other stats are worth it.
+- Raid tier set bonuses for Fury (Battlegear of Glory), Retribution (Justice Battlegear) and Feral DPS (Grovekeeper Ferocity): 2 pieces = 1% attack speed, 4 pieces = +24 Attack Power.
+- Up to 6 items per slot in BiS (WoWSims' item and the cap helpers fit next to the list's own picks).
+- Addon speed: changing items no longer runs the optimizer (it was recalculated for the stats sheet on every change; about 3 s for tanks). Presets are 10-20 times faster (Protection Warrior Balanced: 3 s -> 0.16 s).
+
 ## 1.0.31
 - BiS caps for melee DPS and tanks (Fury, Retribution, Feral DPS, Rogues, Enhancement, Protection Warrior, Protection Paladin, Feral Tank): the BiS presets now reach 8% hit AND 5% expertise (no dodges or parries against you), then maximize EP. The Gear tab shows a 5% expertise bar in BiS for all of them.
   - BiS Offensive (tanks): 8% hit + 5% expertise, then threat.

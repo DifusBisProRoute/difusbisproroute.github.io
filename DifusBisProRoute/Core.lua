@@ -345,8 +345,9 @@ function PR.SetEnchMode(m)
     if sl.base == nil then sl.base = sl.ench or false end
     sl.ench = (ov and ov[sl.k]) or sl.base or nil
   end
+  local was = PR.char and PR.char.encho or nil
   if PR.char then PR.char.encho = ov and m or nil end
-  if PR.InvalidateOpt then PR.InvalidateOpt() end
+  if PR.InvalidateOpt and was ~= (ov and m or nil) then PR.InvalidateOpt() end
 end
 -- switch spec: slots, item index, per-spec selection table (PR.char.sel keeps pointing at the active one)
 function PR.ApplySpec(spec)
@@ -547,7 +548,7 @@ function PR.OptsFor(sl)
   local out, id, found, extra = {}, PR.char and PR.char.sel[sl.k], false, nil
   for _, o in ipairs(sl.opts) do
     if not o.fac or o.fac == PR.faction then
-      if not o.xo and #out < 5 then
+      if not o.xo and #out < 6 then
         out[#out + 1] = o
         if o.id == id then found = true end
       elseif o.id == id and not extra then
@@ -586,8 +587,9 @@ end
 
 function PR.ApplyTag(tag)
   for _, sl in ipairs(PR.SLOTS) do
+    local pair = (sl.k == "finger2" and "finger1") or (sl.k == "trinket2" and "trinket1") or nil
     for _, o in ipairs(PR.OptsFor(sl)) do
-      if hasTag(o, tag) then PR.char.sel[sl.k] = o.id; break end
+      if hasTag(o, tag) and not (pair and tag == "wsb" and PR.char.sel[pair] == o.id) then PR.char.sel[sl.k] = o.id; break end
     end
   end
 end
@@ -612,6 +614,8 @@ function PR.IsCraftOrAH(o)
   return false
 end
 local runOpt
+-- cached optimizer result, or nil (never runs the DP: used by the stats sheet on every repaint)
+function PR.PeekOpt(useUnverified, mode, noCraft) return PR.optCache[optKey(useUnverified, mode, noCraft)] end
 function PR.OptimizeHit(useUnverified, mode, noCraft)
   local ck = optKey(useUnverified, mode, noCraft)
   if PR.optCache[ck] then return PR.optCache[ck] end
@@ -707,20 +711,28 @@ local function melSetEP(c)
 end
 -- drop states another one beats on every axis: same set count / 2H flag, >= Defense, >= hit, >= expertise and higher score.
 -- Done one axis at a time (the others equal), which keeps the DP small with the expertise dimension.
+local pdim
+local function cmpStates(a, b)
+  local av, bv = a[pdim] or 0, b[pdim] or 0
+  if av ~= bv then return av > bv end
+  if a.score ~= b.score then return a.score > b.score end
+  return (a._k or 0) < (b._k or 0)
+end
 local function prunePass(dp, dim)
+  pdim = dim
   local groups = {}
-  for key, v in pairs(dp) do
+  for _, v in pairs(dp) do
     local g = ((((v.c or 0) * 2 + (v.two and 1 or 0)) * 256 + (dim == "d" and 0 or v.d)) * 512 + (dim == "h" and 0 or v.h)) * 128 + (dim == "e" and 0 or (v.e or 0))
-    local t = groups[g]; if not t then t = {}; groups[g] = t end
-    t[#t + 1] = key
+    local t = groups[g]
+    if t then t[#t + 1] = v else groups[g] = { v } end
   end
-  local out = {}
+  local out, n = {}, 0
   for _, t in pairs(groups) do
-    if #t == 1 then out[t[1]] = dp[t[1]]
+    if #t == 1 then n = n + 1; out[n] = t[1]
     else
-      table.sort(t, function(x, y) local a, b = dp[x], dp[y]; local av, bv = a[dim] or 0, b[dim] or 0; if av ~= bv then return av > bv end; if a.score ~= b.score then return a.score > b.score end; return x < y end)
+      table.sort(t, cmpStates)
       local bs = -math.huge
-      for _, key in ipairs(t) do local v = dp[key]; if v.score > bs then out[key] = v; bs = v.score end end
+      for i = 1, #t do local v = t[i]; if v.score > bs then n = n + 1; out[n] = v; bs = v.score end end
     end
   end
   return out
@@ -756,6 +768,17 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local nh0 = math.min(HC, math.floor(h0 * 10 + 0.5))
   local EC = (not wl and PR.ExpOn()) and math.floor(PR.ExpCap() * 10 + 0.5) or 0 -- expertise tenths (BiS: 5%)
   local dp = { [nh0] = { d = 0, h = nh0, e = 0, exp = 0, c = 0, hit = h0, score = fury and h0 * (ML.W.hit or 0) or 0 } }
+  -- 1) each slot's options and their score, computed once (not once per DP state)
+  local plan = {}
+  local keepWS = PR.BIS() and PR.WS_BIS and PR.WS_BIS[PR.spec] and mode ~= "tank" and not cands
+  local wE = 0
+  if EC > 0 then
+    if fury then wE = ML.W.exp or 0
+    elseif mode == "off" then wE = PR.OffEP({ st = { exp = 1 } }, "head")
+    elseif mode == "dmg" then wE = PR.OFFW.exp or 0
+    elseif mode ~= "tank" then wE = (TK.W and TK.W.exp) or 0 end
+  end
+  local capE = EC / 10
   for _, sl in ipairs(PR.SLOTS) do
     if not PR.char.off[sl.k] then
       local opts, filtered = cands and (cands[sl.k] or {}) or PR.OptsFor(sl), {}
@@ -769,40 +792,66 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
         opts = nc
       end
       if variant and variant.forced[sl.k] then opts = { variant.forced[sl.k] } end
-      local k, nx = sl.k, {}
-      if #opts == 0 then nx = dp end
-      for _, v in pairs(#opts > 0 and dp or {}) do
-        if wl and k == "offhand" and v.two then -- staff: the off hand stays empty
-          local key = ((((v.c or 0) * 2 + 1) * 256 + v.d) * 512 + v.h) * 128 + (v.e or 0)
-          local cur = nx[key]
-          if not cur or v.score > cur.score then nx[key] = v end
+      local k, rows, maxDef = sl.k, {}, 0
+      for i, o in ipairs(opts) do
+        local st = o.st or {}
+        local sc = (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or mode == "off" and (PR.OffEP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
+        if wl and k == "mainhand" and o.two and not cands and PR.useEnchants and sl.ench and sl.ench.st then
+          sc = sc + PR.EPWL({ st = sl.ench.st }, PR.spec) -- only a staff takes the 2H enchant
         end
-        for _, o in ipairs((wl and k == "offhand" and v.two) and {} or opts) do
-          if not ((k == "finger2" and v.f1 == o.id) or (k == "trinket2" and v.t1 == o.id)) then
-            local st = o.st or {}
-            local c = (setsOn or mageSets) and math.min(6, (v.c or 0) + (o.set == SETN and 1 or 0)) or 0
-            local vc = v.c or 0
-            local nd = math.min(need, v.d + (st.def or 0) + (setsOn and (trackStat(TSETS, TRK, c, "def") - trackStat(TSETS, TRK, vc, "def")) or 0))
-            local hit = v.hit + (st.hit or 0) + (setsOn and (trackStat(TSETS, TRK, c, "hit") - trackStat(TSETS, TRK, vc, "hit")) or 0)
+        sc = sc - (st.exp or 0) * wE -- expertise is valued below its cap only (added per state)
+        if keepWS and hasTag(o, "wsb") then sc = sc + 1000 end -- keep WoWSims' simmed BiS item unless a cap needs the slot
+        rows[i] = { o = o, id = o.id, sc = sc, def = st.def or 0, hit = st.hit or 0, exp = st.exp or 0, set = (o.set == SETN) and 1 or 0, two = (k == "mainhand") and (o.two and true or false) or nil }
+        if (st.def or 0) > maxDef then maxDef = st.def or 0 end
+      end
+      plan[#plan + 1] = { sl = sl, k = k, rows = rows, maxDef = maxDef }
+    end
+  end
+  -- 2) Defense still reachable from the slots left (set bonus Defense included): states that cannot reach the cap are dropped
+  local suf = {}
+  local setDefMax = setsOn and trackStat(TSETS, TRK, 9, "def") or 0
+  suf[#plan + 1] = setDefMax
+  for i = #plan, 1, -1 do suf[i] = suf[i + 1] + plan[i].maxDef end
+  local bound = need > 0 and suf[1] >= need -- when the cap cannot be reached at all, keep everything (best Defense wins)
+  for pi, P in ipairs(plan) do
+    local k, rows, nx = P.k, P.rows, {}
+    if #rows == 0 then nx = dp end
+    for _, v in pairs(#rows > 0 and dp or {}) do
+      if wl and k == "offhand" and v.two then -- staff: the off hand stays empty
+        local key = ((((v.c or 0) * 2 + 1) * 256 + v.d) * 512 + v.h) * 128 + (v.e or 0)
+        local cur = nx[key]
+        if not cur or v.score > cur.score then nx[key] = v end
+      end
+      local vc, vexp = v.c or 0, v.exp or 0
+      for _, r in ipairs((wl and k == "offhand" and v.two) and {} or rows) do
+        if not ((k == "finger2" and v.f1 == r.id) or (k == "trinket2" and v.t1 == r.id)) then
+          local c = (setsOn or mageSets) and math.min(6, vc + r.set) or 0
+          local dS, hS, eS = 0, 0, 0
+          if setsOn and c ~= vc then
+            dS = trackStat(TSETS, TRK, c, "def") - trackStat(TSETS, TRK, vc, "def")
+            hS = trackStat(TSETS, TRK, c, "hit") - trackStat(TSETS, TRK, vc, "hit")
+            eS = trackStat(TSETS, TRK, c, "exp") - trackStat(TSETS, TRK, vc, "exp")
+          end
+          local nd = math.min(need, v.d + r.def + dS)
+          if not bound or nd + suf[pi + 1] >= need then
+            local hit = v.hit + r.hit + hS
             local nh = math.min(HC, math.floor(hit * 10 + 0.5))
-            local exp = (v.exp or 0) + (st.exp or 0) + (setsOn and (trackStat(TSETS, TRK, c, "exp") - trackStat(TSETS, TRK, vc, "exp")) or 0)
+            local exp = vexp + r.exp + eS
             local ne = math.min(EC, math.floor(exp * 10 + 0.5))
-            local score = v.score + (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or mode == "off" and (PR.OffEP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
-            if wl and k == "mainhand" and o.two and not cands and PR.useEnchants and sl.ench and sl.ench.st then
-              score = score + PR.EPWL({ st = sl.ench.st }, PR.spec) -- only a staff takes the 2H enchant
-            end
-            local two = (k == "mainhand") and (o.two and true or false) or v.two
+            local score = v.score + r.sc
+            if wE > 0 then score = score + wE * (math.min(capE, exp) - math.min(capE, vexp)) end
+            local two = (k == "mainhand") and r.two or v.two
             local key = (((c * 2 + (two and 1 or 0)) * 256 + nd) * 512 + nh) * 128 + ne
             local cur = nx[key]
             if not cur or score > cur.score then
-              nx[key] = { d = nd, h = nh, e = ne, exp = exp, c = c, hit = hit, score = score, prev = v, slot = k, id = o.id, o = o, two = two,
-                f1 = (k == "finger1") and o.id or v.f1, t1 = (k == "trinket1") and o.id or v.t1 }
+              nx[key] = { _k = key, d = nd, h = nh, e = ne, exp = exp, c = c, hit = hit, score = score, prev = v, slot = k, id = r.id, o = r.o, two = two,
+                f1 = (k == "finger1") and r.id or v.f1, t1 = (k == "trinket1") and r.id or v.t1 }
             end
           end
         end
       end
-      dp = PR.PruneDP(nx)
     end
+    dp = PR.PruneDP(nx)
   end
   local best
   if setsOn then
@@ -1401,9 +1450,26 @@ PR.RMODEL = { baseStr = 105, baseAgi = 65, baseSta = 100, baseHP = 1381, hitCap 
 PR.EPW_R = { str = 2.4, agi = 2.23, ap = 1, crit = 43.12, int = 2.06, sta = 0.1, sp = 2.36, hop = 2.36, mp5 = 0.23, haste = 18.1, pen = 0.01, exp = 51 }
 -- per-spec melee data: weapon weights, hit EP up to the cap, hit / crit from talents, tracked set
 local baseMEL
+-- BiS phase: WoWSims Forever's own BiS EP weights for the specs it has a raid BiS set for (Fury, Rogues, Retribution)
+local wsMelCache = {}
+local function wsMEL(spec, m)
+  local w = PR.BIS() and PR.WS_BIS and PR.WS_BIS[spec]
+  if not w or not m then return m end
+  local c = wsMelCache[spec]
+  if c and c.src == m then return c.v end
+  local v, W = {}, {}
+  for a, b in pairs(m) do v[a] = b end
+  for a, b in pairs(m.W or {}) do W[a] = b end
+  for a, b in pairs(w) do if a ~= "mhdps" and a ~= "ohdps" then W[a] = b end end
+  v.W = W; v.hitEP = math.max(m.hitEP or 0, w.hit or 0)
+  if (m.mh or 0) ~= 0 then v.mh = w.mhdps or m.mh end
+  if (m.oh or 0) ~= 0 then v.oh = w.ohdps or m.oh end
+  wsMelCache[spec] = { src = m, v = v }
+  return v
+end
 function PR.MEL(spec)
   spec = spec or PR.spec
-  return PR.PhaseSets("M", spec, baseMEL(spec))
+  return wsMEL(spec, PR.PhaseSets("M", spec, baseMEL(spec)))
 end
 baseMEL = function(spec)
   local x = PR.XSPEC and PR.XSPEC[spec]

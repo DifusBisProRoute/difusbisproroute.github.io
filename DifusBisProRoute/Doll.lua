@@ -270,7 +270,7 @@ function UI.UpdateStats()
           local sup, _, _, rank = PR.WLRanks()
           local _, tn, _, mx = PR.HitTalent()
           row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T("talBuild"), sup, v.ghit or 0))
-        elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit + (v.hit - (v.ghit or v.hit))))
+        elseif key == "hit" then local oh = PR.PeekOpt and PR.PeekOpt(false); if oh then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), oh.hit + (v.hit - (v.ghit or v.hit)))) else row.note:SetText("") end
         elseif key == "exp" and PR.ExpOn() then row.note:SetText(string.format(PR.T("expNoteB")))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end

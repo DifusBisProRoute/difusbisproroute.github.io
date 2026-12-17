@@ -762,6 +762,7 @@ local function presetItems()
   if PR.BIS() then
     -- BiS (Raid P1): WoW Forever BiS List's list + BiS (DPS / healers) or BiS Offensive / Balanced (tanks)
     L[#L + 1] = { key = "wfbR", label = "WoW Forever BiS List · Raid P1", run = function() PR.ApplyTag("wfbR" .. PR.faction) end }
+    if PR.WS_BIS and PR.WS_BIS[PR.spec] then L[#L + 1] = { key = "wsb", label = "WoWSims · BiS", run = function() PR.ApplyTag("wsb") end } end
     L[#L + 1] = { header = PR.T("pgBis") }
     if tank then
       L[#L + 1] = { key = "bisoff", label = PR.T("bisOff"), run = function() say("bisOffDone", PR.ApplyBis("bisoff")) end }

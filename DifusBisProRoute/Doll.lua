@@ -53,6 +53,13 @@ local SECTIONS_PPROT = {
     { "D", "defL", "defCap", fmtInt }, { "hit", "hitL", "hitCap", fmtPct1 }, { "full", "crushL", "crushCap", fmtPct2 } } },
   SECTIONS_PROT[2], SECTIONS_PROT[3], SECTIONS_PROT[4],
 }
+-- BiS: every melee / tank sheet shows the 5% expertise cap
+local SECTIONS_PPROT_X = {
+  { title = "secCaps", bars = {
+    { "D", "defL", "defCap", fmtInt }, { "hit", "hitL", "hitCap", fmtPct1 },
+    { "exp", "expL", "expCap", fmtPct1 }, { "full", "crushL", "crushCap", fmtPct2 } } },
+  SECTIONS_PROT[2], SECTIONS_PROT[3], SECTIONS_PROT[4],
+}
 local SECTIONS_RET = {
   { title = "secCapsF", bars = { { "hit", "hitL", "hitCap", fmtPct1 } } },
   SECTIONS_FURY[2],
@@ -249,7 +256,7 @@ function UI.UpdateStats()
       local key = sp[1]
       local fmt = row.bar and sp[4] or sp[3]
       if row.bar then
-        local cap = M[sp[3]]
+        local cap = (key == "exp" and PR.ExpOn()) and PR.ExpCap() or M[sp[3]]
         local capped = v[key] >= cap
         row.label:SetText(PR.T(sp[2]))
         row.value:SetText((capped and H().GOOD or "|cffffffff") .. fmt(v[key]) .. "|r |cff9d9d9d/ " .. fmt(cap) .. "|r" .. (p and delta(v[key] - a[key], fmt) or ""))
@@ -264,6 +271,7 @@ function UI.UpdateStats()
           local _, tn, _, mx = PR.HitTalent()
           row.note:SetText(string.format(PR.T("hitNoteWL"), tn, rank, mx, PR.T("talBuild"), sup, v.ghit or 0))
         elseif key == "hit" then row.note:SetText(string.format(PR.T(fury and "hitNoteF" or "hitNote"), PR.OptimizeHit(false).hit + (v.hit - (v.ghit or v.hit))))
+        elseif key == "exp" and PR.ExpOn() then row.note:SetText(string.format(PR.T("expNoteB")))
         elseif key == "exp" and fury then row.note:SetText(string.format(PR.T("expNoteF")))
         else row.note:SetText("") end
         row.tip = row.note:GetText() or ""
@@ -530,6 +538,11 @@ function UI.BuildDoll(content)
   local stR = buildStats(d, statsW, SECTIONS_RET)
   stR:SetPoint("TOP", d, "TOP", 0, 0); stR:Hide()
   local stH = buildStats(d, statsW, SECTIONS_HEAL)
+  local stPX = buildStats(d, statsW, SECTIONS_PPROT_X)
+  stPX:SetPoint("TOP", d, "TOP", 0, 0); stPX:Hide()
+  local stRX = buildStats(d, statsW, { { title = "secCapsF", bars = { { "hit", "hitL", "hitCap", fmtPct1 }, { "exp", "expL", "expCap", fmtPct1 } } }, SECTIONS_RET[2], SECTIONS_RET[3] })
+  stRX:SetPoint("TOP", d, "TOP", 0, 0); stRX:Hide()
+  UI.statsBis = { pprot = stPX, bear = stPX, ret = stRX }
   stH:SetPoint("TOP", d, "TOP", 0, 0); stH:Hide()
   UI.statsBySpec = { prot = st, fury = stF, aff = stW, demo = stW, destro = stW, arcane = stW, fire = stW, frost = stW,
     pprot = stPP, ret = stR, holy = stH }
@@ -559,8 +572,10 @@ function UI.UpdateDoll()
     b.label:SetShown((roomy or b.side == "bottom") and slotByKey(b.key) ~= nil)
   end
   for _, sheet in pairs(UI.statsBySpec) do sheet:Hide() end -- (a sheet shared by several specs is hidden more than once)
-  if UI.statsBySpec[PR.spec] then UI.statsBySpec[PR.spec]:Show() end
-  UI.stats = UI.statsBySpec[PR.spec] or UI.stats
+  for _, sheet in pairs(UI.statsBis or {}) do sheet:Hide() end
+  local sheet = (PR.ExpOn() and UI.statsBis and UI.statsBis[PR.spec]) or UI.statsBySpec[PR.spec]
+  if sheet then sheet:Show() end
+  UI.stats = sheet or UI.stats
   UI.UpdateStats()
   local top = math.max(d.colH, UI.stats:GetHeight()) + 14
   local total = #BOTTOM * SLOT_SIZE + (#BOTTOM - 1) * 150

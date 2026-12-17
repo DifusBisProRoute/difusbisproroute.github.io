@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.31
+- BiS caps for melee DPS and tanks (Fury, Retribution, Feral DPS, Rogues, Enhancement, Protection Warrior, Protection Paladin, Feral Tank): the BiS presets now reach 8% hit AND 5% expertise (no dodges or parries against you), then maximize EP. The Gear tab shows a 5% expertise bar in BiS for all of them.
+  - BiS Offensive (tanks): 8% hit + 5% expertise, then threat.
+  - BiS Balanced (tanks): 440 Defense + 8% hit + 5% expertise, then tank EP. Protection Warrior tops out at 7.8% hit with 440 Defense (the most Phase 1 items allow); Protection Paladin and Feral Tank reach every cap.
+  - WoWSims check: the new sets sim the same as WoW Forever BiS List's Raid P1 lists (within 0.1%) for Retribution, Combat, Assassination and Enhancement.
+- BiS slots for those specs can offer a 5th option: a hit/expertise item from another melee list of WoW Forever BiS List when the optimizer needs it for the caps.
+- Faster optimizer (web and addon): presets with Defense + hit + expertise now take well under a second.
+
 ## 1.0.30
 - Raid P1 is here (Barrow Deeps, Hyjal Summit, Onyxia's Lair). The Gear tab (web and addon) has a Pre-BiS / BiS (raid) switch; each phase keeps its own picks.
   - BiS slots offer the top 4 items per slot from WoW Forever BiS List's Raid P1 lists (Alliance and Horde).

@@ -280,6 +280,9 @@ for spec, list in pairs(PR.SPEC_SLOTS_R or {}) do
 end
 -- Tanks (BiS): Wild Leather Armor Kit (+4 Defense, +10 Stamina) can replace the chest / legs / hands / feet enchant.
 -- sl.ench answers with the kit when the BiS preset picked it for that slot (PR.char.kit[spec][slot]).
+-- Protection Warrior BiS (Offensive and Balanced) always wear Chillhowl's Dominion (+2% threat)
+-- and Battleplate of Glory on head / shoulders / chest / feet
+PR.BIS_FORCE = { prot = { hands = 279493, head = "set", shoulder = "set", chest = "set", feet = "set" } }
 PR.KIT_ENCH = { n = "Wild Leather Armor Kit", ws = 8719, st = { def = 4, sta = 10 } }
 PR.KIT_SLOTS = { chest = true, legs = true, hands = true, feet = true }
 PR.KIT_SPECS = { prot = true, pprot = true, bear = true }
@@ -836,6 +839,13 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
         opts = nc
       end
       if variant and variant.forced[sl.k] then opts = { variant.forced[sl.k] } end
+      local fr = PR.BIS() and not variant and not cands and (mode == "off" or mode == nil or mode == "ep") and (PR.BIS_FORCE[PR.spec] or {})[sl.k]
+      if fr then
+        local setN = ((PR.RAID_SETS or {})[PR.spec] or {}).n
+        local f = {}
+        for _, o in ipairs(opts) do if (fr == "set" and o.set == setN) or o.id == fr then f[#f + 1] = o end end
+        if #f > 0 then opts = f end
+      end
       local k, rows, maxDef = sl.k, {}, 0
       if kitOn and PR.KIT_SLOTS[k] and not wl then -- each option twice: own enchant / armor kit (item + kit - own enchant)
         local b, dl = (rawget(sl, "_ench0") and rawget(sl, "_ench0").st) or {}, {}

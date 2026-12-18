@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.34
+- Protection Warrior BiS (Offensive and Balanced) always wear Chillhowl's Dominion (+2% threat) and Battleplate of Glory on head, shoulders, chest and feet (4-piece bonus); the optimizer fills the other slots around them.
+  - Balanced: 441 Defense, 8.1% hit, 5.6% expertise. WoWSims: 1785 TPS (+1%), 10239 health (-150), same damage taken.
+  - Offensive: 395 Defense, 8.2% hit, 5.5% expertise, 5 Glory pieces (legs too). WoWSims: 1913 TPS (-4% vs 2000), but damage taken 292 per second (-6%) and TMI 1.43% (was 2.06%).
+
 ## 1.0.33
 - Tank BiS (Protection Warrior, Protection Paladin, Feral Tank): Wild Leather Armor Kit (+4 Defense, +10 Stamina) is now an enchant choice on chest, legs, hands and feet. The BiS presets pick, slot by slot, the kit or the usual enchant; the slot shows the chosen enchant and the WoWSims link exports it.
   - Protection Warrior Balanced now reaches every cap: 443 Defense, 8.1% hit, 5.4% expertise (before: 7.8% hit). Kits on all 4 slots.

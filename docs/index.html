@@ -6305,6 +6305,7 @@ function runOpt(useUnverified,mode,noCraft,variant){
     let opts=optsFor(sl).filter(o=>!o.xo&&!o.noopt); const f=opts.filter(o=>useUnverified||!o.verify); if(f.length) opts=f;
     if(noCraft){ opts=opts.filter(o=>!isCraftOrAH(o)); if(!opts.length) return; }
     if(variant&&variant.forced[sl.k]) opts=[variant.forced[sl.k]];
+    { const fr=BIS()&&!variant&&(mode==='off'||mode==='ep')&&(BIS_FORCE[S.spec]||{})[sl.k]; if(fr){ const f=opts.filter(o=>fr==='set'?o.set===(RAID_SETS[S.spec]||{}).n:o.id===fr); if(f.length) opts=f; } }
     if(KIT_ON()&&KIT_SLOTS.includes(sl.k)&&mode!=='wl') opts=kitExpand(opts,sl);
     const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':null;
     const sc=opts.map(o=>fury?epFury(o,sl.k):mode==='tank'?(o.st.sta||0)+(o.st.armor||0)/20:mode==='dmg'?offP(o,sl.k)+0.01*epOf(o,sl.k):mode==='off'?offEP(o,sl.k)+0.01*epOf(o,sl.k):epOf(o,sl.k));
@@ -6329,6 +6330,7 @@ function runOpt(useUnverified,mode,noCraft,variant){
 }
 
 // ---- tanks (BiS): Wild Leather Armor Kit and +threat items
+const BIS_FORCE={prot:{hands:279493,head:'set',shoulder:'set',chest:'set',feet:'set'}};
 const KIT_ENCH={n:'Wild Leather Armor Kit',ws:8719,st:{def:4,sta:10}}, KIT_SLOTS=['chest','legs','hands','feet'], KIT_SPECS=['prot','pprot','bear'];
 let KIT_SUSPEND=false;
 function KIT_ON(){ return BIS()&&KIT_SPECS.includes(S.spec)&&!!S.ench; }

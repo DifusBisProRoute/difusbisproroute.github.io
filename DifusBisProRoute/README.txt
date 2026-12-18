@@ -1,4 +1,4 @@
-Difu'sBisProRoute 1.0.33 - WoW Forever (all classes: Warrior, Warlock, Mage, Paladin, Druid, Hunter, Priest, Rogue, Shaman)
+Difu'sBisProRoute 1.0.34 - WoW Forever (all classes: Warrior, Warlock, Mage, Paladin, Druid, Hunter, Priest, Rogue, Shaman)
 =========================================================================================
 
 INSTALL

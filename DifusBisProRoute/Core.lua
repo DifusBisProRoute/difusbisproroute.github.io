@@ -278,6 +278,32 @@ for spec, list in pairs(PR.SPEC_SLOTS_R or {}) do
     for _, o in ipairs(sl.opts) do o.spec = spec; o.slot = sl.k end
   end
 end
+-- Tanks (BiS): Wild Leather Armor Kit (+4 Defense, +10 Stamina) can replace the chest / legs / hands / feet enchant.
+-- sl.ench answers with the kit when the BiS preset picked it for that slot (PR.char.kit[spec][slot]).
+PR.KIT_ENCH = { n = "Wild Leather Armor Kit", ws = 8719, st = { def = 4, sta = 10 } }
+PR.KIT_SLOTS = { chest = true, legs = true, hands = true, feet = true }
+PR.KIT_SPECS = { prot = true, pprot = true, bear = true }
+PR.KIT_SUSPEND = false
+function PR.KitOn() return PR.BIS() and PR.KIT_SPECS[PR.spec] and PR.useEnchants and true or false end
+function PR.KitSel(k)
+  if PR.KIT_SUSPEND or not PR.KitOn() then return false end
+  local t = PR.char and PR.char.kit and PR.char.kit[PR.spec]
+  return t and t[k] and true or false
+end
+for spec in pairs(PR.KIT_SPECS) do
+  for _, sl in ipairs((PR.SPEC_SLOTS_R or {})[spec] or {}) do
+    if PR.KIT_SLOTS[sl.k] then
+      sl._ench0 = sl.ench; sl.ench = nil
+      setmetatable(sl, { __index = function(t, key) if key == "ench" then return PR.KitSel(t.k) and PR.KIT_ENCH or rawget(t, "_ench0") end end })
+    end
+  end
+end
+-- +threat items: Chillhowl's Dominion (+2% threat). 1% threat = 30 threat EP (AP = 1), from WoWSims Prot Warrior:
+-- 2006 TPS with the BiS Offensive set, +200 AP = +133 TPS, so 2% (40 TPS) = 60 AP
+PR.THR_EP = 30
+for _, list in pairs(PR.SPEC_SLOTS_R or {}) do
+  for _, sl in ipairs(list) do for _, o in ipairs(sl.opts) do if o.id == 279493 then o.thr = 2 end end end
+end
 -- gear phase: "pre" = pre-raid route, "bis" = Raid P1 (each phase keeps its own picks)
 function PR.BIS() return PR.char ~= nil and PR.char.phase == "bis" end
 PR.spec = "prot"
@@ -586,6 +612,7 @@ function PR.Selected(sl)
 end
 
 function PR.ApplyTag(tag)
+  if PR.BIS() and PR.char.kit then PR.char.kit[PR.spec] = nil end -- reference lists use their own enchants
   for _, sl in ipairs(PR.SLOTS) do
     local pair = (sl.k == "finger2" and "finger1") or (sl.k == "trinket2" and "trinket1") or nil
     for _, o in ipairs(PR.OptsFor(sl)) do
@@ -661,7 +688,12 @@ end
 -- trinket effects (po) measured in WoWSims as TPS gained vs an empty slot (1 AP = 0.57 TPS).
 PR.OFFW = { str = 2.29, agi = 2.44, ap = 1, crit = 22.3, exp = 82.1 }
 -- BiS Offensive: Protection Warrior = its threat weights; Protection Paladin = Retribution weights; Bear = Feral (DPS) weights
+local offEPRaw
 function PR.OffEP(o, k)
+  if PR.spec == "prot" then return PR.OffP(o, k) end -- OffP already counts the threat
+  return offEPRaw(o, k) + (o.thr or 0) * PR.THR_EP
+end
+offEPRaw = function(o, k)
   if PR.spec == "prot" then return PR.OffP(o, k) end
   local W
   if PR.spec == "pprot" then W = PR.EPW_R
@@ -682,7 +714,9 @@ function PR.ApplyBis(kind)
   return PR.ApplyMaxHit(kind == "bisoff" and "off" or nil)
 end
 function PR.InList(t, v) for _, x in ipairs(t or {}) do if x == v then return true end end return false end
-function PR.OffP(o, k)
+local offPRaw
+function PR.OffP(o, k) return offPRaw(o, k) + (o.thr or 0) * PR.THR_EP end
+offPRaw = function(o, k)
   if o.po then return o.po end
   local e, st = 0, o.st or {}
   for w, x in pairs(PR.OFFW) do e = e + (st[w] or 0) * x end
@@ -738,7 +772,16 @@ local function prunePass(dp, dim)
   return out
 end
 function PR.PruneDP(dp) return prunePass(prunePass(prunePass(dp, "d"), "h"), "e") end
-runOpt = function(useUnverified, mode, noCraft, variant, cands)
+local runOptCore
+runOpt = function(...)
+  local was = PR.KIT_SUSPEND
+  PR.KIT_SUSPEND = true
+  local ok, r = pcall(runOptCore, ...)
+  PR.KIT_SUSPEND = was
+  if not ok then error(r, 0) end
+  return r
+end
+runOptCore = function(useUnverified, mode, noCraft, variant, cands)
   local fury, wl = PR.IsFury(), PR.IsWL()
   local TK, ML = PR.TK(), PR.MEL()
   local casterSet = wl and PR.CaSet() or nil
@@ -770,6 +813,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
   local dp = { [nh0] = { d = 0, h = nh0, e = 0, exp = 0, c = 0, hit = h0, score = fury and h0 * (ML.W.hit or 0) or 0 } }
   -- 1) each slot's options and their score, computed once (not once per DP state)
   local plan = {}
+  local kitOn = PR.KitOn() and not cands
   local keepWS = PR.BIS() and PR.WS_BIS and PR.WS_BIS[PR.spec] and mode ~= "tank" and not cands
   local wE = 0
   if EC > 0 then
@@ -793,6 +837,22 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
       end
       if variant and variant.forced[sl.k] then opts = { variant.forced[sl.k] } end
       local k, rows, maxDef = sl.k, {}, 0
+      if kitOn and PR.KIT_SLOTS[k] and not wl then -- each option twice: own enchant / armor kit (item + kit - own enchant)
+        local b, dl = (rawget(sl, "_ench0") and rawget(sl, "_ench0").st) or {}, {}
+        for x, y in pairs(PR.KIT_ENCH.st) do dl[x] = (dl[x] or 0) + y end
+        for x, y in pairs(b) do dl[x] = (dl[x] or 0) - y end
+        local ex = {}
+        for _, o in ipairs(opts) do
+          local st = {}
+          for x, y in pairs(o.st or {}) do st[x] = y end
+          for x, y in pairs(dl) do st[x] = (st[x] or 0) + y end
+          ex[#ex + 1] = setmetatable({ st = st, kit = 1 }, { __index = o })
+        end
+        local all = {}
+        for _, o in ipairs(opts) do all[#all + 1] = o end
+        for _, o in ipairs(ex) do all[#all + 1] = o end
+        opts = all
+      end
       for i, o in ipairs(opts) do
         local st = o.st or {}
         local sc = (mode == "tank" and ((st.sta or 0) + (st.armor or 0) / 20) or mode == "dmg" and (PR.OffP(o, k) + 0.01 * PR.EP(o, k)) or mode == "off" and (PR.OffEP(o, k) + 0.01 * PR.EP(o, k)) or PR.EP(o, k))
@@ -801,7 +861,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
         end
         sc = sc - (st.exp or 0) * wE -- expertise is valued below its cap only (added per state)
         if keepWS and hasTag(o, "wsb") then sc = sc + 1000 end -- keep WoWSims' simmed BiS item unless a cap needs the slot
-        rows[i] = { o = o, id = o.id, sc = sc, def = st.def or 0, hit = st.hit or 0, exp = st.exp or 0, set = (o.set == SETN) and 1 or 0, two = (k == "mainhand") and (o.two and true or false) or nil }
+        rows[i] = { o = o, id = o.id, kit = rawget(o, "kit"), sc = sc, def = st.def or 0, hit = st.hit or 0, exp = st.exp or 0, set = (o.set == SETN) and 1 or 0, two = (k == "mainhand") and (o.two and true or false) or nil }
         if (st.def or 0) > maxDef then maxDef = st.def or 0 end
       end
       plan[#plan + 1] = { sl = sl, k = k, rows = rows, maxDef = maxDef }
@@ -844,7 +904,7 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
             local key = (((c * 2 + (two and 1 or 0)) * 256 + nd) * 512 + nh) * 128 + ne
             local cur = nx[key]
             if not cur or score > cur.score then
-              nx[key] = { _k = key, d = nd, h = nh, e = ne, exp = exp, c = c, hit = hit, score = score, prev = v, slot = k, id = r.id, o = r.o, two = two,
+              nx[key] = { _k = key, d = nd, h = nh, e = ne, exp = exp, c = c, hit = hit, score = score, prev = v, slot = k, id = r.id, o = r.o, kit = r.kit, two = two,
                 f1 = (k == "finger1") and r.id or v.f1, t1 = (k == "trinket1") and r.id or v.t1 }
             end
           end
@@ -880,9 +940,9 @@ runOpt = function(useUnverified, mode, noCraft, variant, cands)
       if not best or v.d > best.d or (v.d == best.d and (v.h > best.h or (v.h == best.h and ((v.e or 0) > (best.e or 0) or ((v.e or 0) == (best.e or 0) and v.score > best.score))))) then best = v end
     end
   end
-  local res = { d = best.d, h = best.h, e = best.e or 0, exp = best.exp or 0, hit = best.hit, score = best.score, pick = {}, pickO = {} }
+  local res = { d = best.d, h = best.h, e = best.e or 0, exp = best.exp or 0, hit = best.hit, score = best.score, pick = {}, pickO = {}, kit = {} }
   local n = best
-  while n and n.slot do res.pick[n.slot] = n.id; res.pickO[n.slot] = n.o; n = n.prev end
+  while n and n.slot do res.pick[n.slot] = n.id; res.pickO[n.slot] = n.o; if n.kit then res.kit[n.slot] = true end; n = n.prev end
   return res
 end
 
@@ -892,6 +952,7 @@ function PR.RunOptimizer(cands) return runOpt(false, "ep", false, nil, cands) en
 function PR.ApplyMaxHit(mode, noCraft)
   local best = PR.OptimizeHit(false, mode, noCraft)
   for k, id in pairs(best.pick) do PR.char.sel[k] = id; PR.char.off[k] = nil end
+  if PR.KitOn() then PR.char.kit = PR.char.kit or {}; PR.char.kit[PR.spec] = best.kit or {} end
   -- total hit for the messages: gear + hit from build talents (Paladin Precision)
   local R = PR.Ranks()
   if PR.IsWL() then return best.hit end
@@ -902,12 +963,15 @@ function PR.SavePreset(name)
   local sel = {}
   for _, sl in ipairs(PR.SLOTS) do sel[sl.k] = PR.Selected(sl).id end
   if not name or name == "" then name = "Preset " .. (#PR.char.presets + 1) end
-  table.insert(PR.char.presets, { name = name, faction = PR.faction, spec = PR.spec, phase = PR.char.phase or "pre", sel = sel })
+  local kit = nil
+  if PR.KitOn() and PR.char.kit and PR.char.kit[PR.spec] then kit = {}; for a, b in pairs(PR.char.kit[PR.spec]) do kit[a] = b end end
+  table.insert(PR.char.presets, { name = name, faction = PR.faction, spec = PR.spec, phase = PR.char.phase or "pre", sel = sel, kit = kit })
   return name
 end
 function PR.ApplyPreset(i)
   local p = PR.char.presets[i]
   if p then for k, v in pairs(p.sel) do PR.char.sel[k] = v end end
+  if p and p.kit and PR.KitOn() then PR.char.kit = PR.char.kit or {}; local t = {}; for a, b in pairs(p.kit) do t[a] = b end; PR.char.kit[PR.spec] = t end
   return p
 end
 
@@ -1430,7 +1494,13 @@ PR.PPROT_SETS = { ["Deathbone Guardian"] = { { need = 2, st = { def = 3 } } },
   ["Krol'dok Battlegear"] = { { need = 2, st = { armor = 100 } }, { need = 3, st = { def = 5 } } },
   ["Soulforge Armor"] = { { need = 3, st = { mp5 = 8 } }, { need = 6, st = { sp = 23, heal = 23 } } } }
 local epCache = setmetatable({}, { __mode = "k" })
+local epRaw
 function PR.EP(o, slotK)
+  local e = epRaw(o, slotK)
+  if o.thr then e = e + o.thr * PR.THR_EP * ((PR.TK().W and PR.TK().W.ap) or 0) end
+  return e
+end
+epRaw = function(o, slotK)
   if not o then return 0 end
   local c = epCache[o]
   if c and c[slotK] then return c[slotK] end

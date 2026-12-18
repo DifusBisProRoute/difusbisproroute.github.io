@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.33
+- Tank BiS (Protection Warrior, Protection Paladin, Feral Tank): Wild Leather Armor Kit (+4 Defense, +10 Stamina) is now an enchant choice on chest, legs, hands and feet. The BiS presets pick, slot by slot, the kit or the usual enchant; the slot shows the chosen enchant and the WoWSims link exports it.
+  - Protection Warrior Balanced now reaches every cap: 443 Defense, 8.1% hit, 5.4% expertise (before: 7.8% hit). Kits on all 4 slots.
+  - Protection Paladin Balanced: 441 Defense, 8.3% hit, 5.1% expertise. Feral Tank Balanced: 440 Defense, 8.1% hit, 5.1% expertise. Both with kits on all 4 slots.
+  - Offensive presets take kits only where the usual enchant had no threat value (Protection Warrior: legs, hands, feet).
+- Chillhowl's Dominion (The Barrow Deeps, first boss): +2% threat, added for Protection Warrior and Protection Paladin. 1% threat = 30 threat EP, measured in WoWSims (Prot Warrior BiS Offensive: 2006 TPS; +200 AP = +133 TPS). The Offensive presets of both now use it.
+- Saved presets keep their armor kit choices.
+
 ## 1.0.32
 - BiS now uses WoWSims Forever's data (Fury, Rogues, Retribution):
   - its BiS stat weights (EP) for the raid phase;

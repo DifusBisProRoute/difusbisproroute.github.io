@@ -91,7 +91,7 @@ addL("es", {
   spec_arcane = "Arcano", spec_fire = "Fuego", spec_frost = "Escarcha", arcaneL = "Daño Arcano", frostL = "Daño de Escarcha",
   mageCritNote = "Crítico de talentos asumido: %s (+%d%%)",
   enchL = "Enchant", enchMissNow = "Tu pieza equipada en este slot no tiene enchant.", enchHasNow = "Tu pieza equipada en este slot ya tiene este enchant.", enchWrongNow = "Tu pieza equipada en este slot tiene otro enchant, no el de la guía.", enchWrongShort = "(otro)", enchMissShort = "(falta)", enchGuide = "guía", enchOther = "con enchant",
-  spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Afli", spec_demo = "Demo", spec_destro = "Destro",
+  spec_prot = "Prot", spec_fury = "Fury", spec_arms = "Armas", specN_arms = "Armas", spec_aff = "Afli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Aflicción", specN_demo = "Demonología", specN_destro = "Destrucción",
   bandSubWL = "Ruta pre-raid de %s · WoW Forever", notSupported = "Difu'sBisProRoute tiene rutas para Warrior, Warlock y Mage; esta clase usa los datos de Warrior.",
   capsWL = "Caps de hechizos", modelWL = "Plan: ítems + enchants + tus talentos, sin buffs · vs jefe 63",
@@ -111,7 +111,7 @@ addL("en", {
   spec_arcane = "Arcane", spec_fire = "Fire", spec_frost = "Frost", arcaneL = "Arcane damage", frostL = "Frost damage",
   mageCritNote = "Assumed crit from talents: %s (+%d%%)",
   enchL = "Enchant", enchMissNow = "Your equipped piece in this slot has no enchant.", enchHasNow = "Your equipped piece in this slot already has this enchant.", enchWrongNow = "Your equipped piece in this slot has another enchant, not the guide's.", enchWrongShort = "(other)", enchMissShort = "(missing)", enchGuide = "guide", enchOther = "enchanted",
-  spec_prot = "Prot", spec_fury = "Fury", spec_aff = "Affli", spec_demo = "Demo", spec_destro = "Destro",
+  spec_prot = "Prot", spec_fury = "Fury", spec_arms = "Arms", specN_arms = "Arms", spec_aff = "Affli", spec_demo = "Demo", spec_destro = "Destro",
   specN_aff = "Affliction", specN_demo = "Demonology", specN_destro = "Destruction",
   bandSubWL = "%s pre-raid route · WoW Forever", notSupported = "Difu'sBisProRoute has routes for Warrior, Warlock and Mage; this class uses the Warrior data.",
   capsWL = "Spell caps", modelWL = "Plan: items + enchants + your talents, unbuffed · vs level 63 boss",
@@ -283,6 +283,8 @@ end
 -- Protection Warrior BiS (Offensive and Balanced) always wear Chillhowl's Dominion (+2% threat)
 -- and Battleplate of Glory on head / shoulders / chest / feet
 PR.BIS_FORCE = { prot = { hands = 279493, head = "set", shoulder = "set", chest = "set", feet = "set" } }
+-- Balanced only: Amalgamation Splitter (its Split proc deals 3x damage from the front, where a tank stands)
+PR.BIS_FORCE_BAL = { prot = { mainhand = 280207 } }
 PR.KIT_ENCH = { n = "Wild Leather Armor Kit", ws = 8719, st = { def = 4, sta = 10 } }
 PR.KIT_SLOTS = { chest = true, legs = true, hands = true, feet = true }
 PR.KIT_SPECS = { prot = true, pprot = true, bear = true }
@@ -311,7 +313,7 @@ end
 function PR.BIS() return PR.char ~= nil and PR.char.phase == "bis" end
 PR.spec = "prot"
 -- melee DPS specs (Fury Warrior, Retribution Paladin) share the melee model
-PR.MELEE_SPECS = { fury = true, ret = true }
+PR.MELEE_SPECS = { fury = true, ret = true, arms = true }
 function PR.IsFury(spec) return PR.MELEE_SPECS[spec or PR.spec] or false end
 -- caster specs (Warlock, Mage and the Holy Paladin healer share the spell model; "WL" kept as the internal name)
 PR.WL_SPECS = { aff = true, demo = true, destro = true, arcane = true, fire = true, frost = true, holy = true }
@@ -323,7 +325,7 @@ function PR.IsPal(spec) return PR.PAL_SPECS[spec or PR.spec] or false end
 function PR.IsHeal(spec) spec = spec or PR.spec; return spec == "holy" or (PR.XSPEC and PR.XSPEC[spec] and PR.XSPEC[spec].kind == "healer") or false end
 function PR.XS(spec) return PR.XSPEC and PR.XSPEC[spec or PR.spec] end
 -- specs offered to this character (the class decides)
-PR.CLASS_SPECS = { WARRIOR = { "prot", "fury" }, WARLOCK = { "aff", "demo", "destro" }, MAGE = { "arcane", "fire", "frost" }, PALADIN = { "holy", "pprot", "ret" } }
+PR.CLASS_SPECS = { WARRIOR = { "prot", "fury", "arms" }, WARLOCK = { "aff", "demo", "destro" }, MAGE = { "arcane", "fire", "frost" }, PALADIN = { "holy", "pprot", "ret" } }
 PR.CLASS_ORDER = { "WARRIOR", "WARLOCK", "MAGE", "PALADIN" }
 -- Druid, Hunter, Priest, Rogue, Shaman: their specs come from PR.XSPEC (Data.lua)
 PR.X_ORDER = { DRUID = { "bal", "fdps", "bear", "drst" }, HUNTER = { "bm", "mm", "sv" }, PRIEST = { "disc", "hpri", "shad" },
@@ -709,7 +711,7 @@ offEPRaw = function(o, k)
 end
 -- DPS / healer BiS = the set that sims best in WoWSims: WFB's Raid P1 list, except the specs in PR.BIS_OPT (Fury)
 -- BiS caps for melee DPS and tanks: 8% hit AND 5% expertise (raid gear reaches it); tanks Balanced also 440 Defense
-PR.EXP_BIS = { "fury", "ret", "fdps", "assa", "comb", "subt", "enh", "prot", "pprot", "bear" }
+PR.EXP_BIS = { "fury", "arms", "ret", "fdps", "assa", "comb", "subt", "enh", "prot", "pprot", "bear" }
 function PR.ExpOn() return PR.BIS() and PR.InList(PR.EXP_BIS, PR.spec) end
 function PR.ExpCap() return PR.BIS() and 5 or 6.5 end
 function PR.ApplyBis(kind)
@@ -839,7 +841,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
         opts = nc
       end
       if variant and variant.forced[sl.k] then opts = { variant.forced[sl.k] } end
-      local fr = PR.BIS() and not variant and not cands and (mode == "off" or mode == nil or mode == "ep") and (PR.BIS_FORCE[PR.spec] or {})[sl.k]
+      local fr = PR.BIS() and not variant and not cands and (((mode == nil or mode == "ep") and (PR.BIS_FORCE_BAL[PR.spec] or {})[sl.k]) or ((mode == "off" or mode == nil or mode == "ep") and (PR.BIS_FORCE[PR.spec] or {})[sl.k]))
       if fr then
         local setN = ((PR.RAID_SETS or {})[PR.spec] or {}).n
         local f = {}
@@ -1001,7 +1003,8 @@ PR.PMODEL = { baseAgi = 65, baseSta = 100, baseHP = 1381, bossSkill = 315, bossL
 -- per-spec tank data: model, weights, set bonuses (one tracked set), talents (a = Anticipation ranks, d = parry %, s = block %,
 -- t = armor % from items, h = hit %), weapon DPS weight
 -- base stats per class for the generated specs (health, crit from agility / intellect)
-PR.XBASE = { DRUID = { baseStr = 65, baseAgi = 65, baseSta = 70, baseHP = 1483, agiCrit = 20, baseInt = 110, baseCrit = 1.8, intPerCrit = 60 },
+PR.XBASE = { WARRIOR = { baseStr = 120, baseAgi = 80, baseSta = 110, baseHP = 1689, agiCrit = 20, baseInt = 30, baseCrit = 0, intPerCrit = 60 },
+  DRUID = { baseStr = 65, baseAgi = 65, baseSta = 70, baseHP = 1483, agiCrit = 20, baseInt = 110, baseCrit = 1.8, intPerCrit = 60 },
   HUNTER = { baseStr = 60, baseAgi = 130, baseSta = 85, baseHP = 1467, agiCrit = 53, baseInt = 75, baseCrit = 0, intPerCrit = 60 },
   PRIEST = { baseStr = 40, baseAgi = 45, baseSta = 55, baseHP = 1397, agiCrit = 20, baseInt = 130, baseCrit = 0.8, intPerCrit = 59.5 },
   ROGUE = { baseStr = 85, baseAgi = 130, baseSta = 75, baseHP = 1523, agiCrit = 29, baseInt = 35, baseCrit = 0, intPerCrit = 60 },

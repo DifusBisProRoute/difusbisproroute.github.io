@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.35
+- New spec: Arms Warrior (two-hander), in the web guide and the addon (`/difu spec arms`).
+  - Pre-BiS and Raid P1 lists from WoW Forever BiS List (Alliance and Horde), its Arms stat weights (hit 50.3 EP per 1% up to 8%) and the WFB Arms build (Cruelty 5).
+  - BiS uses WoWSims Forever's "BiS - Arms" weights, its simmed BiS set as the "WoWSims · BiS" preset, and Battlegear of Glory bonuses. The BiS preset reaches 8% hit and 5% expertise (9.1% / 5.1%). WoWSims: 1081 DPS.
+  - The WoWSims link opens the Arms sim with WFB's Arms settings (talents, rotation).
+  - WoWSims' BiS main hand is a PvP rank weapon (Premier High Warlord's Greatsword); the preset uses Temerabor, Greatsword of Reckoning instead.
+- Protection Warrior BiS Balanced now uses Amalgamation Splitter as main hand (with Prism of Duality as second trinket to keep the caps): 441 Defense, 8.0% hit, 5.6% expertise. WoWSims: 1825 TPS (was 1785), damage taken 265 per second (was 273). Its Split proc deals 3x damage from the front, where a tank stands; WoWSims doesn't triple it, so the real gain is about +5% threat. Offensive keeps Yjn'raathma.
+
 ## 1.0.34
 - Protection Warrior BiS (Offensive and Balanced) always wear Chillhowl's Dominion (+2% threat) and Battleplate of Glory on head, shoulders, chest and feet (4-piece bonus); the optimizer fills the other slots around them.
   - Balanced: 441 Defense, 8.1% hit, 5.6% expertise. WoWSims: 1785 TPS (+1%), 10239 health (-150), same damage taken.

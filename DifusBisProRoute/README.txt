@@ -1,4 +1,4 @@
-Difu'sBisProRoute 1.0.34 - WoW Forever (all classes: Warrior, Warlock, Mage, Paladin, Druid, Hunter, Priest, Rogue, Shaman)
+Difu'sBisProRoute 1.0.35 - WoW Forever (all classes: Warrior, Warlock, Mage, Paladin, Druid, Hunter, Priest, Rogue, Shaman)
 =========================================================================================
 
 INSTALL
@@ -11,7 +11,7 @@ INSTALL
 
 USAGE
 /difu                 open / close the window
-/difu spec prot|fury  (Warrior)  ·  /difu spec aff|demo|destro  (Warlock)  ·  /difu spec arcane|fire|frost  (Mage)  - any character can plan either class
+/difu spec prot|fury|arms  (Warrior)  ·  /difu spec aff|demo|destro  (Warlock)  ·  /difu spec arcane|fire|frost  (Mage)  - any character can plan either class
 /difu sim             WoWSims link for your set (copy it and paste it in your browser)
 /difu web             web guide: https://difusbisproroute.github.io/
 /difu talents         show which talents the addon reads

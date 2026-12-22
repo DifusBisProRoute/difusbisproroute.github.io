@@ -73,6 +73,7 @@ end
 local SPEC_INFO = {
   prot = { tab = 3, name = "Protection", icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance", bg = "WarriorProtection" },
   fury = { tab = 2, name = "Fury", icon = "Interface\\Icons\\Ability_Warrior_InnerRage", bg = "WarriorFury" },
+  arms = { tab = 1, name = "Arms", icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", bg = "WarriorArms" },
   aff = { tab = 1, name = "Affliction", icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", bg = "WarlockCurses" },
   demo = { tab = 2, name = "Demonology", icon = "Interface\\Icons\\Spell_Shadow_Metamorphosis", bg = "WarlockSummoning" },
   destro = { tab = 3, name = "Destruction", icon = "Interface\\Icons\\Spell_Shadow_RainOfFire", bg = "WarlockDestruction" },

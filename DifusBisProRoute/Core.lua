@@ -32,7 +32,7 @@ end
 -- ---------------------------------------------------------------------------
 PR.L = {
   es = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisBal4 = "BiS Balanceado 400 Def (sin Anticipation)", bisBal4Done = "BiS 400: %.1f%% de hit, %d de Defensa sin talentos (%d con los tuyos).", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
     title = "Difu'sBisProRoute", route = "Ruta", gear = "Equipo", sync = "Sincronizar", sim = "WoWSims", webTitle = "Web y actualizaciones (guía completa, novedades y descargas). Copia el enlace con Ctrl+C:", simTitle = "Copia este enlace (Ctrl+C) y pégalo en tu navegador: abre WoWSims (spec actual) con el set elegido (y los enchants si están activados).",
     next = "Siguiente paso", unlocks = "Desbloquea", complete = "Completar", skip = "Omitir", restore = "Restaurar",
     progress = "%d / %d pasos", auto = "auto", done = "Ruta completa", empty = "No hay pasos pendientes",
@@ -50,7 +50,7 @@ PR.L = {
     defL = "Defensa", hitL = "Hit", expL = "Pericia", crushL = "Anti-crush", critImm = "Inmune a críticos del jefe", critN = "El jefe te crítica %.2f%%",
     sbN = "Con Shield Block: %.2f%%", missL = "Fallo", dodgeL = "Esquiva", parryL = "Parada", blockL = "Bloqueo", avoidL = "Evasión total",
     armorL = "Armadura", hpL = "Vida aprox.", cur = "actual", ifPick = "Si eliges este ítem:",
-    bandSub = "Ruta pre-raid · WoW Forever", balP = "Balanced (sin cap de Defensa)", balDone = "Preset Balanced: %d de Defensa y %.1f%% de hit (no llega al cap de 440).", pgRes = "Resistencias (440 Def + 6-8% hit)", resNR = "Máx. resistencia a Naturaleza", resFR = "Máx. resistencia a Fuego", resDone = "Preset de resistencias: %d de resistencia, %.1f%% de hit y %d de Defensa. Capa: Enchant Cloak - Greater Nature/Fire Resistance (+15).", natL = "Resist. Naturaleza", fireL = "Resist. Fuego", secRes = "Resistencias", bandSubF = "Ruta pre-raid DPS (dual wield) · WoW Forever", specProt = "Protection", specFury = "Fury", capsF = "Caps de Fury", modelF = "Ítems + enchants + Cruelty · Humano, sin buffs · vs jefe 63", secCapsF = "Caps", secOffF = "Daño", secMiscF = "Armas y vida", critTot = "Crítico total", apTot = "Poder de ataque", strT = "Fuerza", agiT = "Agilidad", mhL = "DPS mano derecha", ohL = "DPS mano izquierda", hitNoteF = "8%% = tope de especiales (blancos DW: 27%%) · máx. pre-raid: %.1f%%", expNoteF = "23.5 EP por 1%% hasta 6.5%%", expNoteB = "Cap de BiS: 5%% de pericia = el jefe no esquiva ni para tus golpes", talentsLiveF = "Talentos de tu personaje: Cruelty %d/5", talentsDefF = "No se pudieron leer tus talentos: se asume Cruelty 5/5", maxHitF = "Óptimo: 8% hit + EP", maxHitDoneF = "Preset Óptimo: %.1f%% de hit y máximo EP", nocraftPF = "Sin crafteos ni AH: 8% hit + EP", nocraftDoneF = "Preset Sin crafteos ni AH: %.1f%% de hit y máximo EP", pgOptF = "Optimizados (8% hit + máximo EP)", setOn = "Set activo: %s", secCaps = "Caps", secAvoid = "Evasión", secSurv = "Supervivencia", maxHit = "Óptimo (8% hit + 440 Def)", maxHitDone = "Preset Óptimo: %.1f%% de hit, 440+ Defensa y máximo EP", secOff = "Amenaza (EP)", tankP = "Tanque: 8% hit + 440 Def (aguante)", nocraftP = "Sin crafteos ni AH: 8% hit + 440 Def", nocraftDone = "Preset Sin crafteos ni AH: %.1f%% de hit con 440+ Defensa", presetPick = "Elegir preset...", pgLists = "Listas BiS", pgOpt = "Optimizados (8% hit + 440 Def)", pgMine = "Mis presets", dmgP = "Daño: 8% hit + 440 Def (máx. amenaza)", dmgDone = "Preset Daño: %.1f%% de hit, 440+ Defensa y máxima amenaza (sacrifica algo de aguante)", tankDone = "Preset Tanque: %.1f%% de hit, 440+ Defensa y máximo aguante/armadura", strL = "Fuerza (equipo)", apL = "Poder de ataque (equipo)", critL = "Crítico (equipo)", epL = "EP (pesos WFB)",
+    bandSub = "Ruta pre-raid · WoW Forever", balP = "Balanced (sin cap de Defensa)", balDone = "Preset Balanced: %d de Defensa y %.1f%% de hit (no llega al cap de 440).", pgRes = "Resistencias (440 Def + 6-8% hit)", resNR = "Máx. resistencia a Naturaleza", resFR = "Máx. resistencia a Fuego", resDone = "Preset de resistencias: %d de resistencia, %.1f%% de hit y %d de Defensa. Capa: Enchant Cloak - Greater Nature/Fire Resistance (+15).", natL = "Resist. Naturaleza", fireL = "Resist. Fuego", secRes = "Resistencias", bandSubF = "Ruta pre-raid DPS (dual wield) · WoW Forever", specProt = "Protection", specFury = "Fury", capsF = "Caps de Fury", modelF = "Ítems + enchants + Cruelty · Humano, sin buffs · vs jefe 63", secCapsF = "Caps", secOffF = "Daño", secMiscF = "Armas y vida", critTot = "Crítico total", apTot = "Poder de ataque", strT = "Fuerza", agiT = "Agilidad", mhL = "DPS mano derecha", ohL = "DPS mano izquierda", hitNoteF = "8%% = tope de especiales (blancos DW: 27%%) · máx. pre-raid: %.1f%%", expNoteF = "23.5 EP por 1%% hasta 6.5%%", expNoteB = "Cap de BiS: 5%% de pericia = el jefe no esquiva ni para tus golpes", talentsLiveF = "Talentos de tu personaje: Cruelty %d/5", talentsDefF = "No se pudieron leer tus talentos: se asume Cruelty 5/5", maxHitF = "Óptimo: 8% hit + EP", maxHitDoneF = "Preset Óptimo: %.1f%% de hit y máximo EP", nocraftPF = "Sin crafteos ni AH: 8% hit + EP", nocraftDoneF = "Preset Sin crafteos ni AH: %.1f%% de hit y máximo EP", pgOptF = "Optimizados (8% hit + máximo EP)", setOn = "Set activo: %s", secCaps = "Caps", secAvoid = "Evasión", secSurv = "Supervivencia", maxHit = "Óptimo (8% hit + 440 Def)", maxHitDone = "Preset Óptimo: %.1f%% de hit, 440+ Defensa y máximo EP", secOff = "Amenaza (EP)", tankP = "Tanque: 8% hit + 440 Def (aguante)", nocraftP = "Sin crafteos ni AH: 8% hit + 440 Def", nocraftDone = "Preset Sin crafteos ni AH: %.1f%% de hit con 440+ Defensa", presetPick = "Elegir preset...", pgLists = "Listas BiS", pgOpt = "Optimizados (8% hit + 440 Def)", pgMine = "Mis presets", dmgP = "Daño: 8% hit + 440 Def (máx. amenaza)", dmgDone = "Preset Daño: %.1f%% de hit, 440+ Defensa y máxima amenaza (sacrifica algo de aguante)", tankDone = "Preset Tanque: %.1f%% de hit, 440+ Defensa y máximo aguante/armadura", strL = "Fuerza (equipo)", apL = "Poder de ataque (equipo)", critL = "Crítico total", epL = "EP (pesos WFB)",
     hitNote = "Tope, no mínimo · máx. pre-raid: %.1f%% con 440 Def (preset Óptimo)", maxHp = "Vida máxima", now = "Ahora", plan = "Plan",
     talentsLive = "Talentos de tu personaje: Anticipation %d/5 · Deflection %d/5 · Shield Spec %d/5",
     talentsDef = "No se pudieron leer tus talentos: se asume Anticipation 5/5 · Deflection 5/5 · Shield Spec 5/5", drL = "Reducción de daño", staL = "Aguante", bvL = "Valor de bloqueo", ignore = "Ignorar slot", optTab = "Optimizar", optTitle = "Optimizar equipo actual", rescan = "Escanear", optSub = "El mejor set con lo que tienes equipado, en las bolsas y en el banco: lo más cerca posible de 440 de Defensa y 8% de hit, luego más EP.", optSubF = "El mejor set con lo que tienes equipado, en las bolsas y en el banco: lo más cerca posible de 8% de hit, luego más EP.", optBankOk = "Banco: escaneado.", optBankNo = "Banco: sin escanear (abre tu banco una vez).", optBest = "Mejor set posible", optNow = "Equipado ahora", hitShort = "Hit", optSwap = "CAMBIAR", optNone = "Nada que sirva para este slot", locEq = "Equipado", locBags = "Bolsas", locBank = "Banco", optChanges = "%d cambios respecto a lo que llevas puesto.", optPending = "%d ítems aún cargando: pulsa Escanear en unos segundos.", noEnch = "SIN ENCANTAR", noEnchTip = "Encantamiento de la guía:", optMissEnch = "Alerta: %d ítems sin encantar (%s).", optMissDef = "Con los encantamientos de la guía sumarías +%d de Defensa (%d).", optHow = "Defensa y hit de ítems fuera de la guía se leen del tooltip (cliente en inglés).", offTag = "IGNORADO (no suma stats)", offHint = "Clic derecho para activarlo", slotHint = "Clic: cambiar entre las %d opciones. Clic derecho: ignorar slot.", later = "Después", laterT = "Para después", resume = "Retomar", change = "Cambiar (%d)", hide = "Ocultar",
@@ -58,7 +58,7 @@ PR.L = {
     presetDel = "Preset borrado: %s", presetHint = "Clic: aplicar. Clic derecho: borrar.", blockedLater = "Lo que sigue depende de pasos que dejaste para después.",
   },
   en = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisBal4 = "BiS Balanced 400 Def (no Anticipation)", bisBal4Done = "BiS 400: %.1f%% hit, %d Defense without talents (%d with yours).", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
     title = "Difu'sBisProRoute", route = "Route", gear = "Gear", sync = "Sync", sim = "WoWSims", webTitle = "Website and updates (full guide, news and downloads). Copy the link with Ctrl+C:", simTitle = "Copy this link (Ctrl+C) and paste it in your browser: it opens WoWSims (current spec) with the chosen set (and enchants when enabled).",
     next = "Next step", unlocks = "Unlocks", complete = "Complete", skip = "Skip", restore = "Restore",
     progress = "%d / %d steps", auto = "auto", done = "Route complete", empty = "No pending steps",
@@ -76,7 +76,7 @@ PR.L = {
     defL = "Defense", hitL = "Hit", expL = "Expertise", crushL = "Anti-crush", critImm = "Immune to boss crits", critN = "Boss crits you %.2f%%",
     sbN = "With Shield Block: %.2f%%", missL = "Miss", dodgeL = "Dodge", parryL = "Parry", blockL = "Block", avoidL = "Total avoidance",
     armorL = "Armor", hpL = "Approx. health", cur = "current", ifPick = "If you pick this item:",
-    bandSub = "Pre-raid route · WoW Forever", balP = "Balanced (no Defense cap)", balDone = "Balanced preset: %d Defense and %.1f%% hit (below the 440 cap).", pgRes = "Resistances (440 Def + 6-8% hit)", resNR = "Max Nature resistance", resFR = "Max Fire resistance", resDone = "Resistance preset: %d resistance, %.1f%% hit and %d Defense. Cloak: Enchant Cloak - Greater Nature/Fire Resistance (+15).", natL = "Nature resistance", fireL = "Fire resistance", secRes = "Resistances", bandSubF = "Pre-raid DPS route (dual wield) · WoW Forever", specProt = "Protection", specFury = "Fury", capsF = "Fury caps", modelF = "Items + enchants + Cruelty · Human, unbuffed · vs boss 63", secCapsF = "Caps", secOffF = "Damage", secMiscF = "Weapons & health", critTot = "Total crit", apTot = "Attack power", strT = "Strength", agiT = "Agility", mhL = "Main-hand DPS", ohL = "Off-hand DPS", hitNoteF = "8%% = special attack cap (DW white: 27%%) · pre-raid max: %.1f%%", expNoteF = "23.5 EP per 1%% up to 6.5%%", expNoteB = "BiS cap: 5%% expertise = the boss cannot dodge or parry your hits", talentsLiveF = "Your talents: Cruelty %d/5", talentsDefF = "Could not read your talents: assuming Cruelty 5/5", maxHitF = "Optimal: 8% hit + EP", maxHitDoneF = "Optimal preset: %.1f%% hit and max EP", nocraftPF = "No crafts or AH: 8% hit + EP", nocraftDoneF = "No crafts / AH preset: %.1f%% hit and max EP", pgOptF = "Optimized (8% hit + max EP)", setOn = "Set bonus: %s", secCaps = "Caps", secAvoid = "Avoidance", secSurv = "Survival", maxHit = "Optimal (8% hit + 440 Def)", maxHitDone = "Optimal preset: %.1f%% hit, 440+ Defense and max EP", secOff = "Threat (EP)", tankP = "Tank: 8% hit + 440 Def (stamina)", nocraftP = "No crafts or AH: 8% hit + 440 Def", nocraftDone = "No crafts / AH preset: %.1f%% hit with 440+ Defense", presetPick = "Choose preset...", pgLists = "BiS lists", pgOpt = "Optimized (8% hit + 440 Def)", pgMine = "My presets", dmgP = "Damage: 8% hit + 440 Def (max threat)", dmgDone = "Damage preset: %.1f%% hit, 440+ Defense and max threat (gives up some stamina)", tankDone = "Tank preset: %.1f%% hit, 440+ Defense and max stamina/armor", strL = "Strength (gear)", apL = "Attack power (gear)", critL = "Crit (gear)", epL = "EP (WFB weights)",
+    bandSub = "Pre-raid route · WoW Forever", balP = "Balanced (no Defense cap)", balDone = "Balanced preset: %d Defense and %.1f%% hit (below the 440 cap).", pgRes = "Resistances (440 Def + 6-8% hit)", resNR = "Max Nature resistance", resFR = "Max Fire resistance", resDone = "Resistance preset: %d resistance, %.1f%% hit and %d Defense. Cloak: Enchant Cloak - Greater Nature/Fire Resistance (+15).", natL = "Nature resistance", fireL = "Fire resistance", secRes = "Resistances", bandSubF = "Pre-raid DPS route (dual wield) · WoW Forever", specProt = "Protection", specFury = "Fury", capsF = "Fury caps", modelF = "Items + enchants + Cruelty · Human, unbuffed · vs boss 63", secCapsF = "Caps", secOffF = "Damage", secMiscF = "Weapons & health", critTot = "Total crit", apTot = "Attack power", strT = "Strength", agiT = "Agility", mhL = "Main-hand DPS", ohL = "Off-hand DPS", hitNoteF = "8%% = special attack cap (DW white: 27%%) · pre-raid max: %.1f%%", expNoteF = "23.5 EP per 1%% up to 6.5%%", expNoteB = "BiS cap: 5%% expertise = the boss cannot dodge or parry your hits", talentsLiveF = "Your talents: Cruelty %d/5", talentsDefF = "Could not read your talents: assuming Cruelty 5/5", maxHitF = "Optimal: 8% hit + EP", maxHitDoneF = "Optimal preset: %.1f%% hit and max EP", nocraftPF = "No crafts or AH: 8% hit + EP", nocraftDoneF = "No crafts / AH preset: %.1f%% hit and max EP", pgOptF = "Optimized (8% hit + max EP)", setOn = "Set bonus: %s", secCaps = "Caps", secAvoid = "Avoidance", secSurv = "Survival", maxHit = "Optimal (8% hit + 440 Def)", maxHitDone = "Optimal preset: %.1f%% hit, 440+ Defense and max EP", secOff = "Threat (EP)", tankP = "Tank: 8% hit + 440 Def (stamina)", nocraftP = "No crafts or AH: 8% hit + 440 Def", nocraftDone = "No crafts / AH preset: %.1f%% hit with 440+ Defense", presetPick = "Choose preset...", pgLists = "BiS lists", pgOpt = "Optimized (8% hit + 440 Def)", pgMine = "My presets", dmgP = "Damage: 8% hit + 440 Def (max threat)", dmgDone = "Damage preset: %.1f%% hit, 440+ Defense and max threat (gives up some stamina)", tankDone = "Tank preset: %.1f%% hit, 440+ Defense and max stamina/armor", strL = "Strength (gear)", apL = "Attack power (gear)", critL = "Total crit", epL = "EP (WFB weights)",
     hitNote = "A cap, not a minimum · pre-raid max: %.1f%% at 440 Def (Optimal preset)", maxHp = "Max health", now = "Now", plan = "Plan",
     talentsLive = "Your talents: Anticipation %d/5 · Deflection %d/5 · Shield Spec %d/5",
     talentsDef = "Could not read your talents: assuming Anticipation 5/5 · Deflection 5/5 · Shield Spec 5/5", drL = "Damage reduction", staL = "Stamina", bvL = "Block value", ignore = "Ignore slot", optTab = "Optimize", optTitle = "Optimize current gear", rescan = "Rescan", optSub = "The best set from what you have equipped, in your bags and in the bank: as close as possible to 440 Defense and 8% hit, then the most EP.", optSubF = "The best set from what you have equipped, in your bags and in the bank: as close as possible to 8% hit, then the most EP.", optBankOk = "Bank: scanned.", optBankNo = "Bank: not scanned yet (open your bank once).", optBest = "Best possible set", optNow = "Equipped now", hitShort = "Hit", optSwap = "SWAP", optNone = "Nothing usable for this slot", locEq = "Equipped", locBags = "Bags", locBank = "Bank", optChanges = "%d changes from what you are wearing.", optPending = "%d items still loading: press Rescan in a few seconds.", noEnch = "NO ENCHANT", noEnchTip = "Guide enchant:", optMissEnch = "Alert: %d items without an enchant (%s).", optMissDef = "The guide enchants would add +%d Defense (%d).", optHow = "Defense and hit of items outside the guide are read from the tooltip (English client).", offTag = "IGNORED (stats not counted)", offHint = "Right-click to turn it back on", slotHint = "Click: switch between the %d options. Right-click: ignore slot.", later = "Later", laterT = "Later", resume = "Resume", change = "Change (%d)", hide = "Hide",
@@ -284,7 +284,41 @@ end
 -- and Battleplate of Glory on head / shoulders / chest / feet
 PR.BIS_FORCE = { prot = { hands = 279493, head = "set", shoulder = "set", chest = "set", feet = "set" } }
 -- Balanced only: Amalgamation Splitter (its Split proc deals 3x damage from the front, where a tank stands)
-PR.BIS_FORCE_BAL = { prot = { mainhand = 280207 } }
+PR.BIS_FORCE_BAL = { prot = { mainhand = 280207, hands = 280905 } }
+-- "BiS Balanced 400": 400 Defense from gear alone (no Anticipation); Chillhowl's Dominion fits here
+PR.BIS_FORCE_400 = { prot = { mainhand = 280207, hands = 279493 } }
+PR.D400 = false
+-- Protection Warrior wears plate only: drop leather/mail/cloth armor (WoWSims item database armorType);
+-- their preset tags move to the slot's first plate option
+PR.NON_PLATE = { prot = { 13404, 12927, 13532, 12464, 17750, 13526, 13530, 278935, 278977, 279503, 272395 } }
+do
+  for sp, ids in pairs(PR.NON_PLATE) do
+    local bad = {}
+    for _, id in ipairs(ids) do bad[id] = true end
+    for _, m in ipairs({ PR.SPEC_SLOTS, PR.SPEC_SLOTS_R or {} }) do
+      for _, sl in ipairs(m[sp] or {}) do
+        local keep, gone = {}, {}
+        for _, o in ipairs(sl.opts) do if bad[o.id] then gone[#gone + 1] = o else keep[#keep + 1] = o end end
+        if #gone > 0 then
+          sl.opts = keep
+          local first
+          for _, o in ipairs(keep) do if not o.xo then first = o; break end end
+          first = first or keep[1]
+          if first then
+            first.bis = first.bis or {}
+            for _, g in ipairs(gone) do
+              for _, t in ipairs(g.bis or {}) do
+                local has = false
+                for _, x in ipairs(first.bis) do if x == t then has = true end end
+                if not has then first.bis[#first.bis + 1] = t end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end
 PR.KIT_ENCH = { n = "Wild Leather Armor Kit", ws = 8719, st = { def = 4, sta = 10 } }
 PR.KIT_SLOTS = { chest = true, legs = true, hands = true, feet = true }
 PR.KIT_SPECS = { prot = true, pprot = true, bear = true }
@@ -632,7 +666,7 @@ PR.optCache = {}
 function PR.InvalidateOpt() PR.optCache = {} end
 local function optKey(u, mode, noCraft)
   local R = PR.Ranks()
-  local t = { PR.spec, PR.BIS() and "R" or "P", PR.faction or "?", u and 1 or 0, mode or "ep", noCraft and "nc" or "all", R.anticip, PR.useEnchants and 1 or 0, (PR.WLRanks()) }
+  local t = { PR.spec, PR.BIS() and "R" or "P", PR.faction or "?", u and 1 or 0, mode or "ep", noCraft and "nc" or "all", R.anticip, PR.useEnchants and 1 or 0, (PR.WLRanks()), PR.D400 and "d400" or "" }
   for _, sl in ipairs(PR.SLOTS) do if PR.char.off[sl.k] then t[#t + 1] = sl.k end end
   return table.concat(t, "|")
 end
@@ -716,6 +750,13 @@ function PR.ExpOn() return PR.BIS() and PR.InList(PR.EXP_BIS, PR.spec) end
 function PR.ExpCap() return PR.BIS() and 5 or 6.5 end
 function PR.ApplyBis(kind)
   if kind == "bis" and not PR.InList(PR.BIS_OPT, PR.spec) and not PR.InList(PR.EXP_BIS, PR.spec) then PR.ApplyTag("wfbR" .. PR.faction); return end
+  if kind == "bisbal4" then
+    PR.D400 = true
+    local ok, h = pcall(PR.ApplyMaxHit, nil)
+    PR.D400 = false
+    if not ok then error(h) end
+    return h
+  end
   return PR.ApplyMaxHit(kind == "bisoff" and "off" or nil)
 end
 function PR.InList(t, v) for _, x in ipairs(t or {}) do if x == v then return true end end return false end
@@ -807,7 +848,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
       if not PR.char.off[sl.k] and sl.ench and sl.ench.st and sl.ench.st.def then enchDef = enchDef + sl.ench.st.def end
     end
   end
-  local need = (fury or wl or mode == "off") and 0 or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
+  local need = (fury or wl or mode == "off") and 0 or (PR.D400 and math.max(0, 100 - enchDef)) or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
   -- hit cap for gear = cap - hit from talents (Precision)
   local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and (ML.M.hitCap - ML.hitTal(R)) or (TK.M.hitCap - tal.h)) * 10 + 0.5)
   -- state key: defense (capped at need) * 1000 + hit tenths (capped). Nodes keep a parent pointer
@@ -841,7 +882,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
         opts = nc
       end
       if variant and variant.forced[sl.k] then opts = { variant.forced[sl.k] } end
-      local fr = PR.BIS() and not variant and not cands and (((mode == nil or mode == "ep") and (PR.BIS_FORCE_BAL[PR.spec] or {})[sl.k]) or ((mode == "off" or mode == nil or mode == "ep") and (PR.BIS_FORCE[PR.spec] or {})[sl.k]))
+      local fr = PR.BIS() and not variant and not cands and (((mode == nil or mode == "ep") and ((PR.D400 and PR.BIS_FORCE_400 or PR.BIS_FORCE_BAL)[PR.spec] or {})[sl.k]) or ((mode == "off" or mode == nil or mode == "ep") and (PR.BIS_FORCE[PR.spec] or {})[sl.k]))
       if fr then
         local setN = ((PR.RAID_SETS or {})[PR.spec] or {}).n
         local f = {}
@@ -1814,7 +1855,7 @@ function PR.Calc(overSlot, overOpt)
   r.dr = math.min(75, r.armor / (r.armor + 400 + 85 * M.bossLvl) * 100)
   r.hp = M.baseHP + 20 + (sta - 20) * 10
   local str = g.str * TK.strMult
-  r.str, r.ap, r.critP, r.ep = str, g.ap + str * 2, g.crit, ep
+  r.str, r.ap, r.critP, r.ep = str, g.ap + str * 2, (M.baseCrit or 0) + agi / (M.agiCrit or 20) + g.crit, ep
   r.nr, r.fr = g.nr, g.fr
   return r
 end

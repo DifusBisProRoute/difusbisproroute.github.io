@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.37
+- Tank sheets (Protection Warrior, Protection Paladin, Feral Tank): the crit line now shows the character's total crit (agility + gear + set bonuses), not only the crit printed on the gear. Protection Warrior BiS Balanced: 6.7% total crit. The optimizers already valued agility's crit; only the sheet changed.
+
+## 1.0.36
+- Protection Warrior wears plate only: leather, mail and cloth armor is gone from its item lists (checked against the WoWSims item database). Removed: Mask of the Unforgiven, Truestrike Shoulders, Scarletfang Vest, Nightwarden Bindings, Talons of the Iron Raven, Assassin's Waistguard and the leather/cloth resistance pieces.
+  - Pre-BiS Budget now reaches 6.4% hit at 440 Defense (it needed the leather Mask of the Unforgiven for 8%).
+- Protection Warrior BiS Balanced (440 Def) now uses Handguards of Glory (5 Glory pieces) instead of Chillhowl's Dominion: with plate only it is the one that keeps every cap. 440 Defense, 8.1% hit, 6.1% expertise. WoWSims: 1788 TPS and 260 damage taken per second (Chillhowl: 1771 TPS, 269, and only 4.5% expertise).
+- Protection Warrior BiS Offensive keeps Chillhowl's Dominion: 1980 TPS against 1930 with Handguards of Glory. 395 Defense, 8.1% hit, 6.9% expertise.
+- New preset for Protection Warrior: BiS Balanced 400 Def (no Anticipation). At least 400 Defense from gear and enchants alone, without Protection Defense talents, plus 8% hit and 5% expertise. Result: 401 Defense without talents, 8.1% hit, 5.6% expertise, with Chillhowl's Dominion and Amalgamation Splitter. WoWSims: 1836 TPS (1773 with Handguards of Glory), 284 damage taken per second.
+
 ## 1.0.35
 - New spec: Arms Warrior (two-hander), in the web guide and the addon (`/difu spec arms`).
   - Pre-BiS and Raid P1 lists from WoW Forever BiS List (Alliance and Horde), its Arms stat weights (hit 50.3 EP per 1% up to 8%) and the WFB Arms build (Cruelty 5).

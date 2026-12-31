@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.41
+- Protection Warrior: new presets from WoWSims Forever's gear sets (Dec 30, 2026): "WoWSims · Pre-BiS Offensive / Balanced" (pre-raid) and "WoWSims · BiS Offensive / Balanced" (BiS phase), in the web guide and the addon. The Balanced BiS set brings its Wild Leather Armor Kits (chest, legs, feet).
+  - Left out, because Protection Warrior wears plate only or because it is PvP rank gear: Spaulders of Containment (mail), Thaloruun, Crown of the Wild King and Destructive Bindings (leather), Premier High Warlord's Shield Wall (PvP rank). Those slots keep the WoW Forever BiS List pick.
+  - Added items: Breastplate of Glory (Valdrus Blackthorne, Hyjal Summit) and Girdle of Extracted Answers (The Questioner, Alcaz Prison). Items these sets add to a slot only show when a WoWSims preset puts them on; the optimizer presets don't change.
+
 ## 1.0.40
 - Fix: the optimizers could put the same weapon in both hands (for example Deathbringer twice in the addon's "Optimize current" tab, where each item you own counts once). A weapon now goes in one hand only, like rings and trinkets.
 - Protection Warrior: Prism of Duality is out (a caster trinket). Without it, gear alone can't reach both 8% hit and 5% expertise at 440 Defense, so BiS Balanced now uses the Natural Accuracy flask: 440 Defense, 8.4% hit with the flask, 5.6% expertise. WoWSims: 1759 TPS, 263 damage taken per second, 11184 HP, TMI 0.86%.

@@ -530,7 +530,7 @@ const UI={
   cls_mage:'Mage',spec_arcane:'Arcano',spec_fire:'Fuego',spec_frost:'Escarcha',arcaneL:'Daño Arcano',frostL:'Daño de Escarcha',
   mageCritNote:(n,v)=>`Crítico de talentos asumido: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% de Intelecto (asumido).',
   srcMG:`<h3>Fuentes (Mage)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/mage/fire/" target="_blank" rel="noopener">WoW Forever BiS List · Mage</a>: listas por EP de Arcano, Fuego y Escarcha (Alianza y Horda), pesos de stats y valor del hit.</li><li>Tope de hit 17%: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a>. Precision 3/3 da 6%.</li></ul>`,
-  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protección',spec_fury:'Furia',flaskL:'Flask de raid',fst_acc:'hit',fst_aggr:'crítico',fst_prec:'pericia',fst_swift:'celeridad',staShort:'aguante',spec_arms:'Armas',spec_aff:'Aflicción',spec_demo:'Demonología',spec_destro:'Destrucción',
+  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protección',spec_fury:'Furia',tPresetWS2:'Preset de WoWSims aplicado',wsOff:'Ofensivo',wsBal:'Balanceado',flaskL:'Flask de raid',fst_acc:'hit',fst_aggr:'crítico',fst_prec:'pericia',fst_swift:'celeridad',staShort:'aguante',spec_arms:'Armas',spec_aff:'Aflicción',spec_demo:'Demonología',spec_destro:'Destrucción',
   subWL:(n,c)=>`${c} ${n} pre-raid · WoW Forever · nivel 60`,capsWL:'Caps de hechizos',modelWL:'Nivel 60 vs jefe 63 · ítems + enchants + talentos de abajo · sin buffs',
   hitWL:'Hit de hechizos',hitNoteWL:(tn,r,mx,sup,g,b,src)=>`Tope: 17% contra jefes. ${tn} ${r}/${mx} (${src}) da ${sup}%, así que el equipo debe aportar ${g}%. Hit por encima no sirve. ${+b>=17?'Pre-raid se puede llegar al 17% con estas opciones.':`Pre-raid, lo máximo con estas opciones es ${b}%.`}`,talAddon:'leído del addon',talManual:'elegido a mano',talAssumed:'supuesto: importa desde /difu para usar tus talentos',talRead:'Leído del addon',talSet:'A mano',talDef:'Supuesto',
   spL:'Poder de hechizos',shadowL:'Daño de Sombra',fireSpL:'Daño de Fuego',critWL:'Crítico de hechizos',intT:'Intelecto',staT:'Aguante',spiT:'Espíritu',penL:'Penetración',
@@ -591,7 +591,7 @@ const UI={
   cls_mage:'Mage',spec_arcane:'Arcane',spec_fire:'Fire',spec_frost:'Frost',arcaneL:'Arcane damage',frostL:'Frost damage',
   mageCritNote:(n,v)=>`Assumed crit from talents: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% Intellect (assumed).',
   srcMG:`<h3>Sources (Mage)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/mage/fire/" target="_blank" rel="noopener">WoW Forever BiS List · Mage</a>: EP-based Arcane, Fire and Frost lists (Alliance and Horde), stat weights and hit value.</li><li>17% hit cap: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a>. Precision 3/3 gives 6%.</li></ul>`,
-  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protection',spec_fury:'Fury',flaskL:'Raid flask',fst_acc:'hit',fst_aggr:'crit',fst_prec:'expertise',fst_swift:'haste',staShort:'Stamina',spec_arms:'Arms',spec_aff:'Affliction',spec_demo:'Demonology',spec_destro:'Destruction',
+  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protection',spec_fury:'Fury',tPresetWS2:'WoWSims preset applied',wsOff:'Offensive',wsBal:'Balanced',flaskL:'Raid flask',fst_acc:'hit',fst_aggr:'crit',fst_prec:'expertise',fst_swift:'haste',staShort:'Stamina',spec_arms:'Arms',spec_aff:'Affliction',spec_demo:'Demonology',spec_destro:'Destruction',
   subWL:(n,c)=>`${n} ${c} pre-raid · WoW Forever · level 60`,capsWL:'Spell caps',modelWL:'Level 60 vs level 63 boss · items + enchants + the talents below · unbuffed',
   hitWL:'Spell hit',hitNoteWL:(tn,r,mx,sup,g,b,src)=>`Cap: 17% against bosses. ${tn} ${r}/${mx} (${src}) gives ${sup}%, so gear must bring ${g}%. Hit above that is wasted. ${+b>=17?'Pre-raid you can reach 17% with these options.':`Pre-raid, the most you can get with these options is ${b}%.`}`,talAddon:'read from the addon',talManual:'set by hand',talAssumed:'assumed: import from /difu to use your talents',talRead:'Read from the addon',talSet:'Set by hand',talDef:'Assumed',
   spL:'Spell power',shadowL:'Shadow damage',fireSpL:'Fire damage',critWL:'Spell crit',intT:'Intellect',staT:'Stamina',spiT:'Spirit',penL:'Penetration',
@@ -6054,7 +6054,9 @@ function selected(sl){
   return os.find(o=>o.id===id) || os.find(o=>(o.bis||[]).includes('wfb'+S.faction)) || os[0];
 }
 function preset(tag){ SLOTS.forEach(sl=>{ const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':sl.k==='offhand'?'mainhand':null; // one copy of each item: no ring, trinket or weapon twice
-  const o=optsFor(sl).find(o=>(o.bis||[]).includes(tag)&&!(pair&&tag==='wsb'&&SEL()[pair]===o.id)); if(o) SEL()[sl.k]=o.id; }); }
+  // WoWSims sets may use an item past the slot's first 6 options: look through all of them
+  const pool=tag.startsWith('ws')?sl.opts.filter(o=>!o.fac||o.fac===S.faction):optsFor(sl);
+  const o=pool.find(o=>(o.bis||[]).includes(tag)&&!(pair&&tag==='wsb'&&SEL()[pair]===o.id)); if(o) SEL()[sl.k]=o.id; }); }
 
 // ---------- ROUTE ----------
 function computeRoute(){
@@ -6372,6 +6374,22 @@ for(const sp in NON_PLATE) for(const m of [SPEC_SLOTS,SPEC_SLOTS_R]) (m[sp]||[])
   sl.opts=sl.opts.filter(o=>!NON_PLATE[sp].includes(o.id));
   const keep=sl.opts.find(o=>!o.xo)||sl.opts[0]; if(!keep) return;
   gone.forEach(g=>(g.bis||[]).forEach(t=>{ keep.bis=keep.bis||[]; if(!keep.bis.includes(t)) keep.bis.push(t); })); });
+// WoWSims Forever Protection Warrior gear sets (Dec 30, 2026): Offensive / Balanced, Pre-BiS and BiS. Left out: Spaulders of Containment
+// (mail), Thaloruun and Destructive Bindings (leather) and Premier High Warlord's Shield Wall (PvP rank); those slots keep the WoW Forever BiS List pick.
+const WS_PROT={pre:{wsO:[12640,15411,287022,272414,226862,12936,226861,276742,13498,287033,272408,19325,272437,22321,11684,19321,18323],
+  wsB:[12640,275736,226867,272415,226862,226865,226870,272403,13498,287033,272408,19325,272437,18466,11684,19321,18323]},
+ raid:{wsbO:[278488,278475,278297,278412,280902,278948,280899,278303,278486,278961,278311,280212,18466,272437,280207,272591,278666],
+  wsbB:[280904,278475,278297,278550,280902,278549,280899,278303,278486,280906,275981,278311,18466,272437,280207,272591,278666]}};
+const WS_PROT_KIT={wsbB:{chest:1,legs:1,feet:1}}; // the Balanced BiS set uses Wild Leather Armor Kits there
+const WS_SKIP=[287022,272591,278488,278948]; // + Thaloruun and Destructive Bindings: leather
+const WS_NEW={280902:{id:280902,n:'Breastplate of Glory',q:4,il:72,rl:60,ty:'armor',bind:'bop',set:'Battlegear of Glory',st:{armor:814,exp:1.7,hit:1.9,sta:23,str:22},src:S_('Valdrus Blackthorne · Hyjal Summit','Valdrus Blackthorne · Hyjal Summit'),req:['raid_hyjal'],bis:[]},
+ 276742:{id:276742,n:'Girdle of Extracted Answers',q:3,il:53,rl:48,ty:'armor',bind:'bop',st:{armor:313,sta:15,str:12},src:S_('The Questioner · Alcaz Prison','The Questioner · Alcaz Prison'),req:['dun_new'],bis:[]}};
+(function(){ const ORD=['head','neck','shoulder','back','chest','wrist','hands','waist','legs','feet','finger1','finger2','trinket1','trinket2','mainhand','offhand','ranged'];
+  const find=id=>{ if(WS_NEW[id]) return WS_NEW[id]; for(const m of [SPEC_SLOTS_R,SPEC_SLOTS]) for(const sp in m) for(const sl of (m[sp]||[])) for(const o of sl.opts) if(o.id===id) return o; return null; };
+  for(const [ph,sets] of Object.entries(WS_PROT)){ const L=ph==='pre'?SPEC_SLOTS.prot:SPEC_SLOTS_R.prot;
+    for(const [tag,ids] of Object.entries(sets)) ids.forEach((id,i)=>{ if(WS_SKIP.includes(id)) return; const sl=L.find(s=>s.k===ORD[i]); if(!sl) return;
+      let o=sl.opts.find(x=>x.id===id); if(!o){ const src=find(id); if(!src) return; o=JSON.parse(JSON.stringify(src)); o.bis=[]; delete o.pe; delete o.fac; o.xo=1; sl.opts.push(o); } // extra (xo): only these presets use it, not the optimizer
+      o.bis=o.bis||[]; if(!o.bis.includes(tag)) o.bis.push(tag); }); } })();
 const BIS_FORCE={prot:{hands:279493,head:'set',shoulder:'set',chest:'set',feet:'set'}};
 // Balanced only: Amalgamation Splitter (its Split proc deals 3x damage from the front, where a tank always stands)
 const BIS_FORCE_BAL={prot:{mainhand:280207,hands:280905}};
@@ -6763,14 +6781,14 @@ function renderPhase(){ const el=$('phaseSeg'); if(!el) return; el.setAttribute(
 function renderPresets(){ renderPhase();
   const mine=S.presets.map((p,i)=>({p,i})).filter(x=>x.p.faction===S.faction&&(x.p.spec||'prot')===S.spec&&(x.p.phase||'pre')===(S.phase||'pre'));
   const mineOk=p=>p&&p.faction===S.faction&&(p.spec||'prot')===S.spec&&(p.phase||'pre')===(S.phase||'pre');
-  let cur=S.lastPre||''; if(cur&&!['wfb','wtbc','su','hit','nocraft','bal','opt','wfbR','wsb','bis','bisoff','bisbal','bisbal4'].includes(cur)&&!mineOk(S.presets[+cur])) cur='';
+  let cur=S.lastPre||''; if(cur&&!['wfb','wtbc','su','hit','nocraft','bal','opt','wfbR','wsb','wsO','wsB','wsbO','wsbB','bis','bisoff','bisbal','bisbal4'].includes(cur)&&!mineOk(S.presets[+cur])) cur='';
   const o=(v,l,t)=>`<option value="${v}" ${cur===v?'selected':''} ${t?`title="${esc(t)}"`:''}>${esc(l)}</option>`;
   const curMine=/^\d+$/.test(cur)&&mineOk(S.presets[+cur]);
   $('presetBar').innerHTML=`<select id="preSel" class="presel" aria-label="${U('presetL')}">
       <option value="" ${cur?'':'selected'} disabled>${U('presetPick')}</option>
-      ${BIS()?`<optgroup label="${U('pgLists')}">${o('wfbR','WoW Forever BiS List · Raid P1')}${WS_BIS[S.spec]?o('wsb','WoWSims · BiS'):''}</optgroup>
+      ${BIS()?`<optgroup label="${U('pgLists')}">${o('wfbR','WoW Forever BiS List · Raid P1')}${WS_BIS[S.spec]?o('wsb','WoWSims · BiS'):''}${S.spec==='prot'?o('wsbO','WoWSims · BiS '+U('wsOff'))+o('wsbB','WoWSims · BiS '+U('wsBal')):''}</optgroup>
       <optgroup label="${U('pgBis')}">${IS_TANK()?o('bisoff',U('bisOff'),U('bisOffTip'))+o('bisbal',U('bisBal'),U('bisBalTip'))+(S.spec==='prot'?o('bisbal4',U('bisBal4'),U('bisBal4Tip')):''):o('bis',U('bisP'),U('bisTip'))}</optgroup>`
-      :`<optgroup label="${U('pgLists')}">${o('wfb','WoW Forever BiS List')}${['warrior','warlock'].includes(CLS())?o('wtbc','wowtbc.gg'):''}${S.spec==='fury'?o('su','sixtyupgrades'):S.spec==='prot'?o('bal',U('balP'),U('balTip')):''}</optgroup>
+      :`<optgroup label="${U('pgLists')}">${o('wfb','WoW Forever BiS List')}${['warrior','warlock'].includes(CLS())?o('wtbc','wowtbc.gg'):''}${S.spec==='prot'?o('wsO','WoWSims · Pre-BiS '+U('wsOff'))+o('wsB','WoWSims · Pre-BiS '+U('wsBal')):''}${S.spec==='fury'?o('su','sixtyupgrades'):S.spec==='prot'?o('bal',U('balP'),U('balTip')):''}</optgroup>
       <optgroup label="${U('pgPre')}">${o(IS_WL()?'opt':'hit',U('preOpt'),U(IS_WL()?'optTipWL':IS_FURY()?'maxHitTipF':'maxHitTip'))+o('nocraft',U('preBud'),U('nocraftTip'))}</optgroup>`}
       ${mine.length?`<optgroup label="${U('pgMine')}">${mine.map(({p,i})=>o(String(i),p.name)).join('')}</optgroup>`:''}
     </select>`+
@@ -6783,6 +6801,7 @@ function applyPreset(k){
   if(S.kit&&S.kit[S.spec]&&BIS()) S.kit[S.spec]={}; // presets bring their own enchants; the tank BiS presets pick the kits again
   if(k==='wfbR'){preset('wfbR'+S.faction);toast(U('tPresetW'))}
   else if(k==='wsb'){ preset('wsb'); toast(U('tPresetWS')); }
+  else if(['wsO','wsB','wsbO','wsbB'].includes(k)){ preset((BIS()?'wfbR':'wfb')+S.faction); preset(k); if(BIS()&&KIT_ON()){ S.kit=S.kit||{}; S.kit[S.spec]=Object.assign({},WS_PROT_KIT[k]||{}); } toast(U('tPresetWS2')); }
   else if(k==='bis'&&!BIS_OPT.includes(S.spec)&&!EXP_BIS.includes(S.spec)){ preset('wfbR'+S.faction); const c=calc(); toast(U('tBisSim')(Math.round(c.ep))); }
   else if(k==='bisbal4'){ D400=true; let b; try{ b=optimizeHit(false,'ep',false); } finally{ D400=false; } Object.assign(SEL(),b.pick); if(KIT_ON()){ S.kit=S.kit||{}; S.kit[S.spec]=b.kit||{}; }
     const c=calc(), ta=TK().tal.a*4; toast(U('tBisBal4')(c.hit.toFixed(1),Math.round(c.D-ta),Math.round(c.D))); }

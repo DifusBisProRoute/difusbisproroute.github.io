@@ -764,10 +764,21 @@ local function presetItems()
     -- BiS (Raid P1): WoW Forever BiS List's list + BiS (DPS / healers) or BiS Offensive / Balanced (tanks)
     L[#L + 1] = { key = "wfbR", label = "WoW Forever BiS List · Raid P1", run = function() PR.ApplyTag("wfbR" .. PR.faction) end }
     if PR.WS_BIS and PR.WS_BIS[PR.spec] then L[#L + 1] = { key = "wsb", label = "WoWSims · BiS", run = function() PR.ApplyTag("wsb") end } end
+    if PR.spec == "prot" then
+      L[#L + 1] = { key = "wsbO", label = "WoWSims · BiS " .. PR.T("wsOff"), run = function() PR.ApplyWSProt("wsbO") end }
+      L[#L + 1] = { key = "wsbB", label = "WoWSims · BiS " .. PR.T("wsBal"), run = function() PR.ApplyWSProt("wsbB") end }
+    end
     L[#L + 1] = { header = PR.T("pgBis") }
     if tank then
       L[#L + 1] = { key = "bisoff", label = PR.T("bisOff"), run = function() say("bisOffDone", PR.ApplyBis("bisoff")) end }
       L[#L + 1] = { key = "bisbal", label = PR.T("bisBal"), run = function() say("bisBalDone", PR.ApplyBis("bisbal")) end }
+      if PR.spec == "prot" then
+        L[#L + 1] = { key = "bisbal4", label = PR.T("bisBal4"), run = function()
+          local h = PR.ApplyBis("bisbal4")
+          local c, R = PR.Calc(), PR.Ranks()
+          print(GOLD .. "Difu'sBisProRoute|r: " .. string.format(PR.T("bisBal4Done"), h, math.floor(c.D - (R.anticip or 0) * 4 + 0.5), math.floor(c.D + 0.5)))
+        end }
+      end
     else
       L[#L + 1] = { key = "bis", label = PR.T("bisP"), run = function() PR.ApplyBis("bis"); print(GOLD .. "Difu'sBisProRoute|r: " .. PR.T("bisDone")) end }
     end
@@ -776,6 +787,10 @@ local function presetItems()
     L[#L + 1] = { key = "wfb", label = "WoW Forever BiS List", run = function() PR.ApplyTag("wfb" .. PR.faction) end }
     if not PR.IsMage() and not PR.IsPal() and not PR.XS() then -- wowtbc.gg lists: Warrior / Warlock only
       L[#L + 1] = { key = "wtbc", label = "wowtbc.gg", run = function() PR.ApplyTag("wtbc") end }
+      if PR.spec == "prot" then
+        L[#L + 1] = { key = "wsO", label = "WoWSims · Pre-BiS " .. PR.T("wsOff"), run = function() PR.ApplyWSProt("wsO") end }
+        L[#L + 1] = { key = "wsB", label = "WoWSims · Pre-BiS " .. PR.T("wsBal"), run = function() PR.ApplyWSProt("wsB") end }
+      end
     end
     if PR.spec == "fury" then L[#L + 1] = { key = "su", label = "sixtyupgrades", run = function() PR.ApplyTag("su") end } end
     if PR.spec == "prot" then

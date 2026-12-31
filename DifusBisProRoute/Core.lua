@@ -32,7 +32,7 @@ end
 -- ---------------------------------------------------------------------------
 PR.L = {
   es = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisBal4 = "BiS Balanceado 400 Def (sin Anticipation)", flaskL = "Flask", bisBal4Done = "BiS 400: %.1f%% de hit, %d de Defensa sin talentos (%d con los tuyos).", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisBal4 = "BiS Balanceado 400 Def (sin Anticipation)", flaskL = "Flask", wsOff = "Ofensivo", wsBal = "Balanceado", bisBal4Done = "BiS 400: %.1f%% de hit, %d de Defensa sin talentos (%d con los tuyos).", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
     title = "Difu'sBisProRoute", route = "Ruta", gear = "Equipo", sync = "Sincronizar", sim = "WoWSims", webTitle = "Web y actualizaciones (guía completa, novedades y descargas). Copia el enlace con Ctrl+C:", simTitle = "Copia este enlace (Ctrl+C) y pégalo en tu navegador: abre WoWSims (spec actual) con el set elegido (y los enchants si están activados).",
     next = "Siguiente paso", unlocks = "Desbloquea", complete = "Completar", skip = "Omitir", restore = "Restaurar",
     progress = "%d / %d pasos", auto = "auto", done = "Ruta completa", empty = "No hay pasos pendientes",
@@ -58,7 +58,7 @@ PR.L = {
     presetDel = "Preset borrado: %s", presetHint = "Clic: aplicar. Clic derecho: borrar.", blockedLater = "Lo que sigue depende de pasos que dejaste para después.",
   },
   en = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisBal4 = "BiS Balanced 400 Def (no Anticipation)", flaskL = "Flask", bisBal4Done = "BiS 400: %.1f%% hit, %d Defense without talents (%d with yours).", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisBal4 = "BiS Balanced 400 Def (no Anticipation)", flaskL = "Flask", wsOff = "Offensive", wsBal = "Balanced", bisBal4Done = "BiS 400: %.1f%% hit, %d Defense without talents (%d with yours).", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
     title = "Difu'sBisProRoute", route = "Route", gear = "Gear", sync = "Sync", sim = "WoWSims", webTitle = "Website and updates (full guide, news and downloads). Copy the link with Ctrl+C:", simTitle = "Copy this link (Ctrl+C) and paste it in your browser: it opens WoWSims (current spec) with the chosen set (and enchants when enabled).",
     next = "Next step", unlocks = "Unlocks", complete = "Complete", skip = "Skip", restore = "Restore",
     progress = "%d / %d steps", auto = "auto", done = "Route complete", empty = "No pending steps",
@@ -318,6 +318,58 @@ do
         end
       end
     end
+  end
+end
+-- WoWSims Forever Protection Warrior gear sets (Dec 30, 2026): Offensive / Balanced, Pre-BiS and BiS. Left out: Spaulders of Containment
+-- (mail) and Premier High Warlord's Shield Wall (PvP rank); those slots keep the WoW Forever BiS List pick.
+PR.WS_PROT = { pre = { wsO = { 12640, 15411, 287022, 272414, 226862, 12936, 226861, 276742, 13498, 287033, 272408, 19325, 272437, 22321, 11684, 19321, 18323 },
+    wsB = { 12640, 275736, 226867, 272415, 226862, 226865, 226870, 272403, 13498, 287033, 272408, 19325, 272437, 18466, 11684, 19321, 18323 } },
+  raid = { wsbO = { 278488, 278475, 278297, 278412, 280902, 278948, 280899, 278303, 278486, 278961, 278311, 280212, 18466, 272437, 280207, 272591, 278666 },
+    wsbB = { 280904, 278475, 278297, 278550, 280902, 278549, 280899, 278303, 278486, 280906, 275981, 278311, 18466, 272437, 280207, 272591, 278666 } } }
+PR.WS_PROT_KIT = { wsbB = { chest = true, legs = true, feet = true } } -- the Balanced BiS set uses Wild Leather Armor Kits there
+do
+  local SKIP = { [287022] = true, [272591] = true, [278488] = true, [278948] = true } -- mail, PvP rank, leather, leather
+  local NEW = {
+    [280902] = { id = 280902, n = "Breastplate of Glory", q = 4, req = { "raid_hyjal" }, bis = {}, src = { es = "Valdrus Blackthorne · Hyjal Summit", en = "Valdrus Blackthorne · Hyjal Summit" }, set = "Battlegear of Glory", st = { armor = 814, exp = 1.7, hit = 1.9, sta = 23, str = 22 } },
+    [276742] = { id = 276742, n = "Girdle of Extracted Answers", q = 3, req = { "dun_new" }, bis = {}, src = { es = "The Questioner · Alcaz Prison", en = "The Questioner · Alcaz Prison" }, st = { armor = 313, sta = 15, str = 12 } } }
+  local ORD = { "head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2", "mainhand", "offhand", "ranged" }
+  local function copy(t) if type(t) ~= "table" then return t end local r = {}; for k, v in pairs(t) do r[k] = copy(v) end; return r end
+  local function find(id)
+    if NEW[id] then return NEW[id] end
+    for _, m in ipairs({ PR.SPEC_SLOTS_R or {}, PR.SPEC_SLOTS }) do
+      for _, list in pairs(m) do for _, sl in ipairs(list) do for _, o in ipairs(sl.opts) do if o.id == id then return o end end end end
+    end
+  end
+  for _, pt in ipairs({ { "pre", "wsO" }, { "pre", "wsB" }, { "raid", "wsbO" }, { "raid", "wsbB" } }) do -- fixed order (same as the web)
+    local ph, tag = pt[1], pt[2]
+    local ids = PR.WS_PROT[ph][tag]
+    local L = (ph == "pre" and PR.SPEC_SLOTS or PR.SPEC_SLOTS_R or {}).prot or {}
+    do
+      for i, id in ipairs(ids) do
+        local sl
+        for _, s in ipairs(L) do if s.k == ORD[i] then sl = s end end
+        if sl and not SKIP[id] then
+          local o
+          for _, x in ipairs(sl.opts) do if x.id == id then o = x end end
+          if not o then local src = find(id); if src then o = copy(src); o.bis = {}; o.pe = nil; o.fac = nil; o.xo = 1; sl.opts[#sl.opts + 1] = o end end -- extra (xo): only these presets use it, not the optimizer
+          if o then
+            o.bis = o.bis or {}
+            local has = false
+            for _, b in ipairs(o.bis) do if b == tag then has = true end end
+            if not has then o.bis[#o.bis + 1] = tag end
+          end
+        end
+      end
+    end
+  end
+end
+function PR.ApplyWSProt(tag)
+  PR.ApplyTag((PR.BIS() and "wfbR" or "wfb") .. PR.faction)
+  PR.ApplyTag(tag)
+  if PR.BIS() and PR.KitOn() then
+    PR.char.kit = PR.char.kit or {}
+    local t = {}; for k, v in pairs(PR.WS_PROT_KIT[tag] or {}) do t[k] = v end
+    PR.char.kit[PR.spec] = t
   end
 end
 PR.KIT_ENCH = { n = "Wild Leather Armor Kit", ws = 8719, st = { def = 4, sta = 10 } }
@@ -656,7 +708,10 @@ function PR.ApplyTag(tag)
   if PR.BIS() and PR.char.kit then PR.char.kit[PR.spec] = nil end -- reference lists use their own enchants
   for _, sl in ipairs(PR.SLOTS) do
     local pair = (sl.k == "finger2" and "finger1") or (sl.k == "trinket2" and "trinket1") or nil
-    for _, o in ipairs(PR.OptsFor(sl)) do
+    -- WoWSims sets may use an item past the slot's first 6 options: look through all of them
+    local pool = PR.OptsFor(sl)
+    if tag:sub(1, 2) == "ws" then pool = {}; for _, o in ipairs(sl.opts) do if not o.fac or o.fac == PR.faction then pool[#pool + 1] = o end end end
+    for _, o in ipairs(pool) do
       if hasTag(o, tag) and not (pair and tag == "wsb" and PR.char.sel[pair] == o.id) then PR.char.sel[sl.k] = o.id; break end
     end
   end

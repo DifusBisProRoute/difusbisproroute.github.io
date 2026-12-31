@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.40
+- Fix: the optimizers could put the same weapon in both hands (for example Deathbringer twice in the addon's "Optimize current" tab, where each item you own counts once). A weapon now goes in one hand only, like rings and trinkets.
+- Protection Warrior: Prism of Duality is out (a caster trinket). Without it, gear alone can't reach both 8% hit and 5% expertise at 440 Defense, so BiS Balanced now uses the Natural Accuracy flask: 440 Defense, 8.4% hit with the flask, 5.6% expertise. WoWSims: 1759 TPS, 263 damage taken per second, 11184 HP, TMI 0.86%.
+  - Tanks use a hit or expertise flask only when gear alone misses a cap; otherwise they keep the caps from gear (Offensive and Balanced 400: Aggression).
+
+## 1.0.39
+- Addon, "Optimize current" tab (your own gear): in the BiS phase it now counts the raid flasks too. For DPS it picks the best of no cap flask / Accuracy / Precision like the presets; for every spec the summary shows the flask for the best set and for what you wear, and its hit counts toward the cap.
+- That tab's cached result now also depends on the phase (pre-raid / BiS).
+
+## 1.0.38
+- Raid flasks: the BiS phase now counts WoW Forever's Natural flasks (raid zones only): +30 Stamina plus 2% hit (Accuracy), crit (Aggression), expertise (Precision) or haste (Swiftness). The sheet shows which one fits the set.
+  - Melee DPS BiS: the optimizer tries the set without a cap flask, with Accuracy (hit cap 6% from gear) and with Precision (expertise cap 3% from gear), and keeps the best. Fury and Arms now use Precision; Assassination and Subtlety too; Combat, Retribution, Enhancement, Feral and hunters keep their gear caps and use Aggression.
+  - WoWSims, Arms: 1099.8 DPS (new set + Precision) vs 1095.3 (old set + Aggression).
+  - Tanks keep reaching the caps with gear and use Aggression (Protection Paladin: Swiftness by its weights). In WoWSims the Protection Warrior Balanced set built around the hit flask had +825 HP and a lower TMI (0.83% vs 1.01%), but 4% less threat (1742 vs 1811 TPS) and 3% more damage taken (268 vs 260 per second).
+
 ## 1.0.37
 - Tank sheets (Protection Warrior, Protection Paladin, Feral Tank): the crit line now shows the character's total crit (agility + gear + set bonuses), not only the crit printed on the gear. Protection Warrior BiS Balanced: 6.7% total crit. The optimizers already valued agility's crit; only the sheet changed.
 

@@ -32,7 +32,7 @@ end
 -- ---------------------------------------------------------------------------
 PR.L = {
   es = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisBal4 = "BiS Balanceado 400 Def (sin Anticipation)", bisBal4Done = "BiS 400: %.1f%% de hit, %d de Defensa sin talentos (%d con los tuyos).", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimizados Pre-BiS", preOpt = "Óptimo", preBud = "Económico (sin crafteos ni AH)", pgBis = "Optimizados BiS (Raid P1)", bisP = "BiS (validado en WoWSims)", bisOff = "BiS Ofensivo", bisBal = "BiS Balanceado (440 Def)", bisBal4 = "BiS Balanceado 400 Def (sin Anticipation)", flaskL = "Flask", bisBal4Done = "BiS 400: %.1f%% de hit, %d de Defensa sin talentos (%d con los tuyos).", bisDone = "BiS de Raid P1 aplicado (el set que mejor simula en WoWSims).", bisOffDone = "BiS Ofensivo: %.1f%% de hit y máxima amenaza (sin exigir 440 de Defensa).", bisBalDone = "BiS Balanceado: %.1f%% de hit, 440+ Defensa y máximo EP de tanque.",
     title = "Difu'sBisProRoute", route = "Ruta", gear = "Equipo", sync = "Sincronizar", sim = "WoWSims", webTitle = "Web y actualizaciones (guía completa, novedades y descargas). Copia el enlace con Ctrl+C:", simTitle = "Copia este enlace (Ctrl+C) y pégalo en tu navegador: abre WoWSims (spec actual) con el set elegido (y los enchants si están activados).",
     next = "Siguiente paso", unlocks = "Desbloquea", complete = "Completar", skip = "Omitir", restore = "Restaurar",
     progress = "%d / %d pasos", auto = "auto", done = "Ruta completa", empty = "No hay pasos pendientes",
@@ -58,7 +58,7 @@ PR.L = {
     presetDel = "Preset borrado: %s", presetHint = "Clic: aplicar. Clic derecho: borrar.", blockedLater = "Lo que sigue depende de pasos que dejaste para después.",
   },
   en = {
-    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisBal4 = "BiS Balanced 400 Def (no Anticipation)", bisBal4Done = "BiS 400: %.1f%% hit, %d Defense without talents (%d with yours).", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
+    phPre = "Pre-BiS", phBis = "BiS (raid)", pgPre = "Optimized Pre-BiS", preOpt = "Optimal", preBud = "Budget (no crafts or AH)", pgBis = "Optimized BiS (Raid P1)", bisP = "BiS (validated in WoWSims)", bisOff = "BiS Offensive", bisBal = "BiS Balanced (440 Def)", bisBal4 = "BiS Balanced 400 Def (no Anticipation)", flaskL = "Flask", bisBal4Done = "BiS 400: %.1f%% hit, %d Defense without talents (%d with yours).", bisDone = "Raid P1 BiS applied (the set that sims best in WoWSims).", bisOffDone = "BiS Offensive: %.1f%% hit and max threat (440 Defense not required).", bisBalDone = "BiS Balanced: %.1f%% hit, 440+ Defense and max tank EP.",
     title = "Difu'sBisProRoute", route = "Route", gear = "Gear", sync = "Sync", sim = "WoWSims", webTitle = "Website and updates (full guide, news and downloads). Copy the link with Ctrl+C:", simTitle = "Copy this link (Ctrl+C) and paste it in your browser: it opens WoWSims (current spec) with the chosen set (and enchants when enabled).",
     next = "Next step", unlocks = "Unlocks", complete = "Complete", skip = "Skip", restore = "Restore",
     progress = "%d / %d steps", auto = "auto", done = "Route complete", empty = "No pending steps",
@@ -290,7 +290,8 @@ PR.BIS_FORCE_400 = { prot = { mainhand = 280207, hands = 279493 } }
 PR.D400 = false
 -- Protection Warrior wears plate only: drop leather/mail/cloth armor (WoWSims item database armorType);
 -- their preset tags move to the slot's first plate option
-PR.NON_PLATE = { prot = { 13404, 12927, 13532, 12464, 17750, 13526, 13530, 278935, 278977, 279503, 272395 } }
+-- also Prism of Duality (278304): a caster trinket, not for a Protection Warrior
+PR.NON_PLATE = { prot = { 13404, 12927, 13532, 12464, 17750, 13526, 13530, 278935, 278977, 279503, 272395, 278304 } }
 do
   for sp, ids in pairs(PR.NON_PLATE) do
     local bad = {}
@@ -651,6 +652,7 @@ function PR.Selected(sl)
 end
 
 function PR.ApplyTag(tag)
+  PR.char.fmode = PR.char.fmode or {}; PR.char.fmode[PR.spec] = "ep"
   if PR.BIS() and PR.char.kit then PR.char.kit[PR.spec] = nil end -- reference lists use their own enchants
   for _, sl in ipairs(PR.SLOTS) do
     local pair = (sl.k == "finger2" and "finger1") or (sl.k == "trinket2" and "trinket1") or nil
@@ -680,10 +682,67 @@ function PR.IsCraftOrAH(o)
   return false
 end
 local runOpt
+-- WoW Forever "Natural" flasks (they work in the raid zones only, so BiS phase): +30 Stamina and 2% hit, crit, expertise or haste
+PR.FLASKS = { { k = "acc", id = 274273, n = "Flask of Natural Accuracy", st = { hit = 2 } }, { k = "aggr", id = 274274, n = "Flask of Natural Aggression", st = { crit = 2 } },
+  { k = "prec", id = 274275, n = "Flask of Natural Precision", st = { exp = 2 } }, { k = "swift", id = 274276, n = "Flask of Natural Swiftness", st = { haste = 2 } } }
+PR.FLASK_TRY = nil -- flask the optimizer is evaluating (lowers the hit / expertise caps the gear must reach)
+function PR.FlaskOn() return PR.BIS() and not PR.IsWL() end
+function PR.FlaskMode() return (PR.char and PR.char.fmode and PR.char.fmode[PR.spec]) or "ep" end
+function PR.FlaskEP(f, mode)
+  local c, h
+  if PR.IsFury() then local W = PR.MEL().W; c, h = W.crit or 0, W.haste or 0
+  elseif mode == "off" then c, h = PR.OffEP({ st = { crit = 1 } }, "head"), PR.OffEP({ st = { haste = 1 } }, "head")
+  elseif mode == "dmg" then c, h = PR.OFFW.crit or 0, PR.OFFW.haste or 0
+  elseif mode == "tank" then c, h = 0, 0
+  else local W = PR.TK().W or {}; c, h = W.crit or 0, W.haste or 0 end
+  return (f.st.crit or 0) * c + (f.st.haste or 0) * h
+end
+-- flask for a finished set: missing hit first, then missing expertise, else the crit or haste flask worth more EP
+function PR.PickFlask(hit, hitCap, exp, expCap, mode)
+  local F = PR.FLASKS
+  if hit < hitCap - 1e-6 then return F[1] end
+  if expCap > 0 and exp < expCap - 1e-6 then return F[3] end
+  if PR.FlaskEP(F[4], mode) > PR.FlaskEP(F[1 + 1], mode) then return F[4] end
+  return F[2]
+end
 -- cached optimizer result, or nil (never runs the DP: used by the stats sheet on every repaint)
 function PR.PeekOpt(useUnverified, mode, noCraft) return PR.optCache[optKey(useUnverified, mode, noCraft)] end
+local optimizeHit0
+-- optimizer with flasks (DPS, BiS): run the gear DP once per flask that changes the caps (none / Accuracy / Precision);
+-- the crit/haste flask rides on the "none" run. Tanks keep the caps from gear: in WoWSims the hit-flask Balanced set
+-- traded 4% threat and 3% more damage taken for 800 HP (Dec 30, 2026).
 function PR.OptimizeHit(useUnverified, mode, noCraft)
-  local ck = optKey(useUnverified, mode, noCraft)
+  if not PR.FlaskOn() or PR.IsWL() then return optimizeHit0(useUnverified, mode, noCraft) end
+  local ck = "F|" .. optKey(useUnverified, mode, noCraft)
+  if PR.optCache[ck] then return PR.optCache[ck] end
+  -- tanks keep the caps from gear when they can; only when gear alone misses a cap do they try the hit / expertise flask
+  if not PR.IsFury() then
+    local r0 = optimizeHit0(useUnverified, mode, noCraft)
+    if r0 and r0.h >= (r0.hc or 0) and r0.e >= (r0.ec or 0) and r0.d >= (r0.need or 0) then
+      r0.flask = PR.PickFlask(1e9, 0, 1e9, 0, mode); PR.optCache[ck] = r0; return r0
+    end
+  end
+  local tries = { false, PR.FLASKS[1] }
+  if PR.ExpOn() then tries[3] = PR.FLASKS[3] end
+  local best, bk
+  for _, f in ipairs(tries) do
+    PR.FLASK_TRY = f or nil
+    local ok, r = pcall(optimizeHit0, useUnverified, mode, noCraft)
+    PR.FLASK_TRY = nil
+    if not ok then error(r) end
+    if r then
+      local fl = f or PR.PickFlask(1e9, 0, 1e9, 0, mode)
+      local key = { (r.d >= (r.need or 0)) and 1 or 0, (r.h >= (r.hc or 0)) and 1 or 0, (r.e >= (r.ec or 0)) and 1 or 0, r.score + PR.FlaskEP(fl, mode) }
+      local better = not bk
+      if not better then for i = 1, 4 do if key[i] ~= bk[i] then better = key[i] > bk[i]; break end end end
+      if better then best, bk = r, key; best.flask = fl end
+    end
+  end
+  PR.optCache[ck] = best
+  return best
+end
+optimizeHit0 = function(useUnverified, mode, noCraft)
+  local ck = optKey(useUnverified, mode, noCraft) .. "|" .. (PR.FLASK_TRY and PR.FLASK_TRY.k or "")
   if PR.optCache[ck] then return PR.optCache[ck] end
   local res = runOpt(useUnverified, mode, noCraft, nil)
   if PR.IsFury() then
@@ -749,6 +808,7 @@ PR.EXP_BIS = { "fury", "arms", "ret", "fdps", "assa", "comb", "subt", "enh", "pr
 function PR.ExpOn() return PR.BIS() and PR.InList(PR.EXP_BIS, PR.spec) end
 function PR.ExpCap() return PR.BIS() and 5 or 6.5 end
 function PR.ApplyBis(kind)
+  PR.char.fmode = PR.char.fmode or {}; PR.char.fmode[PR.spec] = (kind == "bisoff") and "off" or "ep"
   if kind == "bis" and not PR.InList(PR.BIS_OPT, PR.spec) and not PR.InList(PR.EXP_BIS, PR.spec) then PR.ApplyTag("wfbR" .. PR.faction); return end
   if kind == "bisbal4" then
     PR.D400 = true
@@ -850,12 +910,13 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
   end
   local need = (fury or wl or mode == "off") and 0 or (PR.D400 and math.max(0, 100 - enchDef)) or math.max(0, TK.M.defCap - 300 - tal.a * 4 - enchDef)
   -- hit cap for gear = cap - hit from talents (Precision)
-  local HC = math.floor((wl and PR.WLGearCap(cands and true) or fury and (ML.M.hitCap - ML.hitTal(R)) or (TK.M.hitCap - tal.h)) * 10 + 0.5)
+  local FT = PR.FLASK_TRY
+  local HC = math.max(0, math.floor(((wl and PR.WLGearCap(cands and true) or fury and (ML.M.hitCap - ML.hitTal(R)) or (TK.M.hitCap - tal.h)) - (FT and FT.st.hit or 0)) * 10 + 0.5))
   -- state key: defense (capped at need) * 1000 + hit tenths (capped). Nodes keep a parent pointer
   -- instead of copying the whole pick table (no per-state garbage).
   local h0 = variant and variant.st.hit or 0
   local nh0 = math.min(HC, math.floor(h0 * 10 + 0.5))
-  local EC = (not wl and PR.ExpOn()) and math.floor(PR.ExpCap() * 10 + 0.5) or 0 -- expertise tenths (BiS: 5%)
+  local EC = (not wl and PR.ExpOn()) and math.max(0, math.floor((PR.ExpCap() - (FT and FT.st.exp or 0)) * 10 + 0.5)) or 0 -- expertise tenths (BiS: 5%)
   local dp = { [nh0] = { d = 0, h = nh0, e = 0, exp = 0, c = 0, hit = h0, score = fury and h0 * (ML.W.hit or 0) or 0 } }
   -- 1) each slot's options and their score, computed once (not once per DP state)
   local plan = {}
@@ -886,7 +947,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
       if fr then
         local setN = ((PR.RAID_SETS or {})[PR.spec] or {}).n
         local f = {}
-        for _, o in ipairs(opts) do if (fr == "set" and o.set == setN) or o.id == fr then f[#f + 1] = o end end
+        for _, o in ipairs(opts) do if (fr == "set" and o.set == setN) or (fr == "noset" and o.set ~= setN) or o.id == fr then f[#f + 1] = o end end
         if #f > 0 then opts = f end
       end
       local k, rows, maxDef = sl.k, {}, 0
@@ -937,7 +998,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
       end
       local vc, vexp = v.c or 0, v.exp or 0
       for _, r in ipairs((wl and k == "offhand" and v.two) and {} or rows) do
-        if not ((k == "finger2" and v.f1 == r.id) or (k == "trinket2" and v.t1 == r.id)) then
+        if not ((k == "finger2" and v.f1 == r.id) or (k == "trinket2" and v.t1 == r.id) or (k == "offhand" and v.mh == r.id)) then -- one copy of each item
           local c = (setsOn or mageSets) and math.min(6, vc + r.set) or 0
           local dS, hS, eS = 0, 0, 0
           if setsOn and c ~= vc then
@@ -958,7 +1019,7 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
             local cur = nx[key]
             if not cur or score > cur.score then
               nx[key] = { _k = key, d = nd, h = nh, e = ne, exp = exp, c = c, hit = hit, score = score, prev = v, slot = k, id = r.id, o = r.o, kit = r.kit, two = two,
-                f1 = (k == "finger1") and r.id or v.f1, t1 = (k == "trinket1") and r.id or v.t1 }
+                f1 = (k == "finger1") and r.id or v.f1, t1 = (k == "trinket1") and r.id or v.t1, mh = (k == "mainhand") and r.id or v.mh }
             end
           end
         end
@@ -993,14 +1054,32 @@ runOptCore = function(useUnverified, mode, noCraft, variant, cands)
       if not best or v.d > best.d or (v.d == best.d and (v.h > best.h or (v.h == best.h and ((v.e or 0) > (best.e or 0) or ((v.e or 0) == (best.e or 0) and v.score > best.score))))) then best = v end
     end
   end
-  local res = { d = best.d, h = best.h, e = best.e or 0, exp = best.exp or 0, hit = best.hit, score = best.score, pick = {}, pickO = {}, kit = {} }
+  local res = { d = best.d, h = best.h, e = best.e or 0, exp = best.exp or 0, hit = best.hit, score = best.score, pick = {}, pickO = {}, kit = {}, hc = HC, ec = EC, need = need }
   local n = best
   while n and n.slot do res.pick[n.slot] = n.id; res.pickO[n.slot] = n.o; if n.kit then res.kit[n.slot] = true end; n = n.prev end
   return res
 end
 
 -- best set from a given candidate list (owned items): closest to 440 Def, then 8% hit, then EP
-function PR.RunOptimizer(cands) return runOpt(false, "ep", false, nil, cands) end
+function PR.RunOptimizer(cands)
+  if not PR.FlaskOn() or not PR.IsFury() then return runOpt(false, "ep", false, nil, cands) end
+  -- BiS phase, DPS: same flask choice as the presets (none / Accuracy / Precision, then crit or haste)
+  local tries = { false, PR.FLASKS[1] }
+  if PR.ExpOn() then tries[3] = PR.FLASKS[3] end
+  local best, bk
+  for _, f in ipairs(tries) do
+    PR.FLASK_TRY = f or nil
+    local ok, r = pcall(runOpt, false, "ep", false, nil, cands)
+    PR.FLASK_TRY = nil
+    if not ok then error(r) end
+    if r then
+      local fl = f or PR.PickFlask(1e9, 0, 1e9, 0, "ep")
+      local key = { (r.h >= (r.hc or 0)) and 1 or 0, (r.e >= (r.ec or 0)) and 1 or 0, r.score + PR.FlaskEP(fl, "ep") }
+      if not bk or key[1] > bk[1] or (key[1] == bk[1] and (key[2] > bk[2] or (key[2] == bk[2] and key[3] > bk[3]))) then best, bk = r, key; best.flask = fl end
+    end
+  end
+  return best
+end
 
 function PR.ApplyMaxHit(mode, noCraft)
   local best = PR.OptimizeHit(false, mode, noCraft)
@@ -1810,8 +1889,18 @@ function PR.CalcFury(overSlot, overOpt)
   local hitTal = ML.hitTal(R)
   local gcap, wHit, wExp = M.hitCap - hitTal, W.hit or 0, W.exp or 0
   ep = ep + math.min(g.hit, gcap) * (ML.hitEP - wHit) - math.max(0, g.hit - (M.whiteCap - hitTal)) * wHit - math.max(0, g.exp - PR.ExpCap()) * wExp
+  local fl
+  if PR.FlaskOn() then
+    local ec = PR.ExpOn() and PR.ExpCap() or 0
+    fl = PR.PickFlask(g.hit + hitTal, M.hitCap, g.exp, ec, "ep")
+    if fl.st.hit then ep = ep + math.min(2, math.max(0, gcap - g.hit)) * ML.hitEP
+    elseif fl.st.exp then ep = ep + math.min(2, math.max(0, PR.ExpCap() - g.exp)) * wExp
+    else ep = ep + PR.FlaskEP(fl, "ep") end
+    for k, v in pairs(fl.st) do g[k] = (g[k] or 0) + v end
+    g.sta = g.sta + 30
+  end
   local str, agi, sta = (M.baseStr + g.str) * ML.strMult, M.baseAgi + g.agi, M.baseSta + g.sta
-  return { fury = true, hit = g.hit + hitTal, ghit = g.hit, exp = g.exp, str = str, agi = agi, sta = sta, ap = 160 + str * 2 + g.ap,
+  return { flask = fl, haste = g.haste, fury = true, hit = g.hit + hitTal, ghit = g.hit, exp = g.exp, str = str, agi = agi, sta = sta, ap = 160 + str * 2 + g.ap,
     crit = agi / (M.agiCrit or 20) + g.crit + ML.critTal(R), hp = M.baseHP + 20 + (sta - 20) * 10,
     armor = g.armor + agi * 2, mh = mh, oh = oh, ep = ep, setOn = setOn, sp = g.sp, int = g.int }
 end
@@ -1840,6 +1929,13 @@ function PR.Calc(overSlot, overOpt)
   local R = PR.Ranks()
   local tal = TK.tal(R)
   local baseAgi, baseSta = PR.BaseStats()
+  local fl
+  if PR.FlaskOn() then
+    fl = PR.PickFlask(g.hit + tal.h, M.hitCap, g.exp, PR.ExpOn() and PR.ExpCap() or 0, PR.FlaskMode())
+    if not fl.st.hit and not fl.st.exp then ep = ep + PR.FlaskEP(fl, "ep") end
+    for k, v in pairs(fl.st) do g[k] = (g[k] or 0) + v end
+    g.sta = g.sta + 30; ep = ep + 30 * ((TK.W and TK.W.sta) or 0)
+  end
   local D = 300 + tal.a * 4 + g.def
   local d = (D - M.bossSkill) * 0.04
   local agi, sta = baseAgi + g.agi, baseSta + g.sta
@@ -1856,7 +1952,7 @@ function PR.Calc(overSlot, overOpt)
   r.hp = M.baseHP + 20 + (sta - 20) * 10
   local str = g.str * TK.strMult
   r.str, r.ap, r.critP, r.ep = str, g.ap + str * 2, (M.baseCrit or 0) + agi / (M.agiCrit or 20) + g.crit, ep
-  r.nr, r.fr = g.nr, g.fr
+  r.nr, r.fr, r.flask = g.nr, g.fr, fl
   return r
 end
 

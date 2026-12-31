@@ -530,7 +530,7 @@ const UI={
   cls_mage:'Mage',spec_arcane:'Arcano',spec_fire:'Fuego',spec_frost:'Escarcha',arcaneL:'Daño Arcano',frostL:'Daño de Escarcha',
   mageCritNote:(n,v)=>`Crítico de talentos asumido: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% de Intelecto (asumido).',
   srcMG:`<h3>Fuentes (Mage)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/mage/fire/" target="_blank" rel="noopener">WoW Forever BiS List · Mage</a>: listas por EP de Arcano, Fuego y Escarcha (Alianza y Horda), pesos de stats y valor del hit.</li><li>Tope de hit 17%: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a>. Precision 3/3 da 6%.</li></ul>`,
-  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protección',spec_fury:'Furia',spec_arms:'Armas',spec_aff:'Aflicción',spec_demo:'Demonología',spec_destro:'Destrucción',
+  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protección',spec_fury:'Furia',flaskL:'Flask de raid',fst_acc:'hit',fst_aggr:'crítico',fst_prec:'pericia',fst_swift:'celeridad',staShort:'aguante',spec_arms:'Armas',spec_aff:'Aflicción',spec_demo:'Demonología',spec_destro:'Destrucción',
   subWL:(n,c)=>`${c} ${n} pre-raid · WoW Forever · nivel 60`,capsWL:'Caps de hechizos',modelWL:'Nivel 60 vs jefe 63 · ítems + enchants + talentos de abajo · sin buffs',
   hitWL:'Hit de hechizos',hitNoteWL:(tn,r,mx,sup,g,b,src)=>`Tope: 17% contra jefes. ${tn} ${r}/${mx} (${src}) da ${sup}%, así que el equipo debe aportar ${g}%. Hit por encima no sirve. ${+b>=17?'Pre-raid se puede llegar al 17% con estas opciones.':`Pre-raid, lo máximo con estas opciones es ${b}%.`}`,talAddon:'leído del addon',talManual:'elegido a mano',talAssumed:'supuesto: importa desde /difu para usar tus talentos',talRead:'Leído del addon',talSet:'A mano',talDef:'Supuesto',
   spL:'Poder de hechizos',shadowL:'Daño de Sombra',fireSpL:'Daño de Fuego',critWL:'Crítico de hechizos',intT:'Intelecto',staT:'Aguante',spiT:'Espíritu',penL:'Penetración',
@@ -591,7 +591,7 @@ const UI={
   cls_mage:'Mage',spec_arcane:'Arcane',spec_fire:'Fire',spec_frost:'Frost',arcaneL:'Arcane damage',frostL:'Frost damage',
   mageCritNote:(n,v)=>`Assumed crit from talents: ${n} (+${v}%).`,arcMindNote:'Arcane Mind 5: +10% Intellect (assumed).',
   srcMG:`<h3>Sources (Mage)</h3><ul><li><a href="https://wowforeverbislist.com/preraid/mage/fire/" target="_blank" rel="noopener">WoW Forever BiS List · Mage</a>: EP-based Arcane, Fire and Frost lists (Alliance and Horde), stat weights and hit value.</li><li>17% hit cap: <a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method</a>. Precision 3/3 gives 6%.</li></ul>`,
-  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protection',spec_fury:'Fury',spec_arms:'Arms',spec_aff:'Affliction',spec_demo:'Demonology',spec_destro:'Destruction',
+  cls_warrior:'Warrior',cls_warlock:'Warlock',spec_prot:'Protection',spec_fury:'Fury',flaskL:'Raid flask',fst_acc:'hit',fst_aggr:'crit',fst_prec:'expertise',fst_swift:'haste',staShort:'Stamina',spec_arms:'Arms',spec_aff:'Affliction',spec_demo:'Demonology',spec_destro:'Destruction',
   subWL:(n,c)=>`${n} ${c} pre-raid · WoW Forever · level 60`,capsWL:'Spell caps',modelWL:'Level 60 vs level 63 boss · items + enchants + the talents below · unbuffed',
   hitWL:'Spell hit',hitNoteWL:(tn,r,mx,sup,g,b,src)=>`Cap: 17% against bosses. ${tn} ${r}/${mx} (${src}) gives ${sup}%, so gear must bring ${g}%. Hit above that is wasted. ${+b>=17?'Pre-raid you can reach 17% with these options.':`Pre-raid, the most you can get with these options is ${b}%.`}`,talAddon:'read from the addon',talManual:'set by hand',talAssumed:'assumed: import from /difu to use your talents',talRead:'Read from the addon',talSet:'Set by hand',talDef:'Assumed',
   spL:'Spell power',shadowL:'Shadow damage',fireSpL:'Fire damage',critWL:'Spell crit',intT:'Intellect',staT:'Stamina',spiT:'Spirit',penL:'Penetration',
@@ -6053,7 +6053,7 @@ function selected(sl){
   const os=optsFor(sl), id=SEL()[sl.k];
   return os.find(o=>o.id===id) || os.find(o=>(o.bis||[]).includes('wfb'+S.faction)) || os[0];
 }
-function preset(tag){ SLOTS.forEach(sl=>{ const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':null;
+function preset(tag){ SLOTS.forEach(sl=>{ const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':sl.k==='offhand'?'mainhand':null; // one copy of each item: no ring, trinket or weapon twice
   const o=optsFor(sl).find(o=>(o.bis||[]).includes(tag)&&!(pair&&tag==='wsb'&&SEL()[pair]===o.id)); if(o) SEL()[sl.k]=o.id; }); }
 
 // ---------- ROUTE ----------
@@ -6149,7 +6149,7 @@ function epFury(o,k){ const W=MEL().W, ML=MEL(); let e=0; const s=o.st||{}; for(
 function setBonus(picks){ const cnt={}, out={}; picks.forEach(o=>{ if(o&&o.set&&SET_BONUS[o.set]) cnt[o.set]=(cnt[o.set]||0)+1; });
   for(const k in cnt) if(cnt[k]>=SET_BONUS[k].need) for(const st in SET_BONUS[k].st) out[st]=(out[st]||0)+SET_BONUS[k].st[st]; return out; }
 function calcFury(over){
-  const g={hit:0,sta:0,str:0,agi:0,armor:0,exp:0,ap:0,crit:0,int:0,sp:0,mp5:0}; let ep=0; const picks=[]; let mh=0, oh=0; const ML=MEL(), FMODEL=ML.M, EPW_F=ML.W;
+  const g={hit:0,sta:0,str:0,agi:0,armor:0,exp:0,ap:0,crit:0,int:0,sp:0,mp5:0,haste:0}; let ep=0; const picks=[]; let mh=0, oh=0; const ML=MEL(), FMODEL=ML.M, EPW_F=ML.W;
   SLOTS.forEach(sl=>{ if(S.offSlot[sl.k]) return; const o=(over&&over[sl.k])||selected(sl); picks.push(o);
     for(const k in g){ g[k]+=(o.st[k]||0); if(S.ench&&sl.ench) g[k]+=(sl.ench.st[k]||0); } ep+=epFury(o,sl.k);
     if(sl.k==='mainhand'&&o.dmg) mh=o.dmg.dps; if(sl.k==='offhand'&&o.dmg) oh=o.dmg.dps; });
@@ -6158,8 +6158,10 @@ function calcFury(over){
   if(S.ench) ep+=SLOTS.reduce((a,sl)=>a+(!S.offSlot[sl.k]&&sl.ench?Object.entries(sl.ench.st).reduce((x,[k,v])=>x+v*(EPW_F[k]||0),0):0),0);
   const gcap=FMODEL.hitCap-ML.hitTal, wHit=EPW_F.hit||0, wExp=EPW_F.exp||0;
   ep+=Math.min(g.hit,gcap)*(ML.hitEP-wHit) - Math.max(0,g.hit-(FMODEL.whiteCap-ML.hitTal))*wHit - Math.max(0,g.exp-EXPCAP())*wExp;
+  let fl=null; if(FLASK_ON()){ fl=pickFlask(g.hit+ML.hitTal,FMODEL.hitCap,g.exp,expOn()?EXPCAP():0,'ep'); ep+=fl.st.hit?Math.min(2,Math.max(0,FMODEL.hitCap-ML.hitTal-g.hit))*ML.hitEP:fl.st.exp?Math.min(2,Math.max(0,EXPCAP()-g.exp))*wExp:flaskEP(fl,'ep');
+    for(const k in fl.st) g[k]=(g[k]||0)+fl.st[k]; g.sta+=30; }
   const str=(FMODEL.baseStr+g.str)*ML.strMult, agi=FMODEL.baseAgi+g.agi, sta=FMODEL.baseSta+g.sta;
-  return {fury:true,hit:g.hit+ML.hitTal,ghit:g.hit,exp:g.exp,str,agi,sta,ap:160+str*2+g.ap,crit:agi/(FMODEL.agiCrit||20)+g.crit+ML.critTal,gcrit:g.crit,hp:FMODEL.baseHP+20+(sta-20)*10,armor:g.armor+agi*2,mh,oh,ep,set:sb,sp:g.sp,int:g.int};
+  return {flask:fl,haste:g.haste||0,fury:true,hit:g.hit+ML.hitTal,ghit:g.hit,exp:g.exp,str,agi,sta,ap:160+str*2+g.ap,crit:agi/(FMODEL.agiCrit||20)+g.crit+ML.critTal,gcrit:g.crit,hp:FMODEL.baseHP+20+(sta-20)*10,armor:g.armor+agi*2,mh,oh,ep,set:sb,sp:g.sp,int:g.int};
 }
 
 // Caster model (Warlock, Mage): level 60 vs level 63 boss. Spell hit cap 17% (Method / Icy Veins / WoW Forever BiS List).
@@ -6267,13 +6269,15 @@ function calc(over){
     if(o.set) cnt[o.set]=(cnt[o.set]||0)+1; });
   const sb=protSetBonus(cnt); for(const k in sb.st){ g[k]=(g[k]||0)+sb.st[k]; ep+=sb.st[k]*(TK().W[k]||0); } ep+=sb.pe;
   const T=TK().tal, MODEL=TK().M;
+  let fl=null; if(FLASK_ON()){ const fm=flaskMode(); fl=pickFlask(g.hit+TK().hitTal,MODEL.hitCap,g.exp,expOn()?EXPCAP():0,fm); if(!fl.st.hit&&!fl.st.exp) ep+=flaskEP(fl,'ep');
+    for(const k in fl.st) g[k]=(g[k]||0)+fl.st[k]; g.sta+=30; ep+=30*(TK().W.sta||0); }
   const D=300+T.a*4+g.def, d=(D-MODEL.bossSkill)*0.04;
   const agi=MODEL.baseAgi+g.agi, sta=MODEL.baseSta+g.sta;
   const miss=5+d, dodge=agi/20+d+g.dodge, parry=MODEL.noParry?0:5+T.d+d+g.parry, block=MODEL.noBlock?0:5+T.s+d+g.blk;
   const crit=Math.max(0,5-d), armor=g.armor*(1+T.t*0.02)+agi*2, dr=Math.min(75,armor/(armor+400+85*MODEL.bossLvl)*100);
   const str=g.str*TK().strMult;
   return {D,hit:g.hit+TK().hitTal,ghit:g.hit,exp:g.exp,miss,dodge,parry,block,crit,avoid:miss+dodge+parry,full:miss+dodge+parry+block,armor,dr,hp:MODEL.baseHP+20+(sta-20)*10,sta,bv:g.bv,
-    def:g.def,str,ap:g.ap+str*2,critP:(MODEL.baseCrit||0)+agi/(MODEL.agiCrit||20)+g.crit,ep,nr:g.nr,fr:g.fr};
+    def:g.def,str,ap:g.ap+str*2,critP:(MODEL.baseCrit||0)+agi/(MODEL.agiCrit||20)+g.crit,ep,nr:g.nr,fr:g.fr,flask:fl};
 }
 const totals=()=>calc();
 // Best hit while keeping the 440 defense cap: DP over slots on item defense (capped at what is needed).
@@ -6281,7 +6285,30 @@ const totals=()=>calc();
 // noCraft: only items you loot / get from quests, vendors or reputation (no crafting, no Auction House)
 const CRAFT_REQ=['craft','craft_eng','bs','plans','eng','ah','lw','prof_bs'];
 const isCraftOrAH=o=>o.bind==='boe'||(o.req||[]).some(r=>CRAFT_REQ.includes(r));
+// WoW Forever "Natural" flasks (they work in the raid zones only, so BiS phase): +30 Stamina and 2% hit, crit, expertise or haste
+const FLASKS=[{k:'acc',id:274273,n:'Flask of Natural Accuracy',st:{hit:2}},{k:'aggr',id:274274,n:'Flask of Natural Aggression',st:{crit:2}},
+ {k:'prec',id:274275,n:'Flask of Natural Precision',st:{exp:2}},{k:'swift',id:274276,n:'Flask of Natural Swiftness',st:{haste:2}}];
+const FLASK_ON=()=>BIS()&&!IS_WL();
+let FLASK_TRY=null; // flask the optimizer is evaluating (lowers the hit / expertise caps the gear must reach)
+const flaskMode=()=>(S.fmode&&S.fmode[S.spec])||'ep';
+function flaskW(mode){ const W=IS_FURY()?MEL().W:mode==='off'?(OFFW_T()||OFFW):mode==='dmg'?OFFW:mode==='tank'?{}:TK().W; return {crit:W.crit||0,haste:W.haste||0}; }
+const flaskEP=(f,mode)=>{ const w=flaskW(mode); return (f.st.crit||0)*w.crit+(f.st.haste||0)*w.haste; };
+// flask for a finished set: missing hit first, then missing expertise, else the crit or haste flask worth more EP
+function pickFlask(hit,hitCap,exp,expCap,mode){ if(hit<hitCap-1e-6) return FLASKS[0]; if(expCap&&exp<expCap-1e-6) return FLASKS[2];
+  return flaskEP(FLASKS[3],mode)>flaskEP(FLASKS[1],mode)?FLASKS[3]:FLASKS[1]; }
+// optimizer with flasks: run the gear DP once per flask that changes the caps (none / Accuracy / Precision); the crit/haste flask rides on the "none" run
 function optimizeHit(useUnverified,mode,noCraft){
+  if(mode===undefined||!FLASK_ON()) return optimizeHit0(useUnverified,mode,noCraft);
+  // tanks keep the caps from gear when they can: in WoWSims the hit-flask Balanced set traded 4% threat and 3% more damage taken
+  // for 800 HP (Dec 30, 2026). Only when gear alone misses a cap do they try the hit / expertise flask.
+  let tries=[null,FLASKS[0]].concat(expOn()?[FLASKS[2]]:[]); let best=null, bk=null;
+  if(IS_TANK()){ const r0=optimizeHit0(useUnverified,mode,noCraft); if(r0&&r0.d>=(r0.need||0)&&r0.h>=r0.hc&&r0.e>=r0.ec){ r0.flask=pickFlask(1e9,0,1e9,0,mode); return r0; } }
+  for(const f of tries){ FLASK_TRY=f; let r; try{ r=optimizeHit0(useUnverified,mode,noCraft); } finally{ FLASK_TRY=null; } if(!r) continue;
+    const fl=f||pickFlask(1e9,0,1e9,0,mode), key=[r.d>=(r.need||0)?1:0,(r.h>=r.hc)?1:0,(r.e>=r.ec)?1:0,r.score+flaskEP(fl,mode)];
+    if(!bk||key[0]>bk[0]||(key[0]===bk[0]&&(key[1]>bk[1]||(key[1]===bk[1]&&(key[2]>bk[2]||(key[2]===bk[2]&&key[3]>bk[3])))))){ best=r; bk=key; best.flask=fl; } }
+  return best;
+}
+function optimizeHit0(useUnverified,mode,noCraft){
   if(IS_FURY()){ // try with and without forcing each 2-piece set bonus (Devilsaur = +2% hit)
     let best=runOpt(useUnverified,mode,noCraft,null);
     for(const name in SET_BONUS){ const forced={};
@@ -6297,9 +6324,9 @@ function runOpt(useUnverified,mode,noCraft,variant){
   const T=TK().tal, MODEL=TK().M, ML=MEL();
   const enchDef=S.ench?SLOTS.reduce((a,sl)=>a+(!S.offSlot[sl.k]&&sl.ench&&sl.ench.st.def||0),0):0;
   // hit cap for gear = cap - hit from talents (Precision)
-  const need=fury||mode==='off'?0:D400?Math.max(0,400-300-enchDef):Math.max(0,MODEL.defCap-300-T.a*4-enchDef), HC=Math.round((fury?ML.M.hitCap-ML.hitTal:MODEL.hitCap-TK().hitTal)*10);
+  const need=fury||mode==='off'?0:D400?Math.max(0,400-300-enchDef):Math.max(0,MODEL.defCap-300-T.a*4-enchDef), HC=Math.max(0,Math.round(((fury?ML.M.hitCap-ML.hitTal:MODEL.hitCap-TK().hitTal)-(FLASK_TRY&&FLASK_TRY.st.hit||0))*10));
   // state: defense (capped at need) x hit in tenths (capped at the cap) -> best score (EP or survivability)
-  const h0=variant&&variant.st.hit||0, EC=expOn()?Math.round(EXPCAP()*10):0;
+  const h0=variant&&variant.st.hit||0, EC=expOn()?Math.max(0,Math.round((EXPCAP()-(FLASK_TRY&&FLASK_TRY.st.exp||0))*10)):0;
   // tracked set: Protection counts Heroism (Warrior) / Deathbone (Paladin, its Defense counts for the cap), Retribution counts Soulforge
   const TRK=fury?ML.track:TK().track, TSETS=fury?ML.sets:TK().sets, setsOn=fury?!!TRK:mode!=='tank'||trackStat(TSETS,TRK,9,'def')>0;
   const h00=Math.min(HC,Math.round(h0*10));
@@ -6311,9 +6338,9 @@ function runOpt(useUnverified,mode,noCraft,variant){
     let opts=optsFor(sl).filter(o=>!o.xo&&!o.noopt); const f=opts.filter(o=>useUnverified||!o.verify); if(f.length) opts=f;
     if(noCraft){ opts=opts.filter(o=>!isCraftOrAH(o)); if(!opts.length) return; }
     if(variant&&variant.forced[sl.k]) opts=[variant.forced[sl.k]];
-    { const fr=BIS()&&!variant&&((mode==='ep'&&((D400?BIS_FORCE_400:BIS_FORCE_BAL)[S.spec]||{})[sl.k])||((mode==='off'||mode==='ep')&&(BIS_FORCE[S.spec]||{})[sl.k])); if(fr){ const f=opts.filter(o=>fr==='set'?o.set===(RAID_SETS[S.spec]||{}).n:o.id===fr); if(f.length) opts=f; } }
+    { const fr=BIS()&&!variant&&((mode==='ep'&&((D400?BIS_FORCE_400:BIS_FORCE_BAL)[S.spec]||{})[sl.k])||((mode==='off'||mode==='ep')&&(BIS_FORCE[S.spec]||{})[sl.k])); if(fr){ const f=opts.filter(o=>fr==='set'?o.set===(RAID_SETS[S.spec]||{}).n:fr==='noset'?o.set!==(RAID_SETS[S.spec]||{}).n:o.id===fr); if(f.length) opts=f; } }
     if(KIT_ON()&&KIT_SLOTS.includes(sl.k)&&mode!=='wl') opts=kitExpand(opts,sl);
-    const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':null;
+    const pair=sl.k==='finger2'?'finger1':sl.k==='trinket2'?'trinket1':sl.k==='offhand'?'mainhand':null; // one copy of each item: no ring, trinket or weapon twice
     const sc=opts.map(o=>fury?epFury(o,sl.k):mode==='tank'?(o.st.sta||0)+(o.st.armor||0)/20:mode==='dmg'?offP(o,sl.k)+0.01*epOf(o,sl.k):mode==='off'?offEP(o,sl.k)+0.01*epOf(o,sl.k):epOf(o,sl.k));
     if(BIS()&&WS_BIS[S.spec]&&mode!=='tank') opts.forEach((o,i)=>{ if((o.bis||[]).includes('wsb')) sc[i]+=WSB_KEEP; });
     const wE=EC?(fury?(ML.W.exp||0):mode==='off'?((OFFW_T()||OFFW).exp||0):mode==='dmg'?(OFFW.exp||0):mode==='tank'?0:(TK().W.exp||0)):0, capE=EC/10;
@@ -6332,12 +6359,14 @@ function runOpt(useUnverified,mode,noCraft,variant){
   if(setsOn) dp.forEach(v=>{ v.score+=fury?melSetEP(v.c):mode==='tank'?0:mode==='dmg'?(v.c>=6?20*OFFW.str:0)+0.01*protSetEP(v.c):mode==='off'?0.01*protSetEP(v.c):protSetEP(v.c); });
   for(const v of dp.values()){ if(v.d<need) continue; if(!best||v.h>best.h||(v.h===best.h&&(v.e>best.e||(v.e===best.e&&v.score>best.score)))) best=v; }
   if(!best) best=[...dp.values()].sort((x,y)=>y.d-x.d||y.h-x.h||y.e-x.e)[0];
+  if(best){ best.hc=HC; best.ec=EC; best.need=need; }
   return best;
 }
 
 // ---- tanks (BiS): Wild Leather Armor Kit and +threat items
 // Protection Warrior wears plate only: drop leather/mail/cloth armor (WoWSims item database armorType); their preset tags move to the slot's first plate option
-const NON_PLATE={prot:[13404,12927,13532,12464,17750,13526,13530,278935,278977,279503,272395]};
+// also Prism of Duality (278304): a caster trinket, not for a Protection Warrior
+const NON_PLATE={prot:[13404,12927,13532,12464,17750,13526,13530,278935,278977,279503,272395,278304]};
 for(const sp in NON_PLATE) for(const m of [SPEC_SLOTS,SPEC_SLOTS_R]) (m[sp]||[]).forEach(sl=>{
   const gone=sl.opts.filter(o=>NON_PLATE[sp].includes(o.id)); if(!gone.length) return;
   sl.opts=sl.opts.filter(o=>!NON_PLATE[sp].includes(o.id));
@@ -6485,6 +6514,7 @@ function renderStatsFury(){
   $('stats').innerHTML=`<h3>${U('capsF')}</h3><p class="model">${U('modelF')}</p>
     ${p?`<div class="note" style="font-size:12px;color:var(--gold);text-align:center">${U('prevL')} ${itemRef(PREVIEW.id)}</div>`:''}
     ${bar(U('hitL'),'hit',MEL().M.hitCap,pc1,U('hitNoteF')((optimizeHit(false).hit+MEL().hitTal).toFixed(1)),true)}
+    ${v.flask?`<div class="model" style="margin:2px 0 6px">🧪 ${U('flaskL')}: <b>${v.flask.n}</b> (+2% ${U('fst_'+v.flask.k)}, +30 ${U('staShort')})</div>`:''}
     ${S.spec==='fury'||expOn()?bar(U('expL'),'exp',EXPCAP(),pc1,BIS()?U('expNoteB'):U('expNoteF'),true):''}
     <div class="av">
       ${line(U('critTot'),'crit',pc1)}${line(U('apTot'),'ap',n0)}${line(U('strT'),'str',n0)}${line(U('agiT'),'agi',n0)}
@@ -6541,6 +6571,7 @@ function renderStats(){
     ${p?`<div class="note" style="font-size:12px;color:var(--gold);text-align:center">${U('prevL')} ${itemRef(PREVIEW.id)}</div>`:''}
     ${bar(U('defL'),'D',TK().M.defCap,n0, v.crit<=0?U('critImm'):U('critN')(f2(v.crit)))}
     ${bar(U('hitL'),'hit',TK().M.hitCap,x=>f1(x)+'%',U('hitNote')((optimizeHit(false).hit+TK().hitTal).toFixed(1)),'soft')}
+    ${v.flask?`<div class="model" style="margin:2px 0 6px">🧪 ${U('flaskL')}: <b>${v.flask.n}</b> (+2% ${U('fst_'+v.flask.k)}, +30 ${U('staShort')})</div>`:''}
     ${S.spec==='prot'||expOn()?bar(U('expL'),'exp',EXPCAP(),x=>f1(x)+'%',BIS()?U('expNoteB'):undefined,BIS()?true:undefined):''}
     ${TK().M.noBlock?'':bar(U('crushL'),'full',TK().M.crushCap,pc,U('sbN')(f2(v.full+75)))}
     <div class="av">
@@ -6748,6 +6779,7 @@ function renderPresets(){ renderPhase();
           :`<button class="btn" data-psave>${U('savePreset')}</button>`);
 }
 function applyPreset(k){
+  S.fmode=S.fmode||{}; S.fmode[S.spec]=k==='bisoff'?'off':k==='dmg'?'dmg':'ep';
   if(S.kit&&S.kit[S.spec]&&BIS()) S.kit[S.spec]={}; // presets bring their own enchants; the tank BiS presets pick the kits again
   if(k==='wfbR'){preset('wfbR'+S.faction);toast(U('tPresetW'))}
   else if(k==='wsb'){ preset('wsb'); toast(U('tPresetWS')); }
